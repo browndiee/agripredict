@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><title>AgriPredict · Giá cà phê và hồ tiêu Tây Nguyên</title>
+<meta name="theme-color" content="#123f37"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143d32'/%3E%3Cpath d='M7 24Q4 5 26 6Q27 26 7 24' fill='%23c6ea80'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{--ink:#142f2c;--soft:#526a63;--green:#087152;--border:#dde6e2;--pale:#e5f3ed;--orange:#ad520e;--red:#b93e43;background:#f3f6f4;color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main,header>div,footer{width:min(1180px,93%);margin:auto}header{background:#123e36;color:white}header>div,.row,.tabs,.split,.line,.chip,.actions{display:flex;align-items:center;gap:12px}header>div,.split,.line{justify-content:space-between}
+header>div{min-height:72px}.brand{font-size:1.4rem;font-weight:720;letter-spacing:-.7px}.brand svg{width:36px}.brand span{color:#cbec88}.actions{font-size:.875rem;color:#dcf0e6}
+button,select,input{font:inherit;color:inherit;cursor:pointer;min-height:42px}
+button,select{font-size:.94rem;border:1px solid var(--border);background:white;border-radius:9px;padding:8px 14px;font-weight:600}button:hover{background:#ebf4ed}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c08114;outline-offset:3px}
+select{appearance:none;padding-right:37px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpath stroke='%2330584e' stroke-width='2' fill='none' d='m3 3 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+#share{background:#d6ef9f;color:#143d32;border:0;display:flex;align-items:center;gap:8px}#share:hover{background:#c0e682}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.23;letter-spacing:-1px}h2{font-size:1.15rem;letter-spacing:-.35px}h3{font-size:1rem}.intro{margin:28px 0 20px}.intro p,.sub,small,footer,.label{color:var(--soft);font-size:.9rem}.intro p{margin-top:6px}
+.tabs{padding:4px;gap:3px;background:#e4ebe6;border-radius:12px}.tabs button{background:transparent;border:none;min-height:38px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #123e3626;color:var(--green)}.tabs svg{width:21px;height:21px}.tabs button:hover{color:var(--green)}
+.toolbar{flex-wrap:wrap;margin-bottom:18px}.toolbar label,.flexlabel{font-size:.9rem;color:var(--soft);font-weight:500}.toolbar select{color:var(--ink);margin-left:6px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.85fr) minmax(318px,1fr);margin-bottom:16px}.card{background:white;border:1px solid var(--border);border-radius:17px;padding:22px;min-width:0;box-shadow:0 2px 4px #15383003}
+.primary{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#113f36,#226354);border:none;color:white}.land{position:absolute;right:0;bottom:0;height:100%;width:60%;z-index:-1}.primary .label{color:#def2e9}.primary .value{color:white}
+.label{font-weight:550}.value{font-size:clamp(1.65rem,3vw,2.12rem);letter-spacing:-1.2px;line-height:1.3;font-weight:720;margin:6px 0}.value small{font-size:.93rem;letter-spacing:0;color:inherit;font-weight:500}
+.g{color:#077252}.r{color:var(--red)}.flag{padding:4px 10px;border-radius:20px;display:inline-flex;align-items:center;font-size:.83rem;font-weight:650;background:var(--pale);color:#126344}.primary .flag{background:#ffffff21;color:#eaf9d2}.flag.amber{background:#fff0d8;color:#84470b}
+.stats{grid-template-columns:1.14fr 1fr 1fr}.stats .card{padding:20px 22px}.muted{font-size:.88rem;color:var(--soft)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:.84rem;color:var(--soft);margin:13px 0 3px}.legend i{display:inline-block;vertical-align:middle;width:21px;margin-right:6px;border-top:3px solid #14805c}.legend i.future{border-top:3px dashed #c76a23}
+#plot{position:relative}#plot svg{display:block;width:100%;overflow:visible}.tooltip{pointer-events:none;position:absolute;background:#153c35;color:white;padding:8px 12px;font-size:.88rem;border-radius:10px;transform:translateX(-50%);top:8px;max-width:202px;text-align:center;z-index:1}
+.horizon{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:13px 0 3px}.horizon button{color:var(--soft);font-weight:500;font-size:.8rem;padding:6px 2px;min-width:0}.horizon b{font-size:.94rem;display:block;color:var(--ink)}.horizon [aria-pressed=true]{background:#11674e;border-color:#11674e;color:#daf2e7}.horizon [aria-pressed=true] b{color:white}
+.prob{margin-top:18px}.track{height:10px;border-radius:20px;background:#edf1ef;overflow:hidden;margin:7px 0 13px}.track div{height:100%;border-radius:20px}.tile{padding:14px;background:#f1f6f3;border-radius:12px;font-size:.9rem;margin-top:15px}.tile p{margin-top:6px}.tip{padding:13px 16px;color:#78410a;background:#fff2db;border-radius:12px;margin:12px 0;font-size:.92rem}
+.line{padding:11px 0;border-bottom:1px solid #e6ece8;font-size:.93rem;flex-wrap:wrap}.line:last-child{border:0}.line span{color:var(--soft)}.line b{margin-left:auto}.pills{display:flex;gap:8px;flex-wrap:wrap}.pills select{min-width:120px;flex:1}
+table{width:100%;border-collapse:collapse;font-size:.93rem;white-space:nowrap;text-align:right}th{font-size:.85rem;font-weight:600;color:var(--soft);background:#f3f7f5}th,td{padding:12px;border-bottom:1px solid #e4eae6}th:first-child,td:first-child{text-align:left}
+td button{padding:0;min-height:34px;background:none;border:none;color:#126c50;text-decoration:underline;text-underline-offset:3px}tr.active td{background:#edf7f1}.scroll{overflow:auto;margin:14px 0 4px}.stack{display:grid;gap:16px;align-content:start}.space{margin-top:14px}.band{margin-bottom:16px}details{margin-top:12px}summary{font-size:.94rem;font-weight:650;cursor:pointer;color:#125740;padding:8px 0}footer{padding:8px 0 25px}.fine{font-size:.82rem;color:var(--soft)}[hidden]{display:none!important}#fallback{width:100%}#feedback{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#163d35;color:white;border-radius:10px;z-index:5;max-width:90%}
+@media(max-width:920px){.grid:not(.stats){grid-template-columns:1fr}.actions time{display:none}.stats .card{padding:16px}.toolbar{gap:10px}.land{opacity:.6}.secondary{display:grid;grid-template-columns:1fr 1fr;gap:22px}.secondary>.tile{margin:0;align-self:center}.secondary>.prob{margin-top:0}.toolbar label{display:flex;align-items:center}}
+@media(max-width:690px){main,header>div,footer{width:94%}.intro{margin:20px 0 16px}.intro p{font-size:.85rem}.brand{font-size:1.18rem;gap:7px}.brand svg{width:30px}header>div{min-height:61px}#share{font-size:.85rem;min-height:38px;padding:8px 11px}
+.grid{gap:10px;margin-bottom:12px}.stats{grid-template-columns:1fr 1fr}.stats .primary{grid-column:1/-1}.stats .card{padding:14px}.stats .label{font-size:.82rem}.value{font-size:1.52rem}.value small{font-size:.8rem}.primary .value{font-size:1.95rem}.muted{font-size:.83rem}.card{padding:16px;border-radius:13px}.land{opacity:1}.secondary{display:block}.secondary>.tile{margin-top:15px}.secondary>.prob{margin-top:12px}.toolbar .tabs{width:100%}.tabs button{flex:1}.toolbar label{justify-content:space-between;width:100%}.toolbar label select{width:65%}.toolbar{margin-bottom:12px}.scroll table{font-size:.87rem}th,td{padding:9px}.horizon{gap:3px}.horizon b{font-size:.8rem}.horizon button{font-size:.74rem}.line{font-size:.87rem}.wrap{flex-wrap:wrap}.legend{margin-bottom:8px}.pills select{font-size:.86rem;padding-left:9px}.stack{gap:12px}.label{overflow-wrap:anywhere}h2{font-size:1.05rem}}
+@media(max-width:375px){.stats .card{padding:11px}.value{font-size:1.3rem}.value small{font-size:.75rem}.horizon b{font-size:.73rem}.card{padding:12px}.tabs button{padding:7px}.land{opacity:.7}}
+
+#london{scroll-margin-top:12px}
+#london .ld-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#london .ld-head h2{font-size:1.24rem;letter-spacing:-.5px}
+.ld-kicker{font-size:.83rem;font-weight:650;color:#176a53;text-transform:uppercase;letter-spacing:.8px}
+.ld-grid{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:12px;margin:15px 0 12px}
+.ld-cell{padding:14px 16px;border-radius:12px;background:#f3f7f5;min-width:0}
+.ld-cell:first-child{background:#e4f3ea}
+.ld-cell .value{font-size:1.6rem;margin:3px 0}
+.ld-cell small{font-size:.86rem}
+#london a{color:#12674e;text-underline-offset:3px;font-weight:600}
+.ld-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;margin-top:12px}
+#london .ld-sub{margin-top:5px}
+.ld-nav{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--soft)}
+#london summary{font-size:.96rem}
+#london .footnote{padding-top:12px;margin-top:12px;border-top:1px solid var(--border)}
+@media(max-width:690px){.ld-grid{grid-template-columns:1fr 1fr;gap:8px}.ld-cell{padding:11px}.ld-cell .value{font-size:1.32rem}.ld-cell:first-child{grid-column:1/-1}.ld-cell:first-child .value{font-size:1.6rem}.ld-nav{width:100%;justify-content:space-between}#london .label,#london small{font-size:.82rem}.ld-cell .value small{display:block}.ld-cell:first-child .value small{display:inline}.ld-links{gap:8px 14px}}
+
+.tip.info{color:#24544a;background:#e4f1eb}
+.ck-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 4px}.ck-grid>div{padding:14px 16px;border-radius:12px;background:#f3f7f5;min-width:0}.ck-grid .value{font-size:1.5rem;margin:3px 0}.ck-grid small{font-size:.86rem;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center}.legend{gap:8px 18px}.legend i.reach{border:0;width:9px;height:16px;border-radius:4px;background:#bd631e55}.legend i.rest{border:0;width:15px;height:15px;border-radius:3px;background:#dfe5e2}.legend i.dot{border:0;width:11px;height:11px;border-radius:50%;background:#12815e}.legend i.ring{width:14px;height:14px;border:2.5px solid #bd631e;border-radius:50%}.legend i.bar{border:0;width:12px;height:12px;border-radius:3px;background:#bd631e}.legend i.bar.base{background:#7f8f89}
+#plot,#ck-plot,#err-plot{position:relative;touch-action:pan-y}#plot svg,#ck-plot svg,#err-plot svg{display:block;width:100%}#plot,#err-plot{cursor:pointer}.tooltip{line-height:1.45;max-width:250px;width:max-content}
+#read{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px;margin-top:14px}#read p{font-size:.92rem;color:#35504a;margin-top:5px}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 26px;margin:16px 0 0}.terms dt{font-weight:650}.terms dd{margin:3px 0 0;font-size:.92rem;color:#35504a}
+@media(max-width:690px){#read,.terms{grid-template-columns:1fr;gap:14px}}
+.horizon .off b,.horizon .off{color:#7d6a4c}.horizon [aria-pressed=true].off,.horizon [aria-pressed=true].off b{color:#fff}
+@media(max-width:690px){.ck-grid{grid-template-columns:1fr 1fr;gap:8px}.ck-grid>div{padding:11px}.ck-grid>div:first-child{grid-column:1/-1}.ck-grid .value{font-size:1.3rem}}
+</style></head><body>
+<header><div><div class="row brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#cbec88" d="M4 24C2 12 14 5 35 4c1 17-6 30-23 28 3-6 10-13 16-19C17 18 13 22 8 29z"/><path d="M4 36Q14 20 28 13" stroke="#f7fbe9" stroke-width="3" stroke-linecap="round"/></svg><div>Agri<span>Predict</span></div></div>
+<div class="actions"><time id="stamp"></time><button id="share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 15l6-6M10 6l2-2a5.6 5.6 0 0 1 8 8l-2 2m-4 4-2 2a5.6 5.6 0 0 1-8-8l2-2"/></svg>Sao chép link</button></div></div></header>
+<main>
+<div id="feedback" role="status" hidden></div><input id="fallback" aria-label="Đường dẫn chia sẻ" readonly hidden>
+<div class="intro"><h1>Thị trường Tây Nguyên</h1><p id="byline">Đang tải kết quả nghiên cứu…</p></div>
+<div id="app" hidden>
+<div class="split toolbar"><div class="tabs" aria-label="Nông sản"><button id="coffee"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.2" ry="11.1" transform="rotate(37 12 12)"/><path d="M18 3 Q10 6 12 12T6 21" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Cà phê</button><button id="pepper"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="11" r="4"/><circle cx="12" cy="17" r="4.5"/><circle cx="18" cy="10" r="4"/><path d="M12 8C11 4 12 1 21 1Q20 6 12 8M12 9Q5 9 4 2Q11 2 12 9"/></svg>Hồ tiêu</button></div>
+<label>Địa bàn <select id="area"></select></label></div>
+<div id="status"></div>
+<section class="card band" id="london" hidden>
+<div class="ld-head"><div><div class="ld-kicker">ICE Futures Europe · USD/tấn</div><h2>Đối chiếu Robusta London</h2></div><label class="ld-nav">Kỳ hạn giao hàng <select id="ld-contract"></select></label></div>
+<p id="ld-session" class="sub ld-sub"></p><div id="ld-warning"></div>
+<div class="ld-grid" id="ld-values"></div>
+<div id="ld-basis"></div>
+<p class="sub ld-sub">Sở Công Thương Đắk Lắk không ghi rõ phiên và kỳ hạn. Hai giá được ghép theo ngày bản tin để theo dõi độ lệch.</p>
+<details id="ld-history"><summary id="ld-summary">Xem lịch sử đối chiếu</summary>
+<div id="ld-review" class="tile"></div>
+<div id="ld-table" class="scroll"></div>
+<p class="fine">Bảng lịch sử dùng kỳ hạn gần nhất ở từng báo cáo, có thể đổi tháng hợp đồng. Dấu “—” chỉ ngày thiếu bản tin tương ứng. Chênh lệch không đo độ chính xác dự báo Tây Nguyên.</p></details>
+<div class="ld-links"><a href="#" id="ld-csv" download>Tải bảng đối chiếu CSV</a><a href="https://coffeeboard.gov.in/" rel="noopener noreferrer" target="_blank">Bảng giá Coffee Board</a><a href="https://coffeeboard.gov.in/Market_Info_Archives.aspx" rel="noopener noreferrer" target="_blank">Báo cáo từng ngày</a><a href="https://socongthuong.daklak.gov.vn/vi/news/thong-tin-gia-ca-thi-truong/" rel="noopener noreferrer" target="_blank">Bản tin Đắk Lắk</a><a href="https://www.ice.com/products/37089079/Robusta-Coffee-Futures/specs" rel="noopener noreferrer" target="_blank">Hợp đồng ICE</a></div>
+</section>
+<div class="grid stats"><section class="card primary"><svg class="land" viewBox="0 0 270 158" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".62" stop-color="white"/></linearGradient><mask id="mask"><rect width="270" height="158" fill="url(#fade)"/></mask></defs>
+<g mask="url(#mask)"><circle cx="206" cy="60" r="29" fill="#f4d480"/><path d="M0 112Q68 28 124 70Q147 46 193 72L270 44V158H0" fill="#62977a"/><path d="M0 121Q79 67 132 97Q185 65 218 72Q252 74 270 63V158H0" fill="#3a8169"/><path d="M0 94Q112 61 270 136V158H0" fill="#9bbe72"/><path d="M0 106Q118 79 256 148M0 120Q131 90 235 158M0 130Q108 111 186 158M0 140Q92 130 142 158" stroke="#366e50" fill="none" stroke-width="6"/><path d="M108 158Q177 94 270 87V158" fill="#164f42"/><path d="M136 158Q201 108 270 102M164 158Q222 123 270 119M204 158Q236 140 270 137" stroke="#4f8968" stroke-width="7" fill="none"/><path d="m221 91 6-33 7 32m4-2 8-44 8 42m-44 10 3-24 5 22" fill="#174e43"/></g></svg><div id="base"></div></section>
+<section class="card" id="target"></section><section class="card" id="weekly"></section></div>
+<div class="grid"><section class="card"><div class="split wrap"><div><h2>Diễn biến giá và dự báo</h2><p class="sub">Đồng/kg. Chọn một ngày bên dưới để xem chi tiết.</p></div><select id="period" aria-label="Khoảng lịch sử"><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="45">45 ngày</option></select></div>
+<div class="legend"><span id="real"><i></i>Giá đã công bố</span><span><i class="future"></i>Mức dự báo</span><span id="band-key"><i class="reach"></i>Khoảng giá có thể xảy ra</span><span><i class="rest"></i>Ngày nghỉ, không có bản tin</span></div>
+<div id="plot"></div><div class="horizon" id="days" aria-label="Chọn ngày dự báo"></div></section>
+<section class="card secondary"><div><h2>Xác suất biến động</h2><p class="sub" id="comp"></p><div class="prob" id="prob"></div></div><div id="insight" class="tile"></div></section></div>
+<section class="card band"><h2 id="read-title">Đọc biểu đồ này thế nào?</h2><div id="read" aria-live="polite"></div></section>
+<section class="card band" id="checks"><div class="split wrap"><h2>Dự báo so với giá thực tế</h2><select id="ck-h" aria-label="Lọc theo kỳ dự báo"></select></div><p class="sub" id="ck-sub"></p><div id="ck-body"></div></section>
+<section class="card band"><div class="split wrap"><h2 id="compTitle"></h2><span class="muted">Đồng/kg</span></div><div class="scroll" id="comparisons"></div><p class="fine">Chọn tên địa bàn để xem chi tiết. Ước tính liên vùng chưa được kiểm chứng bằng giá tại chỗ.</p></section>
+<div class="grid"><div class="stack">
+<section class="card"><h2>Dự báo từng ngày</h2><p class="sub" id="cropTitle"></p><div class="scroll" id="forecasts"></div><p class="fine" id="fine"></p></section>
+<section class="card"><h2>Nhận xét thị trường theo tuần</h2><div id="review"></div></section></div>
+<div class="stack"><section class="card"><h2>Mô phỏng mua bán</h2><p id="lotsTitle" class="sub"></p><div class="pills space"><select id="role" aria-label="Vai trò"><option>Nông dân</option><option>Đại lý</option><option>Xuất khẩu</option></select><select id="fees" aria-label="Chi phí giả định"><option>50% phí</option><option selected>Phí chuẩn</option><option>150% phí</option></select></div><div id="advice"></div></section>
+<section class="card"><h2>Kết quả kiểm định</h2><div id="validation"></div></section></div></div>
+<section class="card band"><h2>Về nghiên cứu AgriPredict</h2><p class="space">Ứng dụng các mô hình học máy kết hợp trong dự báo biến động giá cà phê, hồ tiêu nhằm hỗ trợ ra quyết định kinh doanh tại Việt Nam.</p>
+<dl class="terms"><div><dt>Giá gốc</dt><dd>Giá thu mua trong bản tin mới nhất của Sở Công Thương Đắk Lắk. Mọi dự báo tính từ mức này.</dd></div>
+<div><dt>T+1 đến T+7</dt><dd>Số ngày tính từ ngày giá gốc, kể cả cuối tuần. T+4 là 4 ngày sau.</dd></div>
+<div><dt>Khoảng giá có thể xảy ra</dt><dd>Được đặt để chứa khoảng 8 trong 10 lần giá thật. Khoảng càng rộng, dự báo càng kém chắc chắn.</dd></div>
+<div><dt>Lệch bình quân</dt><dd>Trung bình khoảng cách giữa dự báo và giá thật, không kể cao hơn hay thấp hơn. Lệch 1.000 đ/kg là 1 triệu đồng mỗi tấn.</dd></div>
+<div><dt>Giữ nguyên giá</dt><dd>Cách đoán đơn giản nhất: giá ngày tới bằng giá hôm nay. Mô hình chỉ có ích khi đoán sát hơn cách này.</dd></div>
+<div><dt>Tăng, đứng, giảm trong 5 phiên</dt><dd>Mô tả giá trong 5 bản tin vừa qua, không phải dự báo cho những ngày tới.</dd></div></dl>
+<details><summary>Nguồn dữ liệu và cách làm</summary><p>Đề tài đối chiếu giá nông sản địa phương với dữ liệu nhập khẩu, thời tiết, tồn kho và tỷ giá. Từng phương án được thử lại theo đúng thứ tự thời gian và so với cách giữ nguyên giá. Năm địa bàn được giữ theo địa giới của chuỗi số liệu lịch sử. Mức giá dự báo và xác suất tăng giảm là hai phép tính riêng, nên có thể không cùng chiều.</p></details></section>
+</div></main><footer>AgriPredict · Tây Nguyên &nbsp; · &nbsp; Số liệu phục vụ nghiên cứu. Hãy đối chiếu báo giá thực tế trước khi giao dịch.</footer>
+<script>"use strict";
+const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, txt=(id,v)=>$(id).textContent=v;
+const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
+let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,6)||6, data, timer;
+const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
+const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
+const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>', note=s=>'<div class="tip">'+s+'</div>';
+function table(cols,rows,active=-1){
+ return '<table><thead><tr>'+cols.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(i===active?'active':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function tile(title,num,extra){return '<div class="label">'+title+'</div><div class="value">'+money(num)+(num==null?'':' <small>đ/kg</small>')+'</div><div class="muted">'+extra+'</div>'}
+const weekday=d=>['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][new Date(d).getUTCDay()], brief=d=>['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][new Date(d).getUTCDay()], weekend=d=>[0,6].includes(new Date(d).getUTCDay());
+// The provincial bulletin is printed on working days, usually by 17:00 in Vietnam.
+function expected(){
+ const now=new Date(Date.now()+7*3600000), d=new Date(now);
+ if(now.getUTCHours()<17)d.setUTCDate(d.getUTCDate()-1);
+ while([0,6].includes(d.getUTCDay()))d.setUTCDate(d.getUTCDate()-1);
+ return d.toISOString().slice(0,10);
+}
+function showChecks(name,area){
+ const local=area.base!=null, every=area.checks||[], all=data[crop].areas.flatMap(a=>a.checks||[]), kinds=[...new Set(every.map(v=>v[1]))].sort();
+ if(!kinds.includes(ckH))ckH=0;
+ const own=ckH?every.filter(v=>v[1]===ckH):every;
+ html('ck-h','<option value="0">Mọi kỳ dự báo</option>'+kinds.map(k=>'<option value="'+k+'"'+(k===ckH?' selected':'')+'>Dự báo trước '+k+' ngày</option>').join(''));$('ck-h').hidden=kinds.length<2;
+ txt('ck-sub',name+' · '+area.name+' · Mỗi dòng là một dự báo đã đưa ra, so với giá trong bản tin đúng ngày đó. Đơn vị đồng/kg');
+ if(!own.length){html('ck-body','<p class="tile">'+(local?'Chưa có dự báo nào đến ngày đối chiếu.':'Địa bàn này không có báo giá tại chỗ nên chưa thể đối chiếu.')+'</p>');return}
+ const mean=(rows,f)=>rows.reduce((s,v)=>s+f(v),0)/rows.length, miss=v=>Math.abs(v[4]-v[3]), flat=v=>Math.abs(v[4]-v[2]);
+ const box=(title,value,sub)=>'<div><div class="label">'+title+'</div><div class="value">'+value+'</div><small>'+sub+'</small></div>';
+ const latest=own[0], m=mean(own,miss), k=mean(own,flat), up=own.filter(v=>v[4]>v[3]).length, down=own.filter(v=>v[4]<v[3]).length, hit=own.length-up-down;
+ const lean='Trong '+own.length+' dự báo này, '+[hit&&hit+' lần khớp',up&&up+' lần giá thật cao hơn',down&&down+' lần giá thật thấp hơn'].filter(Boolean).join(', ')+'.'+(own.length>=5&&up>=.8*own.length?' Dự báo đang thấp hơn thực tế khi giá tăng liên tục.':own.length>=5&&down>=.8*own.length?' Dự báo đang cao hơn thực tế khi giá giảm liên tục.':'');
+ const versus=own.length<20?'Mẫu còn ít để so sánh':Math.abs(m-k)<.05*k?'Gần như ngang nhau':m<k?'Dự báo sát hơn':'Dự báo kém hơn';
+ const verdict=all.length<100?'Toàn vùng mới có '+all.length+' lượt đối chiếu '+name.toLowerCase()+', chưa đủ để kết luận về độ chính xác.':'Toàn vùng có '+all.length+' lượt. Dự báo lệch bình quân '+money(mean(all,miss))+' đ/kg, so với '+money(mean(all,flat))+' đ/kg nếu giữ nguyên giá.';
+ html('ck-body','<div class="ck-grid">'+box('Gần nhất · '+short(latest[0])+' (T+'+latest[1]+')',miss(latest)?'Lệch '+money(miss(latest)):'Khớp','Dự báo '+money(latest[3])+', thực tế '+money(latest[4]))+
+  box('Dự báo lệch bình quân',money(m),'đ/kg, trên '+own.length+' lượt')+box('Nếu chỉ giữ nguyên giá',money(k),versus)+'</div>'+
+  '<div class="legend"><span><i class="ring"></i>Dự báo</span><span><i class="dot"></i>Giá thực tế</span></div><div id="ck-plot"></div>'+
+  '<p class="tile"><b>Cách đọc.</b> Vạch nối càng ngắn thì dự báo càng sát. Chấm xanh nằm trong vòng cam là khớp. '+lean+' '+verdict+'</p>'+
+  '<details><summary>Xem bảng số liệu</summary><div class="scroll">'+table(['Ngày đích','Kỳ','Dự báo','Thực tế','Lệch','Giá gốc'],own.slice(0,10).map(v=>[brief(v[0])+' '+short(v[0]),'T+'+v[1],money(v[3]),money(v[4]),delta(v[4]-v[3]),money(v[2])]))+'</div><p class="fine">Lệch là giá thực tế trừ dự báo. Ngày không có bản tin không được đối chiếu.</p></details>');
+ drawChecks(own.slice(0,10));
+}
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const SEEN='#12815e', GUESS='#bd631e', BASELINE='#7f8f89', INK='#142f2c', SOFT='#526a63';
+const say=(x,y,t,o={})=>'<text x="'+x+'" y="'+y+'" font-size="'+(o.size||12)+'" text-anchor="'+(o.anchor||'middle')+'" fill="'+(o.fill||SOFT)+'"'+(o.bold?' font-weight="700"':'')+(o.halo?' stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"':'')+'>'+t+'</text>';
+const lowerDay=d=>weekday(d).replace('Thứ','thứ'), perTon=x=>dec(Math.abs(x)/1000,Math.abs(x)<1000?2:1)+' triệu đồng mỗi tấn';
+function scaleOf(values,parts){
+ let lo=Math.min(...values), hi=Math.max(...values);if(hi-lo<400){lo-=300;hi+=300}
+ const step=[100,200,250,500,1000,2000,2500,5000,10000,20000,50000].find(s=>(Math.ceil(hi/s)-Math.floor(lo/s))<=parts)||100000;
+ lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+ return {lo,hi,ticks:Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>lo+i*step)};
+}
+function hint(id,W,px,rows){
+ const el=$(id);el.innerHTML=rows;el.hidden=false;
+ const half=el.offsetWidth/2+4;el.style.left=Math.min(W-half,Math.max(half,px))+'px';
+}
+function draw(){
+ const a=data[crop].areas[index], period=Number($('period').value), local=a.base!=null;
+ $('period').hidden=!local;for(const k of ['real','band-key'])$(k).hidden=!local;
+ const start=Date.parse(data.origin), day=86400000;
+ const prev=a.history.filter(([d])=>Date.parse(d)>start-period*day);
+ const future=a.days.map(f=>({d:f.date,v:f.price,r:f.test?.[0]!=null?[f.test[0],f.test[1]]:null}));
+ const W=Math.max(265,$('plot').clientWidth||640), small=W<480, H=small?290:340, L=58, R=W-14, T=44, B=H-30;
+ const first=prev.length?Math.min(start-day,Date.parse(prev[0][0])):start+day*.5, end=start+7.5*day;
+ const x=d=>L+(R-L)*((typeof d==='number'?d:Date.parse(d))-first)/(end-first);
+ const s=scaleOf([...prev.map(q=>q[1]),...future.map(q=>q.v),...future.flatMap(q=>q.r||[])],6), y=v=>B-(B-T)*(v-s.lo)/(s.hi-s.lo);
+ const x0=prev.length?x(data.origin):L, pick=future[n-1], px=x(pick.d), slot=(R-L)*day/(end-first);
+ let svg='<svg role="img" aria-label="Biểu đồ giá đã công bố và dự báo 7 ngày. Số liệu có trong bảng Dự báo từng ngày." viewBox="0 0 '+W+' '+H+'"><rect x="'+x0+'" y="'+T+'" width="'+(R-x0)+'" height="'+(B-T)+'" fill="#fdf8f1"/>';
+ future.filter(q=>weekend(q.d)).forEach(q=>{svg+='<rect x="'+(x(q.d)-slot/2)+'" y="'+T+'" width="'+slot+'" height="'+(B-T)+'" fill="#e9edeb"/>'});
+ s.ticks.forEach(v=>{svg+='<path d="M'+L+' '+y(v)+'H'+R+'" stroke="#e3e9e6"/>'+say(L-8,y(v)+4,money(v),{anchor:'end'})});
+ // Dates in order of importance. A label is dropped when it would touch another.
+ const used=[];
+ for(const [d,strong] of [[pick.d,1],...(prev.length?[[data.origin,1],[prev[0][0],0]]:[]),[future[6].d,0],...future.map(q=>[q.d,0]),...prev.slice().reverse().map(q=>[q[0],0])]){
+  const at=Math.max(L+10,Math.min(R-14,x(d)));if(used.some(u=>Math.abs(u-at)<43))continue;
+  used.push(at);svg+=say(at,B+20,short(d),strong?{bold:1,fill:INK}:{});
+ }
+ if(prev.length){
+  svg+='<path d="M'+x0+' '+(T-8)+'V'+B+'" stroke="'+SOFT+'" stroke-width="1.5" stroke-dasharray="6 4"/>'+say(x0-8,T-14,small?'Đã công bố':'Giá đã công bố',{anchor:'end'})+say(x0+8,T-14,small?'Dự báo':'Dự báo 7 ngày tới',{anchor:'start'});
+  const pts=prev.map(q=>x(q[0])+','+y(q[1])).join(' ');
+  svg+='<polygon fill="'+SEEN+'" fill-opacity=".09" points="'+x(prev[0][0])+','+B+' '+pts+' '+x(prev.at(-1)[0])+','+B+'"/>';
+ }
+ future.forEach((q,i)=>{if(q.r){const w=Math.min(i===n-1?16:11,slot*.7);svg+='<rect x="'+(x(q.d)-w/2)+'" y="'+y(q.r[1])+'" width="'+w+'" height="'+Math.max(3,y(q.r[0])-y(q.r[1]))+'" rx="'+Math.min(5,w/2)+'" fill="'+GUESS+'" fill-opacity="'+(i===n-1?.38:.17)+'"/>'}});
+ if(prev.length)svg+='<polyline fill="none" stroke="'+SEEN+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="'+prev.map(q=>x(q[0])+','+y(q[1])).join(' ')+'"/>';
+ svg+='<polyline fill="none" stroke="'+GUESS+'" stroke-width="2" stroke-dasharray="5 4" points="'+(prev.length?x0+','+y(prev.at(-1)[1])+' ':'')+future.map(q=>x(q.d)+','+y(q.v)).join(' ')+'"/>';
+ if(period<=30||!small)prev.slice(0,-1).forEach(q=>{svg+='<circle cx="'+x(q[0])+'" cy="'+y(q[1])+'" r="3" fill="'+SEEN+'" stroke="#fff" stroke-width="1.5"/>'});
+ future.forEach((q,i)=>{svg+='<circle cx="'+x(q.d)+'" cy="'+y(q.v)+'" r="'+(i===n-1?6.5:3.6)+'" fill="#fff" stroke="'+GUESS+'" stroke-width="'+(i===n-1?3:2)+'"/>'});
+ const side=n<=2?'start':n>=6?'end':'middle', lx=side==='start'?px-6:side==='end'?px+8:px;
+ if(pick.r)svg+=say(lx,y(pick.r[1])-7,money(pick.r[1]),{anchor:side,halo:1})+say(lx,Math.min(B-5,y(pick.r[0])+16),money(pick.r[0]),{anchor:side,halo:1});
+ svg+=say(lx,y(pick.v)-13,money(pick.v),{anchor:side,size:14,bold:1,fill:INK,halo:1});
+ if(prev.length)svg+='<circle cx="'+x0+'" cy="'+y(prev.at(-1)[1])+'" r="5.5" fill="'+SEEN+'" stroke="#fff" stroke-width="2"/>'+say(x0-7,y(prev.at(-1)[1])-12,money(prev.at(-1)[1]),{anchor:'end',size:14,bold:1,fill:INK,halo:1});
+ html('plot',svg+'<path id="cross" stroke="'+SOFT+'" stroke-width="1" d=""/></svg><div hidden class="tooltip" id="hint"></div>');
+ const all=[...prev.map((q,i)=>({d:q[0],v:q[1],was:prev[i-1]?.[1]})),...future.map((q,i)=>({...q,k:i+1}))];
+ const near=e=>{const at=e.clientX-$('plot').getBoundingClientRect().left;return all.reduce((m,t)=>Math.abs(x(t.d)-at)<Math.abs(x(m.d)-at)?t:m)};
+ $('plot').onpointermove=e=>{
+  const q=near(e);$('cross').setAttribute('d','M'+x(q.d)+' '+T+'V'+B);
+  hint('hint',W,x(q.d),'<b>'+money(q.v)+' đ/kg</b><br>'+brief(q.d)+' '+short(q.d)+' · '+(q.k?'dự báo T+'+q.k:'đã công bố')+
+   (q.k?q.r?'<br>Khoảng '+money(q.r[0])+' – '+money(q.r[1]):local?'<br>Chưa đủ mẫu để tính khoảng':'':q.was!=null?'<br>'+(q.v===q.was?'Không đổi':sign(q.v-q.was)+money(q.v-q.was))+' so với phiên trước':''));
+ };
+ $('plot').onpointerleave=()=>{$('hint').hidden=true;$('cross').setAttribute('d','')};
+ $('plot').onclick=e=>{const q=near(e);if(q.k&&q.k!==n){n=q.k;render()}};
+ explain(a,prev,period);
+}
+function explain(a,prev,period){
+ const name=crop==='coffee'?'cà phê':'hồ tiêu', f=a.days[n-1], t=f.test, when=lowerDay(f.date)+' '+short(f.date);
+ const item=(h,p)=>'<div><h3>'+h+'</h3><p>'+p+'</p></div>';
+ if(a.base==null){html('read',item('Dự báo','Mức '+money(f.price)+' đ/kg cho '+when+' được suy ra từ các địa bàn lân cận.')+item('Lưu ý',a.name+' không có báo giá tại chỗ, nên trang không tính được sai số hay khoảng dự báo. Hãy hỏi giá tại nơi thu mua trước khi giao dịch.'));return}
+ const from=prev[0][1], move=a.base-from, top=prev.reduce((m,q)=>q[1]>=m[1]?q:m), low=prev.reduce((m,q)=>q[1]<=m[1]?q:m), gap=f.price-a.base;
+ const past='Trong '+period+' ngày qua, giá '+name+' tại '+a.name+' '+(move?(move>0?'tăng ':'giảm ')+money(Math.abs(move))+' đ/kg ('+dec(Math.abs(move)/from*100,2)+'%), từ '+money(from)+(move>0?' lên ':' xuống ')+money(a.base):'quay về đúng mức đầu kỳ, '+money(a.base)+' đ/kg')+'. '+(top[1]===low[1]?'':'Cao nhất '+money(top[1])+' ngày '+short(top[0])+', thấp nhất '+money(low[1])+' ngày '+short(low[0])+'.');
+ const next='Mức dự báo cho '+when+' là '+money(f.price)+' đ/kg, '+(gap?(gap>0?'cao hơn':'thấp hơn')+' giá gốc '+money(Math.abs(gap))+' đ/kg.':'bằng giá gốc.')+(f.model?.[1]?(f.model[2]===a.base?' Mô hình học máy cũng cho mức bằng giá gốc.':' Mô hình học máy đề xuất '+money(f.model[2])+' đ/kg, nhưng khi thử lại chưa đoán sát hơn rõ rệt nên trang giữ nguyên giá gốc.')+' Đi ngang không có nghĩa là giá chắc chắn đứng yên.':gap?'':' Đường dự báo đi ngang nghĩa là chưa có tín hiệu đủ mạnh, không có nghĩa là giá chắc chắn đứng yên.');
+ const risk=(t[0]!=null?'Giá thật có thể nằm trong khoảng '+money(t[0])+' – '+money(t[1])+' đ/kg (thanh cam). Khi thử lại trên '+t[5]+' ngày trước đây, '+Math.round(100*t[4])+'% số lần giá rơi vào khoảng này. ':'Ngày này chưa có khoảng dự báo'+(weekend(f.date)?' vì '+lowerDay(f.date).replace('Chủ','chủ')+' thường không có bản tin để kiểm tra. ':' vì chưa đủ mẫu cùng thứ. '))+'Bình quân dự báo T+'+n+' lệch '+money(t[2])+' đ/kg, tức khoảng '+perTon(t[2])+'.';
+ html('read',item('Giá vừa qua',past)+item('Dự báo '+short(f.date),next)+item('Có thể lệch bao nhiêu',risk));
+}
+let ckH=0;
+function drawChecks(rows){
+ const W=Math.max(265,$('ck-plot').clientWidth||640), small=W<480, L=small?78:112, R=W-(small?58:84), T=26, row=32, B=T+row*rows.length, H=B+30;
+ const s=scaleOf(rows.flatMap(v=>[v[3],v[4]]),small?3:6), x=v=>L+10+(R-L-20)*(v-s.lo)/(s.hi-s.lo);
+ let svg='<svg role="img" aria-label="So sánh từng mức dự báo với giá thực tế. Số liệu có trong bảng bên dưới." viewBox="0 0 '+W+' '+H+'">'+say(R+(small?52:74),14,'Lệch',{anchor:'end'});
+ s.ticks.forEach(v=>{svg+='<path d="M'+x(v)+' '+T+'V'+B+'" stroke="#e3e9e6"/>'+say(x(v),B+19,money(v))});
+ rows.forEach((v,i)=>{
+  const y=T+row*(i+.5), d=v[4]-v[3];
+  if(i&&rows[i-1][0]!==v[0])svg+='<path d="M0 '+(y-row/2)+'H'+W+'" stroke="#cfd9d4"/>';
+  svg+=say(0,y+4,short(v[0])+' · T+'+v[1],{anchor:'start',fill:INK})+'<path d="M'+x(v[3])+' '+y+'H'+x(v[4])+'" stroke="#a9b8b1" stroke-width="3"/>'+
+   '<circle cx="'+x(v[3])+'" cy="'+y+'" r="7" fill="#fff" stroke="'+GUESS+'" stroke-width="2.5"/><circle cx="'+x(v[4])+'" cy="'+y+'" r="4.5" fill="'+SEEN+'"/>'+
+   say(R+(small?52:74),y+4,d?sign(d)+money(d):'Khớp',{anchor:'end',bold:1,fill:INK});
+ });
+ html('ck-plot',svg+'</svg><div hidden class="tooltip" id="ck-hint"></div>');
+ $('ck-plot').onpointermove=e=>{
+  const box=$('ck-plot').getBoundingClientRect(), i=Math.floor((e.clientY-box.top-T)/row), v=rows[i];
+  if(!v){$('ck-hint').hidden=true;return}
+  hint('ck-hint',W,(x(v[3])+x(v[4]))/2,'<b>Thực tế '+money(v[4])+'</b><br>Dự báo '+money(v[3])+'<br>Đưa ra '+v[1]+' ngày trước, khi giá là '+money(v[2]));
+  $('ck-hint').style.top=(i>1?T+row*i-78:T+row*(i+1)+2)+'px';
+ };
+ $('ck-plot').onpointerleave=()=>$('ck-hint').hidden=true;
+}
+function drawErrors(a){
+ const el=$('err-plot');if(!el)return;
+ const W=Math.max(240,el.clientWidth||300), H=190, L=44, R=W-4, T=12, B=H-24, g=(R-L)/7, w=Math.min(15,(g-8)/2);
+ const both=a.days.map(f=>[f.model?f.model[0]:f.test[2],f.test[3]]), s=scaleOf([0,...both.flat()],4), y=v=>B-(B-T)*v/s.hi;
+ let svg='<svg role="img" aria-label="Sai số bình quân của mô hình và của cách giữ nguyên giá theo từng kỳ" viewBox="0 0 '+W+' '+H+'"><rect x="'+(L+g*(n-1)+1)+'" y="'+T+'" width="'+(g-2)+'" height="'+(B-T)+'" rx="4" fill="#eaf2ee"/>';
+ s.ticks.forEach(v=>{svg+='<path d="M'+L+' '+y(v)+'H'+R+'" stroke="#e3e9e6"/>'+say(L-6,y(v)+4,money(v),{anchor:'end',size:11.5})});
+ const bar=(px,v,c)=>'<path fill="'+c+'" d="M'+px+' '+B+'V'+(y(v)+3)+'q0 -3 3 -3h'+(w-6)+'q3 0 3 3V'+B+'z"/>';
+ both.forEach((v,i)=>{const c=L+g*(i+.5);svg+=bar(c-w-1,v[0],GUESS)+bar(c+1,v[1],BASELINE)+say(c,B+17,'T+'+(i+1),i===n-1?{bold:1,fill:INK}:{})});
+ html('err-plot',svg+'</svg><div hidden class="tooltip" id="err-hint"></div>');
+ const at=e=>Math.max(0,Math.min(6,Math.floor((e.clientX-el.getBoundingClientRect().left-L)/g)));
+ el.onpointermove=e=>{const i=at(e);hint('err-hint',W,L+g*(i+.5),'<b>T+'+(i+1)+'</b><br>Mô hình lệch '+money(both[i][0])+'<br>Giữ nguyên lệch '+money(both[i][1]))};
+ el.onpointerleave=()=>$('err-hint').hidden=true;
+ el.onclick=e=>{const i=at(e)+1;if(i!==n){n=i;render()}};
+}
+let contractIndex=int('contract',2,0);
+const monthName=s=>s.slice(5)+'/'+s.slice(0,4);
+function showLondon(area){
+ const block=data.london, days=block?.history, last=days?.[0];
+ $('london').hidden=crop!=='coffee'||!last;
+ if($('london').hidden)return;
+ const [month,price]=last.quotes[contractIndex];
+ const previous=days.slice(1).find(v=>v.session<last.session && v.quotes.some(q=>q[0]===month));
+ const prevValue=previous?.quotes.find(q=>q[0]===month)?.[1];
+ const prevText=prevValue==null?'Chưa có phiên so sánh':delta(price-prevValue)+' so với phiên '+short(previous.session);
+ const reference=last.bulletin;
+ html('ld-contract',last.quotes.map(([c,q])=>'<option>'+monthName(c)+' · '+money(q)+'</option>').join(''));
+ $('ld-contract').selectedIndex=contractIndex;
+ txt('ld-session','Phiên London '+full(last.session)+' · Coffee Board of India công bố '+full(last.report)+' · Giá cuối phiên');
+ const age=(Date.parse(today())-Date.parse(last.report))/86400000;
+ let warning='';
+ if(block.status!=='ok'||data.backup)warning='Chưa xác nhận được báo cáo mới. Đang hiển thị dữ liệu đã lưu.';
+ else if(age>3)warning='Đã hơn 3 ngày kể từ báo cáo gần nhất. Vui lòng kiểm tra nguồn trước khi sử dụng.';
+ else if(block.checked!==today())warning='Lần đối chiếu gần nhất ngày '+full(block.checked)+'.';
+ if(block.latest_vn&&block.latest_vn[0]!==last.report)warning+=' Bản tin Sở mới nhất ngày '+full(block.latest_vn[0])+' ghi '+money(block.latest_vn[1])+' USD/tấn. Hai bản tin khác ngày không được ghép.';
+ html('ld-warning',warning?note(warning):'');
+ function cell(title,val,sub){return '<div class="ld-cell"><div class="label">'+title+'</div><div class="value">'+val+'</div><small>'+sub+'</small></div>'}
+ html('ld-values',cell('London · '+monthName(month),money(price)+' <small>USD/tấn</small>',prevText)+
+  cell('London theo Sở',money(reference),reference==null?'Chưa có bản tin '+short(last.report):'Bản tin '+full(last.report))+
+  cell('Chênh lệch',reference==null?'—':delta(price-reference),'Coffee Board trừ Sở'));
+ let basis='Chưa có tỷ giá trong bản tin cùng ngày để quy đổi.';
+ if(last.fx&&reference!=null){
+   const v=Math.round(price*last.fx/1000);
+   basis='Quy đổi theo tỷ giá '+money(last.fx)+' VND/USD được <b>'+money(v)+' đ/kg</b>.';
+   if(last.report===data.origin && area.base!=null)basis+=' Giá thu mua tại '+area.name+' '+(area.base===v?'bằng giá quy đổi':(area.base>v?'cao hơn ':'thấp hơn ')+money(Math.abs(area.base-v))+' đ/kg')+'.';
+   basis+=' Chưa tính phẩm cấp, vận chuyển và chi phí giao hàng.';
+ }
+ html('ld-basis',basis);
+ const headers=['Ngày báo cáo','Phiên London','Kỳ hạn 1','USD/tấn 1','Kỳ hạn 2','USD/tấn 2','Kỳ hạn 3','USD/tấn 3','London theo Sở (USD/tấn)','Kỳ hạn 1 trừ Sở (USD/tấn)','VND/USD','Quy đổi kỳ hạn 1 (đ/kg)'];
+ const rows=days.map(d=>[d.report,d.session,...d.quotes.flat(),d.bulletin,d.bulletin==null?null:d.quotes[0][1]-d.bulletin,d.fx,d.fx?Math.round(d.quotes[0][1]*d.fx/1000):null]);
+ $('ld-csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+[headers,...rows].map(row=>row.join(',')).join('\r\n'));
+ $('ld-csv').download='AgriPredict-London-'+last.report+'.csv';
+ const paired=days.filter(d=>d.bulletin!=null);
+ const same=paired.filter(d=>d.bulletin===d.quotes[0][1]).length;
+ const lag=days.filter((d,i)=>{const prior=days[i+1];return prior&&prior.session<d.session&&d.bulletin!=null&&d.bulletin!==d.quotes[0][1]&&d.quotes[0][0]===prior.quotes[0][0]&&d.bulletin===prior.quotes[0][1]}).length;
+ const mad=paired.length?paired.reduce((sum,d)=>sum+Math.abs(d.quotes[0][1]-d.bulletin),0)/paired.length:0;
+ txt('ld-summary','Lịch sử đối chiếu · '+days.length+' báo cáo, '+paired.length+' ngày đủ hai nguồn');
+ txt('ld-review',paired.length?'Từ '+full(days.at(-1).report)+' đến '+full(last.report)+', có '+same+'/'+paired.length+' ngày trùng giá kỳ hạn gần nhất. Chênh lệch tuyệt đối trung bình là '+dec(mad,2)+' USD/tấn. Trong '+(paired.length-same)+' ngày lệch, '+lag+' ngày giá Sở trùng với giá của phiên trước trong bảng cùng kỳ hạn. Đây là dấu hiệu cần kiểm tra thời điểm lấy giá.':'Chưa có cặp bản tin trùng ngày.');
+ html('ld-table',table(['Bản tin','Phiên London','Kỳ hạn gần','Coffee Board','Theo Sở','Chênh lệch'],days.map(d=>[full(d.report),full(d.session),monthName(d.quotes[0][0]),money(d.quotes[0][1]),money(d.bulletin),d.bulletin==null?'—':delta(d.quotes[0][1]-d.bulletin)]),0));
+}
+$('ld-contract').onchange=()=>{contractIndex=$('ld-contract').selectedIndex;render()};
+
+function render(){
+ const name=crop==='coffee'?'Cà phê':'Hồ tiêu', group=data[crop],a=group.areas[index], f=a.days[n-1], w=a.weeks[0], local=a.base!=null;
+ showLondon(a);
+ const old=data.origin<expected(), stale=!data.fresh||today()!==data.origin||data.backup, off=weekend(f.date);
+ const role=$('role').selectedIndex, fee=$('fees').selectedIndex, mode=role===0?'bán':'mua';
+ const region=a.name, target=short(f.date), orig=short(data.origin);
+ const change=local?f.price-a.base:null;
+ $('area').selectedIndex=index;
+ for(const k of ['coffee','pepper']) $(k).setAttribute('aria-pressed',k===crop);
+ txt('byline',name+' · '+region+'   ·   Giá gốc ngày '+full(data.origin)+'   ·   Dự báo 7 ngày');
+ txt('stamp','Cập nhật '+data.generated.slice(11,16)+' · '+full(data.generated.slice(0,10))+' (VN)');
+ html('status',(data.backup?note('Không kết nối được kho dữ liệu. Đang hiển thị bản dự phòng ngày '+full(data.origin)+'.'):old?note('Thiếu bản tin '+full(expected())+'. Giá gốc đang là ngày '+full(data.origin)+', không dùng để giao dịch.'):stale?note(today()===data.origin?'Giá gốc đã có cho hôm nay, nhưng một số nguồn bổ trợ chưa cập nhật. Chỉ dùng để tham khảo.':'Giá gốc lấy từ bản tin mới nhất, '+weekday(data.origin).replace('Thứ','thứ')+' '+full(data.origin)+'. Sở thường công bố giá vào chiều các ngày làm việc.').replace('class="tip"','class="tip info"'):'')+(!local?note('Thiếu báo giá tại '+region+'. Các mức dự báo được ước tính từ địa bàn khác, chưa đủ căn cứ để tư vấn mua bán.'):''));
+ html('base','<div class="label">'+(local?'Giá gốc':'Giá tại chỗ')+' · '+region+'</div><div class="value">'+(local?money(a.base)+' <small>đ/kg</small>':'Chưa có giá')+'</div><span class="flag">'+(local?'5 phiên · '+(a.regime||'Thiếu dữ liệu'):'Ước tính liên vùng')+'</span>');
+ html('target',tile('Dự báo '+target+' · T+'+n,f.price,local?(change?delta(change)+' đ/kg so với giá gốc':'Giữ nguyên giá gốc')+(f.test?.[0]!=null?'<br>Khoảng '+money(f.test[0])+' – '+money(f.test[1]):''):'Ước tính liên vùng'));
+ const wpct=w&&w[6]!=null?'<strong class="'+(w[6]>0?'g':w[6]<0?'r':'')+'">'+sign(w[6])+dec(w[6],2)+'%</strong> so với tuần trước':'Thiếu tuần đối chiếu';
+ html('weekly',tile('Bình quân 7 ngày',w?.[3],w?wpct:'Thiếu giá tại chỗ'));
+ html('days',a.days.map((d,i)=>'<button data-day="'+(i+1)+'"'+(weekend(d.date)?' class="off" title="Ngày nghỉ, thường không có bản tin"':'')+' aria-pressed="'+(i+1===n)+'">T+'+(i+1)+'<b>'+short(d.date)+'</b></button>').join(''));
+ draw();
+ txt('comp',target+' so với giá gốc '+orig);
+ const p=f.prob, low=p&&p[3]<5;
+ if(p){
+  html('prob',['Tăng','Đứng giá','Giảm'].map((s,i)=>'<div class="split"><span>'+s+'</span><b>'+pct(p[i])+'</b></div><div class="track"><div style="background:'+['#128463','#8a9c98','#cd5852'][i]+';width:'+(100*p[i])+'%"></div></div>').join(''));
+  const order=p.slice(0,3).map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]), close=order[0][0]-order[1][0]<.1;
+  html('insight','<b>'+(low?'Ít ngày đối chiếu':close?'Chưa có hướng rõ ràng':['Nghiêng về tăng giá','Nghiêng về đứng giá','Nghiêng về giảm giá'][order[0][1]])+'</b><p>Trong 100 trường hợp tương tự, mô hình ước tính giá tăng khoảng '+Math.round(100*p[0])+' lần, đứng giá '+Math.round(100*p[1])+' lần và giảm '+Math.round(100*p[2])+' lần. '+
+   (low?(off?weekday(f.date)+' thường không có bản tin giá, nên con số này chỉ để tham khảo.':'Chưa có đủ 5 mẫu cùng thứ với ngày đích, nên con số này chỉ để tham khảo.'):close?'Hai khả năng cao nhất gần bằng nhau, không nên dựa vào hướng này để quyết định.':'Đây là khả năng cao nhất, không phải điều chắc chắn.')+'</p>');
+ }else{html('prob','');txt('insight','Chưa đủ quan sát tại địa phương để ước tính xác suất tăng, giảm hoặc đứng giá.')}
+ showChecks(name,a);
+ txt('compTitle',name+' tại 5 địa bàn · '+target);
+ html('comparisons',table(['Địa bàn','Giá gốc','Dự báo','Thay đổi','5 phiên'],group.areas.map((b,i)=>['<button data-region="'+i+'">'+b.name+'</button>',money(b.base),money(b.days[n-1].price),b.base?delta(b.days[n-1].price-b.base):'—',b.base?b.regime||'—':'Liên vùng']),index));
+ txt('cropTitle',name+' · '+a.name+' · Đồng/kg');
+ html('forecasts',table(['Ngày','Dự báo','Tăng','Đứng','Giảm'],a.days.map((v,i)=>['<button data-day="'+(i+1)+'">'+brief(v.date)+' '+short(v.date)+(v.prob?.[3]<5?' *':'')+'</button>',money(v.price),...[0,1,2].map(k=>pct(v.prob?.[k]))]),n-1));
+ txt('fine',local?'Đứng giá nghĩa là giá đích bằng giá gốc. Dấu * chỉ ngày có ít hơn 5 mẫu cùng thứ.':'Chưa có xác suất kiểm chứng tại địa bàn này.');
+ html('review',!w?'<p class="sub space">Chưa đủ báo giá tuần tại '+region+'.</p>':'<p class="space">Từ '+short(w[0])+' đến '+short(w[1])+', '+region+' có '+w[2]+' ngày ghi nhận giá, dao động từ '+money(w[4])+' đến '+money(w[5])+' đ/kg. '+(w[6]!=null?'Bình quân '+w[7]+' cặp ngày cùng thứ '+(w[6]>0?'tăng '+dec(w[6],2)+'%':w[6]<0?'giảm '+dec(-w[6],2)+'%':'không đổi')+' so với tuần trước.':'Chưa đủ cặp ngày để so sánh.')+'</p><details><summary>Các tuần đã kết thúc</summary><div class="scroll">'+table(['Tuần','Bình quân','Thấp nhất','Cao nhất'],a.weeks.slice(1).map(t=>[short(t[0])+' – '+short(t[1]),money(t[3]),money(t[4]),money(t[5])]))+'</div></details>');
+ txt('lotsTitle','Kịch bản '+mode+' hàng · '+orig+' và '+target);
+ const lot=f.lots?.[role*3+fee];
+ $('fees').disabled=$('role').disabled=!lot;
+ const eligible=!!lot&&lot[6]&&lot[7]&&!low&&!stale;
+ html('advice',!lot?'<p class="tile">Thiếu dữ liệu để mô phỏng chia lô.</p>':
+ '<div class="space"><span class="flag '+(eligible?'':'amber')+'">'+(eligible?'Đạt sàng lọc':stale?'Chỉ đối chiếu lịch sử':'Chưa đủ căn cứ giao dịch')+'</span></div>'+
+ line('Chi phí chờ',money(lot[0])+' đ/kg')+
+ (lot[6]&&!low&&data.fresh?line('Tỷ lệ '+mode+' ngày '+orig,pct(lot[1]))+line('Tỷ lệ '+mode+' ngày '+target,pct(1-lot[1])):'<p class="sub space">Tỷ lệ tạm ẩn do thiếu mẫu hoặc giới hạn rủi ro.</p>')+
+ line('So với '+mode+' ngay',delta(lot[2])+' đ/kg')+
+ '<p class="tile">Thử lại trên '+lot[5]+' lô trước đây, làm theo mô hình '+(lot[2]>0?'lợi hơn ':lot[2]<0?'thiệt hơn ':'bằng ')+mode+' ngay'+(lot[2]?' '+money(Math.abs(lot[2]))+' đ/kg sau chi phí, tức khoảng '+perTon(lot[2]):'')+'.'+(lot[3]!=null&&lot[4]!=null?lot[3]<=0&&lot[4]>=0?' Kết quả có thể từ '+money(lot[3])+' đến '+sign(lot[4])+money(lot[4])+' đ/kg, gồm cả mức 0, nên chưa chắc có lợi.':' Kết quả có thể từ '+sign(lot[3])+money(lot[3])+' đến '+sign(lot[4])+money(lot[4])+' đ/kg.':'')+'</p><p class="fine space">Mô phỏng nghiên cứu, chưa tính phí tách lô.</p>');
+ const s=group.stats[n], t=f.test, better=local?a.days.filter(d=>(d.model?d.model[0]:d.test[2])<d.test[3]).length:0, shown=local?a.days.filter(d=>d.price!==a.base).length:0;
+ html('validation',(local?'<p class="sub">Lệch bình quân khi thử lại trên dữ liệu cũ, đ/kg. Cột càng thấp càng tốt.</p><div class="legend"><span><i class="bar"></i>Mô hình học máy</span><span><i class="bar base"></i>Giữ nguyên giá</span></div><div id="err-plot"></div>'+
+  '<p class="tile">Dự báo càng xa thì càng dễ lệch. Mô hình lệch ít hơn ở '+better+'/7 kỳ'+(shown?'. Trang dùng mức khác giá gốc ở '+shown+'/7 kỳ.':', nhưng chưa kỳ nào hơn đủ rõ, nên trang dùng giá gốc làm dự báo.')+'</p>'+
+  '<div class="space">'+line('Mô hình lệch ở T+'+n,money(f.model?f.model[0]:t[2])+' đ/kg')+line('Giữ nguyên giá lệch',money(t[3])+' đ/kg')+'</div>':'')+
+  line('Đoán đúng tăng, giảm hay đứng giá',pct(s[1]))+line('Đoán theo tần suất quá khứ',pct(s[2]))+
+  '<p class="fine space">'+name+' T+'+n+', '+s[0]+' ngày thử. '+(s[5]>0?'Xác suất của mô hình tốt hơn tần suất quá khứ ở mức tin cậy 95%.':s[6]<0?'Xác suất của mô hình kém hơn tần suất quá khứ.':'Chưa đủ bằng chứng mô hình đoán hướng giá tốt hơn tần suất quá khứ.')+'</p>');
+ if(local)drawErrors(a);
+ const q=new URLSearchParams({crop,area:index,day:n,role,fee,contract:contractIndex});
+ history.replaceState(null,'','?'+q+(crop==='coffee'&&location.hash==='#london'?'#london':''));
+}
+function choose(target){
+ const button=target.closest('button'); if(!button)return;
+ if(button.dataset.day){n=+button.dataset.day;const parent=button.closest('#days')?'days':'forecasts';render();$(parent).querySelector('[data-day="'+n+'"]').focus({preventScroll:true})}
+ else if(button.dataset.region){index=+button.dataset.region;render();$('area').focus({preventScroll:true});$('byline').scrollIntoView({block:'start'})}
+ else if(['coffee','pepper'].includes(button.id)){crop=button.id;render()}
+}
+$('app').onclick=e=>choose(e.target);
+$('area').onchange=()=>{index=$('area').selectedIndex;render()};
+$('period').onchange=draw;
+$('ck-h').onchange=()=>{ckH=+$('ck-h').value;render()};
+$('role').onchange=$('fees').onchange=render;
+$('role').selectedIndex=int('role',2,0);$('fees').selectedIndex=int('fee',2,1);
+$('share').onclick=async()=>{
+ const link=location.href;
+ try{await navigator.clipboard.writeText(link);txt('feedback','Đã sao chép link tới lựa chọn này');$('feedback').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('feedback').hidden=true,2600)}
+ catch{$('fallback').hidden=false;$('fallback').value=link;$('fallback').select()}
+};
+let wide=0;window.addEventListener('resize',()=>{if(data&&innerWidth!==wide){wide=innerWidth;render()}});
+async function start(){
+ try{
+ const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('unavailable');
+ data=await r.json();html('area',data.coffee.areas.map(a=>'<option>'+a.name+'</option>').join(''));$('app').hidden=false;render();if(location.hash==='#london')$('london').scrollIntoView({block:'start'})
+ }catch(e){$('app').hidden=true;html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
+}
+start();
+</script></body></html>
