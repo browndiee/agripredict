@@ -127,6 +127,7 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 .odds-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}
 #odds-confidence{font-size:.9rem;line-height:1.4;color:#d4e6dd}
 #send-odds{background:transparent;color:white;flex-shrink:0;font-size:.88rem;border-color:#d2ebdc80}
+#conditional-prices{color:#d4e6dd;line-height:1.45;font-size:.93rem;margin-top:6px}#conditional-prices:empty{display:none}
 #copy-odds{display:block;width:100%;padding:10px;border-radius:8px;min-height:8rem}
 #chances td,#chances th{font-variant-numeric:tabular-nums}
 #chances td:nth-child(2){color:#096645;font-weight:650}
@@ -145,6 +146,7 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 <div id="odds-panel" hidden>
  <div id="primary-odds"></div>
  <div class="odds-actions"><span id="odds-confidence"></span><button id="send-odds" type="button">Chia sẻ dự báo</button></div>
+ <p id="conditional-prices"></p>
  <textarea id="copy-odds" readonly hidden aria-label="Nội dung dự báo để sao chép"></textarea>
 </div>
 <p id="verdict"></p><p id="lead"></p><p id="byline">Đang tải kết quả nghiên cứu…</p><button id="to-tonight" hidden>Xem giá dự đoán sáng mai theo London</button></div>
@@ -386,7 +388,7 @@ function signal(a){
  const f=a.days[0], seen=record(1), out=(state,why,dir=0)=>({state,why,dir});
  if(a.base==null)return out('area','Địa bàn này không có báo giá tại chỗ. Mức giá được suy ra từ nơi khác nên chưa đủ căn cứ để đoán hướng.');
  if(data.origin<expected()||data.backup)return out('old','Trang chưa nhận được bản tin mới nhất, nên không đoán hướng từ giá cũ.');
- if(crop!=='coffee')return out('pepper','Hồ tiêu chưa có tín hiệu đủ mạnh để khẳng định một chiều giá. Hãy xem cả khả năng đứng giá.');
+ if(crop!=='coffee')return out('pepper','Mức chênh lệch xác suất chưa đủ để đưa ra khuyến nghị mua bán hồ tiêu.');
  if(!f.london)return out('missing','Hôm nay chưa đủ số liệu để đoán hướng.');
  if(f.missingLondon&&londonLatest()?.verified&&londonLatest().inside)return out('ahead','Bản tin đã ghi giá London mới nhất vừa đối chiếu. Không cộng biến động này lần nữa.');
  if(f.missingLondon)return londonLatest()?.guess?out('ahead','Bản tin nhiều khả năng đã ghi giá London mới nhất, nên không còn tin nào từ London để đoán bản tin sau.'):out('london','Hôm nay thiếu giá London khớp với bản tin. Đó là tín hiệu duy nhất từng giúp đoán đúng hướng, nên trang chưa thể đoán.');
@@ -633,19 +635,33 @@ function oddsOf(prob){
  return units.map(v=>v/1000);
 }
 let message='';
+function relativePrice(value,base){
+ return money(value)+' đ/kg ('+sign(value-base)+dec(100*(value-base)/base,1)+'%)';
+}
+function probabilityText(a,f){
+ const p=oddsOf(f.prob);
+ if(!p)return 'Chưa đủ dữ liệu tính xác suất tại '+a.name+'.';
+ if(f.prob[3]<5)return 'Ngày này ít có bản tin để đối chiếu.';
+ const diff=100*(p[0]-p[2]);
+ if(p[1]>p[0]&&p[1]>p[2])return 'Đứng giá có xác suất cao nhất, ở mức '+pct(p[1])+'.';
+ if(Math.abs(diff)<.05)return 'Xác suất tăng và giảm bằng nhau sau khi làm tròn.';
+ return 'Xác suất '+(diff>0?'tăng cao hơn giảm':'giảm cao hơn tăng')+' '+dec(Math.abs(diff))+' điểm phần trăm.';
+}
 function showChances(a,f,name,stale){
  const chances=oddsOf(f.prob), check=data[crop].direction?.[n], shortSample=f.prob?.[3]<5;
  $('odds-panel').hidden=!chances;
  $('copy-odds').hidden=true;
  txt('outlook-date',chances?'Xác suất giá ngày '+full(f.date):'Ước tính liên vùng ngày '+full(f.date));
- if(!chances){message='';html('primary-odds','');return}
+ if(!chances){message='';html('primary-odds','');txt('conditional-prices','');return}
  const labels=['Tăng','Đứng giá','Giảm'], colors=['rise','same','fall'];
  html('primary-odds',chances.map((v,i)=>'<div class="'+colors[i]+'"><span>'+labels[i]+'</span><b>'+pct(v)+'</b><i aria-hidden="true"><em style="width:'+(v*100)+'%"></em></i></div>').join(''));
  const evidence=shortSample?'Ít mẫu cùng thứ, chỉ tham khảo.':check?.beatsPrior&&f.pooled?'Điểm xác suất tốt hơn tần suất lịch sử ở kỳ này.':'Chưa vượt rõ tần suất lịch sử ở kỳ này.';
  const notice='So với '+money(a.base)+' đ/kg ngày '+short(data.origin)+'. '+(stale?'Dùng bản tin gần nhất. ':'')+evidence;
  txt('odds-confidence',notice);
+ const moves=f.scenarios?'Nếu tăng, mức tham khảo là '+relativePrice(f.scenarios[1],a.base)+'. Nếu giảm, mức tham khảo là '+relativePrice(f.scenarios[0],a.base)+'.':'';
+ txt('conditional-prices',moves);
  message=['AgriPredict · '+name+' · '+a.name,full(f.date)+' so với '+full(data.origin)+' ('+money(a.base)+' đ/kg)',
-          chances.map((v,i)=>labels[i]+' '+pct(v)).join(' · '),evidence,'Xác suất tham khảo, không phải mức thay đổi giá hay lệnh mua bán.'].join('\n');
+          chances.map((v,i)=>labels[i]+' '+pct(v)).join(' · '),moves,evidence,'Các mức giá là kịch bản theo lịch sử. Không phải lệnh mua bán.'].filter(Boolean).join('\n');
 }
 $('send-odds').onclick=async()=>{
  if(!message)return;
@@ -670,8 +686,8 @@ function render(){
  txt('title','Giá '+name.toLowerCase()+' '+region);
  showChances(a,f,name,stale);
  const s1=signal(a);
- txt('verdict',s1.state==='call'?(s1.dir>0?'▲':'▼')+' Bản tin '+lowerDay(a.days[0].date)+' '+short(a.days[0].date)+' nghiêng về '+way(s1.dir)+'.':'Chưa biết giá sẽ tăng hay giảm. Hãy xem cả ba khả năng.');
- txt('lead',s1.why+(s1.state==='call'?' Đây là bản tin bắt kịp giá London, không phải đoán trước thị trường. Các ngày sau đó thì trang chưa đoán được hướng.':' Điều này không có nghĩa là giá sẽ đứng yên.'));
+ txt('verdict',s1.state==='call'?(s1.dir>0?'▲':'▼')+' Bản tin '+lowerDay(a.days[0].date)+' '+short(a.days[0].date)+' nghiêng về '+way(s1.dir)+'.':probabilityText(a,f));
+ txt('lead',s1.why+(s1.state==='call'?' Đây là bản tin bắt kịp giá London, không phải đoán trước thị trường. Các ngày sau đó thì trang chưa đoán được hướng.':' Chiều giá thực tế vẫn có thể khác.'));
  txt('byline','Bản tin '+lowerDay(data.origin)+' '+full(data.origin));
  txt('stamp','Cập nhật '+data.generated.slice(11,16)+' · '+full(data.generated.slice(0,10))+' (VN)');
  html('status',(data.backup?note('Không kết nối được kho dữ liệu. Đang hiển thị bản dự phòng ngày '+full(data.origin)+'.'):old?note('Thiếu bản tin '+full(expected())+'. Giá gần nhất đang là ngày '+full(data.origin)+', không dùng để giao dịch.'):stale?note(today()===data.origin?'Giá gần nhất đã có cho hôm nay, nhưng một số nguồn bổ trợ chưa cập nhật. Chỉ dùng để tham khảo.':'Giá gần nhất lấy từ bản tin mới nhất, '+weekday(data.origin).replace('Thứ','thứ')+' '+full(data.origin)+'. Sở thường công bố giá vào chiều các ngày làm việc.').replace('class="tip"','class="tip info"'):'')+(!local?note('Thiếu báo giá tại '+region+'. Các mức dự báo được ước tính từ địa bàn khác, chưa đủ căn cứ để tư vấn mua bán.'):''));
@@ -683,7 +699,7 @@ function render(){
  html('weekly',moved==null?'<div class="label">Đã qua · 5 phiên gần nhất</div><div class="value">Chưa đủ giá</div>':'<div class="label">Đã qua · 5 phiên gần nhất</div><div class="value">'+(moved?(moved>0?'Đã tăng ':'Đã giảm ')+money(Math.abs(moved)):'Không đổi')+'</div><div class="muted">Từ '+money(start[1])+' ngày '+short(start[0])+'. Đây không phải dự báo cho những ngày tới.</div>');
  html('days',a.days.map((d,i)=>{
   const s=span(d), shut=local&&!s&&weekend(d.date), k=call(a,d), main=!local?money(d.price):s?s.replace(' – ',' –<br> '):shut?'Nghỉ':'Chưa có khoảng';
-  const note=!local?'Ước tính':k?(k>0?'▲':'▼')+' Nghiêng về '+way(k):shut?'Không có bản tin':'Chưa rõ hướng';
+  const note=!local?'Ước tính':k?(k>0?'▲':'▼')+' Nghiêng về '+way(k):shut?'Không có bản tin':d.prob?'↑ '+pct(oddsOf(d.prob)[0])+' · ↓ '+pct(oddsOf(d.prob)[2]):'Chưa rõ hướng';
   return '<button data-day="'+(i+1)+'" class="'+(weekend(d.date)?'off ':'')+(k?'told':'')+'" aria-pressed="'+(i+1===n)+'"><span class="day">'+brief(d.date)+' '+short(d.date)+'</span><b>'+main+'</b><span class="state">'+note+'</span></button>'}).join(''));
  draw();
  txt('comp',target+' so với giá gần nhất '+orig);
@@ -696,7 +712,7 @@ function render(){
  }else{html('prob','');txt('insight','Chưa đủ quan sát tại địa phương để ước tính xác suất tăng, giảm hoặc đứng giá.')}
  showTonight(a);showCalls(a,name);showDirection(group,a,f,name);showAccuracy(name,a);showChecks(name,a);
  txt('compTitle',name+' tại 5 địa bàn · '+target);
- html('comparisons',table(['Địa bàn','Giá gần nhất','Hướng giá','Khoảng giá'],group.areas.map((b,i)=>{const d=b.days[n-1], k=call(b,d);return ['<button data-region="'+i+'">'+b.name+'</button>',money(b.base),b.base==null?'Ước tính '+money(d.price):k?(k>0?'▲ Nghiêng về tăng':'▼ Nghiêng về giảm'):'Chưa rõ',span(d)||'—']}),index));
+ html('comparisons',table(['Địa bàn','Giá gần nhất','Tăng','Đứng','Giảm','Hướng giá','Khoảng giá'],group.areas.map((b,i)=>{const d=b.days[n-1], k=call(b,d);return ['<button data-region="'+i+'">'+b.name+'</button>',money(b.base),...(oddsOf(d.prob)||[null,null,null]).map(pct),b.base==null?'Ước tính '+money(d.price):k?(k>0?'▲ Nghiêng về tăng':'▼ Nghiêng về giảm'):'Chưa rõ',span(d)||'—']}),index));
  txt('cropTitle',name+' · '+a.name+' · Đồng/kg');
  html('forecasts',table(['Ngày','Tăng','Đứng','Giảm','Nếu tăng','Nếu giảm'],a.days.map((v,i)=>['<button data-day="'+(i+1)+'">'+brief(v.date)+' '+short(v.date)+(v.prob?.[3]<5?' *':'')+'</button>',...(oddsOf(v.prob)||[null,null,null]).map(pct),money(v.scenarios?.[1]),money(v.scenarios?.[0])]),n-1));
  txt('fine',local?'Đứng giá nghĩa là giá đích bằng giá gần nhất. Dấu * chỉ ngày có ít hơn 5 mẫu cùng thứ.':'Chưa có xác suất kiểm chứng tại địa bàn này.');
