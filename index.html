@@ -58,6 +58,13 @@ section{padding:26px 0}section+section{border-top:1px solid var(--line)}
 #ld-warning .tip{margin:12px 0 0}
 .tile{margin-top:14px;font-size:.95rem;max-width:80ch;color:#33504a}.tile p{margin-top:4px}
 
+/* Tonight's London move, typed in by the reader */
+#tonight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 40px;padding:24px 28px;margin:14px 0;border:1px solid var(--line);border-radius:16px;background:var(--wash)}
+#tonight .head,#tonight>.fine{grid-column:1/-1;margin:0}
+.ask{display:grid;gap:12px;align-content:start}.ask label{display:grid;gap:4px;font-weight:600;font-size:.95rem}.ask input,.ask select{width:100%;min-height:46px;padding:8px 12px;border:1px solid #c4d0c9;border-radius:10px;background-color:#fff;font-size:1.05rem;font-weight:600}.ask small{font-weight:400}
+#ln-out .value{font-size:2.3rem}#ln-out .way{font-size:1.25rem;font-weight:700}
+#to-tonight{justify-self:start;background:var(--lime);border-color:var(--lime);color:var(--deep)}
+
 /* Charts */
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.87rem;color:var(--soft);margin:12px 0 4px}.legend span{display:inline-flex;align-items:center}
 .legend i{display:inline-block;margin-right:7px;width:21px;border-top:3px solid #12815e}.legend i.future{border-top:3px dashed var(--guess)}.legend i.none{border-top-color:#7f8f89}.legend i.reach,.legend i.rest,.legend i.bar{border:0;width:14px;height:14px;border-radius:3px}.legend i.reach{background:#bd631e40}.legend i.rest{background:#e2e8e4}.legend i.bar{background:var(--guess)}.legend i.bar.base{background:#7f8f89}.legend i.dot{border:0;width:11px;height:11px;border-radius:50%;background:#12815e}.legend i.ring{width:14px;height:14px;border:2.5px solid var(--guess);border-radius:50%}.legend i.target{border-top:2px dashed var(--soft)}
@@ -99,7 +106,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;font-size:.88rem;col
 #scenario-cards{gap:8px}#scenario-cards>div{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center}
 #scenario-cards p{grid-column:2;text-align:right;font-size:.85rem;margin:0}#scenario-cards .value{font-size:1.15rem}
 .reading,.terms{grid-template-columns:1fr;gap:16px}.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.wrap{width:calc(100% - 32px)}.pair{grid-template-columns:1fr}.pair>section+section{border-top:1px solid var(--line)}
+@media(max-width:760px){#tonight{grid-template-columns:1fr;padding:18px 16px}.wrap{width:calc(100% - 32px)}.pair{grid-template-columns:1fr}.pair>section+section{border-top:1px solid var(--line)}
 .masthead{min-height:60px}.actions time{display:none}.controls{padding:6px 0 20px;gap:10px}.tabs{width:100%}.tabs button{flex:1}.controls label{width:100%;justify-content:space-between}.controls select{flex:1;max-width:70%}
 #lead{font-size:1rem}.figures{grid-template-columns:1fr;gap:18px 0;margin-top:20px;padding-bottom:26px}.figures>div{padding:0;border:0}.figures .value{font-size:1.4rem}.figures>div:first-child .value{font-size:2.5rem}.figures .muted,.figures .label{font-size:.85rem}
 main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
@@ -113,7 +120,7 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 <div class="actions"><time id="stamp"></time><button id="share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M10 6l2-2a5.6 5.6 0 0 1 8 8l-2 2m-4 4-2 2a5.6 5.6 0 0 1-8-8l2-2"/></svg>Sao chép link</button></div></header>
 <div id="controls" class="controls" hidden><div class="tabs" role="group" aria-label="Nông sản"><button id="coffee"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.2" ry="11.1" transform="rotate(37 12 12)"/><path d="M18 3 Q10 6 12 12T6 21" class="crease" stroke-width="1.6" fill="none"/></svg>Cà phê</button><button id="pepper"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="11" r="4"/><circle cx="12" cy="17" r="4.5"/><circle cx="18" cy="10" r="4"/><path d="M12 8C11 4 12 1 21 1Q20 6 12 8M12 9Q5 9 4 2Q11 2 12 9"/></svg>Hồ tiêu</button></div>
 <label>Địa bàn <select id="area"></select></label></div>
-<div class="answer" aria-live="polite"><p id="title" class="kicker"></p><h1 id="verdict">Giá cà phê và hồ tiêu Tây Nguyên</h1><p id="lead"></p><p id="byline">Đang tải kết quả nghiên cứu…</p></div>
+<div class="answer" aria-live="polite"><p id="title" class="kicker"></p><h1 id="verdict">Giá cà phê và hồ tiêu Tây Nguyên</h1><p id="lead"></p><p id="byline">Đang tải kết quả nghiên cứu…</p><button id="to-tonight" hidden>Nhập giá London tối nay để tính giá sáng mai</button></div>
 <div id="figures" class="figures" hidden><div id="base"></div><div id="target"></div><div id="weekly"></div></div>
 </div></div>
 <div id="app" hidden>
@@ -123,6 +130,12 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 <div id="status"></div>
 
 <div id="v-forecast" role="tabpanel" aria-labelledby="t-forecast">
+<section id="tonight" hidden><div class="head"><div><h2>Tính giá cà phê sáng mai từ giá London tối nay</h2><p class="sub">Phiên London mở từ 16:00 đến 0:30 giờ Việt Nam vào mùa đông, từ 15:00 đến 23:30 vào mùa hè.</p></div></div>
+<div class="ask"><label>London tối nay đổi bao nhiêu %?<input id="ln-move" inputmode="text" autocomplete="off" placeholder="Ví dụ 1,5 hoặc -2" aria-describedby="ln-move-help"><small class="muted" id="ln-move-help">So với giá đóng cửa phiên trước, cùng kỳ hạn. Giảm thì thêm dấu trừ.</small></label>
+<label>Giá thị trường hôm nay, đ/kg<input id="ln-base" inputmode="numeric" autocomplete="off" aria-describedby="ln-base-help"><small class="muted" id="ln-base-help"></small></label>
+<label>Phiên London<select id="ln-phase"><option value="open">Đang giao dịch</option><option value="closed">Đã đóng cửa</option></select></label></div>
+<div id="ln-out" aria-live="polite"></div>
+<p class="fine">Chỉ nhập mức đổi của phiên tối nay. Phiên tối qua đã nằm trong giá thị trường hôm nay, nhập lại sẽ tính hai lần. Con số này chỉ dùng cho buổi sáng ngay sau phiên London đó.</p></section>
 <section><div class="head"><div><h2>Giá đã qua và 7 ngày tới</h2><p class="sub">Đồng/kg. Chọn một ngày để xem chi tiết.</p></div><select id="period" aria-label="Khoảng lịch sử"><option value="14">14 ngày qua</option><option value="30">30 ngày qua</option><option value="45">45 ngày qua</option></select></div>
 <div class="legend"><span id="real"><i></i>Giá đã công bố</span><span><i class="future none" id="mid-key"></i><span id="mid-name">Giá gần nhất, để so sánh</span></span><span id="band-key"><i class="reach"></i>Khoảng giá có thể xảy ra</span><span><i class="rest"></i>Ngày nghỉ, không có bản tin</span></div>
 <div id="plot"></div><div class="week" id="days" role="group" aria-label="Chọn ngày dự báo"></div>
@@ -173,6 +186,7 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 <div><dt>Khoảng giá có thể xảy ra</dt><dd>Được đặt để chứa khoảng 8 trong 10 lần giá thật. Khoảng càng rộng thì càng khó đoán. Khoảng giá không cho biết hướng.</dd></div>
 <div><dt>Lệch bình quân</dt><dd>Trung bình khoảng cách giữa dự báo và giá thật, không kể cao hơn hay thấp hơn. Lệch 1.000 đ/kg là 1 triệu đồng mỗi tấn.</dd></div>
 <div><dt>Phiên London dẫn trước</dt><dd>Bản tin Sở thường chậm hơn thị trường một ngày. Dự báo cà phê dùng phiên London đã đóng cửa nhưng bản tin chưa kịp phản ánh.</dd></div>
+<div><dt>Tính giá sáng mai từ London</dt><dd>Giá trong nước thường đi theo khoảng 46% mức đổi của London. Lấy giá thị trường hôm nay cộng phần đó thì ra con số cho sáng mai. Chỉ nêu hướng khi mức tính ra trên 0,6%.</dd></div>
 <div><dt>Giữ nguyên giá</dt><dd>Cách đoán đơn giản nhất: giá ngày tới bằng giá hôm nay. Mô hình chỉ có ích khi đoán sát hơn cách này.</dd></div>
 <div><dt>Đã qua, 5 phiên gần nhất</dt><dd>Giá đã thay đổi bao nhiêu qua 5 bản tin vừa rồi. Giá vừa tăng không có nghĩa là sẽ tăng tiếp.</dd></div></dl>
 <details><summary>Nguồn dữ liệu và cách làm</summary><p>Đề tài đối chiếu giá nông sản địa phương với dữ liệu nhập khẩu, thời tiết, tồn kho và tỷ giá. Từng phương án được thử lại theo đúng thứ tự thời gian và so với cách giữ nguyên giá. Năm địa bàn được giữ theo địa giới của chuỗi số liệu lịch sử. Mức giá dự báo và xác suất tăng giảm là hai phép tính riêng, nên có thể không cùng chiều.</p><p>Giá cà phê dùng để chấm điểm lấy từ Hệ thống thông tin thị trường nông sản, Viện Chiến lược, Chính sách nông nghiệp và môi trường, <a href="https://thitruongnongsan.gov.vn/" rel="noopener" target="_blank">thitruongnongsan.gov.vn</a>.</p></details></section>
@@ -359,6 +373,41 @@ function reachBar(a,f){
  const [lo,hi]=f.test, at=Math.max(0,Math.min(100,100*(a.base-lo)/(hi-lo)));
  return '<div class="reach-bar" aria-hidden="true"><i style="left:'+at+'%"></i></div><div class="reach-ends" aria-hidden="true"><span>'+(a.base>lo?'Giảm tới '+money(a.base-lo):'')+'</span><span>'+(hi>a.base?'Tăng tới '+money(hi-a.base):'')+'</span></div>';
 }
+// Next morning's price from tonight's London move, typed in by the reader. PASS is the share of a London move
+// that reaches the local market by the next morning. It was tested on market prices, not on the bulletin, so the
+// starting price must be today's market price: the bulletin may still be one London session behind.
+const PASS=.46, CLEAR=.006;
+let baseTyped=false, baseFor='';
+function percentOf(text){const t=text.trim().replace(/[−–]/g,'-').replace(/\s|%/g,'').replace(',','.');return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)?+t:null}
+function priceOf(text){const t=text.replace(/\s|đ|\/kg/g,'');return /^(\d{5,6}|\d{2,3}[.,]\d{3})$/.test(t)?+t.replace(/[.,]/,''):null}
+function nextMorning(base,percent){const change=PASS*Math.log(1+percent/100);return {price:Math.round(base*Math.exp(change)/100)*100,dir:Math.abs(change)>CLEAR?Math.sign(change):0}}
+function londonOpen(){
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(v=>[v.type,v.value])), at=+p.hour*60+ +p.minute;
+ return !['Sat','Sun'].includes(p.weekday)&&at>=540&&at<1050;
+}
+function showTonight(a){
+ $('tonight').hidden=$('to-tonight').hidden=crop!=='coffee';if(crop!=='coffee')return;
+ const key=a.name+data.origin, f=a.days[0], matched=a.base!=null&&f.london&&!f.missingLondon;
+ if(key!==baseFor){baseFor=key;baseTyped=false}
+ if(!baseTyped)$('ln-base').value=a.base==null?'':money(matched?Math.round(f.price/100)*100:a.base);
+ txt('ln-base-help',a.base==null?a.name+' không có báo giá trong dữ liệu. Hãy nhập giá đang mua bán tại chỗ.':baseTyped?'Đang dùng giá bạn nhập.':
+  (matched&&f.price!==a.base?'Lấy từ bản tin '+short(data.origin)+' ('+money(a.base)+'), đã cộng phần London mà bản tin chưa kịp phản ánh.':'Lấy từ bản tin '+short(data.origin)+(matched?'.':', có thể chậm một ngày.'))+' Nếu biết giá mua bán hôm nay, hãy sửa lại cho đúng.');
+ drawTonight();
+}
+function drawTonight(){
+ const typed=$('ln-move').value, m=percentOf(typed), base=priceOf($('ln-base').value), ask=t=>html('ln-out','<p class="muted">'+t+'</p>');
+ if(!typed.trim())return ask('Nhập mức thay đổi của London để xem giá dự đoán cho sáng mai.');
+ if(m==null)return ask('Mức thay đổi phải là một con số, ví dụ 1,5 hoặc -2.');
+ if(Math.abs(m)>8)return ask('London hiếm khi đổi quá 8% trong một phiên. Hãy kiểm tra lại con số, cách tính này chưa được thử với mức lớn như vậy.');
+ if(base==null||base<10000||base>350000)return ask('Nhập giá thị trường hôm nay đủ số, ví dụ 75.000.');
+ const r=nextMorning(base,m), gap=r.price-base, closed=$('ln-phase').value==='closed';
+ html('ln-out','<div class="label">Giá dự đoán sáng mai</div><div class="value">'+money(r.price)+' <small>đ/kg</small></div><div class="way">'+(r.dir>0?'▲ Nghiêng về tăng':r.dir<0?'▼ Nghiêng về giảm':'Chưa rõ tăng hay giảm')+'</div><p class="tile">'+(gap?(gap>0?'Cao hơn':'Thấp hơn')+' giá hôm nay '+money(Math.abs(gap))+' đ/kg. ':'Gần như bằng giá hôm nay. ')+
+  (!r.dir?'London đổi chưa tới khoảng 1,3%, quá ít để nói giá trong nước sẽ đi hướng nào.':closed?'Thử lại trên giá trung bình Đắk Lắk và Lâm Đồng từ 2022, khi tín hiệu rõ như vậy thì khoảng 83 trong 100 lần đúng hướng.':'London chưa đóng cửa nên con số còn thay đổi. Mô phỏng ở giữa phiên cho thấy khoảng 74 trong 100 lần đúng hướng, đây chưa phải kết quả đo thật.')+
+  '</p><p class="fine">'+(closed?'Khi thử lại, con số này lệch trung bình khoảng 0,8%, tức '+money(Math.round(base*.008/100)*100)+' đ/kg.':'Hãy nhập lại sau khi London đóng cửa để có con số sát hơn.')+(baseTyped?'':' Các tỷ lệ trên được đo với giá thị trường đúng ngày. Nếu giá ở ô bên bị chậm thì kết quả sẽ kém hơn.')+'</p>');
+}
+$('ln-move').oninput=$('ln-phase').onchange=drawTonight;
+$('ln-base').oninput=()=>{baseTyped=true;txt('ln-base-help','Đang dùng giá bạn nhập.');drawTonight()};
+$('to-tonight').onclick=()=>{if(view!=='forecast')openView('forecast');$('tonight').scrollIntoView({behavior:'instant'});$('ln-move').focus({preventScroll:true})};
 function showCalls(a,name){
  const rows=a.calls||[], board=data.accuracy?.[crop][0], period=data.accuracy?.period;
  const known=crop==='coffee'&&a.base!=null&&board&&board[9]>=30&&board[8]!=null;
@@ -530,7 +579,7 @@ function render(){
   const proven=group.stats[n][5]>0&&(!f.pooled||group.direction[n].beatsPrior);
   html('insight','<p>Trong 100 trường hợp tương tự, mô hình ước tính giá tăng khoảng '+Math.round(100*p[0])+' lần, đứng giá '+Math.round(100*p[1])+' lần và giảm '+Math.round(100*p[2])+' lần. '+(low?(off?weekday(f.date)+' thường không có bản tin giá.':'Chưa có đủ 5 mẫu cùng thứ với ngày đích.'):proven?'Ở mốc này, các con số tốt hơn tần suất quá khứ một chút, nhưng vẫn chưa đủ để nêu hướng giá.':'Ở mốc này, các con số chưa được chứng minh là đúng hơn tần suất quá khứ.')+'</p>');
  }else{html('prob','');txt('insight','Chưa đủ quan sát tại địa phương để ước tính xác suất tăng, giảm hoặc đứng giá.')}
- showCalls(a,name);showDirection(group,a,f,name);showAccuracy(name,a);showChecks(name,a);
+ showTonight(a);showCalls(a,name);showDirection(group,a,f,name);showAccuracy(name,a);showChecks(name,a);
  txt('compTitle',name+' tại 5 địa bàn · '+target);
  html('comparisons',table(['Địa bàn','Giá gần nhất','Hướng giá','Khoảng giá'],group.areas.map((b,i)=>{const d=b.days[n-1], k=call(b,d);return ['<button data-region="'+i+'">'+b.name+'</button>',money(b.base),b.base==null?'Ước tính '+money(d.price):k?(k>0?'▲ Nghiêng về tăng':'▼ Nghiêng về giảm'):'Chưa rõ',span(d)||'—']}),index));
  txt('cropTitle',name+' · '+a.name+' · Đồng/kg');
@@ -585,7 +634,7 @@ function tidy(){
 async function start(){
  try{
  const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('unavailable');
- data=await r.json();tidy();if(!n)n=data.coffee.areas[0].days.findIndex(f=>!weekend(f.date))+1;html('area',data.coffee.areas.map(a=>'<option>'+a.name+'</option>').join(''));for(const k of ['app','controls','figures'])$(k).hidden=false;render()
+ data=await r.json();tidy();$('ln-phase').value=londonOpen()?'open':'closed';if(!n)n=data.coffee.areas[0].days.findIndex(f=>!weekend(f.date))+1;html('area',data.coffee.areas.map(a=>'<option>'+a.name+'</option>').join(''));for(const k of ['app','controls','figures'])$(k).hidden=false;render()
  }catch(e){for(const k of ['app','controls','figures'])$(k).hidden=true;txt('lead','');html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
 }
 start();
