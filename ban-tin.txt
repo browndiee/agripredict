@@ -1,0 +1,40 @@
+AgriPredict DL20261229 | Cà phê và hồ tiêu Đắk Lắk | Dự báo 7 ngày
+Cập nhật 2026-12-29T00:20:33+07:00
+29/12/2026 – 04/01/2027
+Giá gốc ngày 28/12/2026 · Cập nhật lúc 00:20 ngày 29/12/2026 (giờ Việt Nam)
+Mỗi dòng so với giá gốc, không so với hôm trước. Giá tính bằng đ/kg.
+Chưa có đủ báo giá mới cho ngày lập bản tin. Chỉ dùng để đối chiếu, tạm ẩn tỷ lệ giao dịch.
+
+Cà phê · 75.000 đ/kg
+Ngày | Tăng | Đứng giá | Giảm | Khoảng giá
+29/12 | 37,2% | 28,1% | 34,7% | 74.058–75.942
+30/12 | 49,0% | 8,7% | 42,3% | 73.252–76.748
+31/12 | 51,0% | 8,8% | 40,2% | 73.028–76.972
+01/01 | 44,1% | 11,2% | 44,7% | 72.212–77.788
+02/01 * | 46,3% | 6,2% | 47,5% | —
+03/01 * | 47,3% | 4,2% | 48,5% | —
+04/01 | 45,2% | 2,8% | 52,0% | 72.000–78.000
+Kịch bản ngày 04/01 nếu giá tăng là 76.300 đ/kg, nếu giảm là 73.300 đ/kg. Đây là hai mức tham khảo theo từng kịch bản.
+Chưa ghép được phiên London tương ứng với giá cà phê trong nước. Tạm ẩn tỷ lệ giao dịch.
+Người mua · Đối chiếu giá chào với đơn hàng đã cam kết. Chưa có cơ sở mua thêm để đón giá lên.
+Người bán · Kiểm tra giá thu mua sau phí và nhu cầu tiền mặt. Chưa có cơ sở giữ hàng chỉ để chờ giá lên.
+https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=1&view=trade&role=1&fee=1
+
+Hồ tiêu · 133.000 đ/kg
+Ngày | Tăng | Đứng giá | Giảm | Khoảng giá
+29/12 | 19,4% | 66,6% | 14,0% | 132.000–134.000
+30/12 | 32,6% | 40,2% | 27,2% | 131.000–135.000
+31/12 | 33,5% | 35,0% | 31,5% | 131.000–135.000
+01/01 | 37,7% | 26,3% | 36,0% | 131.000–135.000
+02/01 * | 39,2% | 26,2% | 34,6% | —
+03/01 * | 39,1% | 24,5% | 36,4% | —
+04/01 | 41,0% | 19,8% | 39,2% | 130.000–136.000
+Kịch bản ngày 04/01 nếu giá tăng là 134.200 đ/kg, nếu giảm là 131.400 đ/kg. Đây là hai mức tham khảo theo từng kịch bản.
+
+Người mua · Đối chiếu giá chào với đơn hàng đã cam kết. Chưa có cơ sở mua thêm để đón giá lên.
+Người bán · Kiểm tra giá thu mua sau phí và nhu cầu tiền mặt. Chưa có cơ sở giữ hàng chỉ để chờ giá lên.
+https://browndiee.github.io/agripredict/?crop=pepper&area=0&day=1&view=trade&role=1&fee=1
+
+Dấu * chỉ ngày có dưới 5 mẫu cùng thứ. Dấu — cho biết chưa có khoảng giá đủ tin cậy. Tỷ lệ chia lô chỉ hiện ở kỳ gần nhất vượt kiểm định chi phí và rủi ro theo mức phí chuẩn.
+Bản tin phục vụ nghiên cứu. Hãy kiểm tra giá chào thực tế trước khi giao dịch.
+https://browndiee.github.io/agripredict/ban-tin.html

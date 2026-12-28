@@ -2,6 +2,8 @@
 
 Trang xem giá thu mua tham khảo và dự báo 1 đến 7 ngày cho cà phê, hồ tiêu tại Tây Nguyên: https://browndiee.github.io/agripredict/
 
-Kho này chỉ chứa trang web (`index.html`) và số liệu đang hiển thị (`data.json`). Cả hai được GitHub Actions tạo và kiểm tra tự động mỗi ngày, vì vậy không sửa tay ở đây.
+[Bản tin email Đắk Lắk](https://browndiee.github.io/agripredict/ban-tin.html) có dự báo 7 ngày cho cả hai mặt hàng và gợi ý cho người mua, người bán.
+
+GitHub Actions kiểm tra trang, số liệu và bản tin trước khi phát hành. Hai tệp `ban-tin.html` và `ban-tin.txt` chỉ chứa dữ liệu công khai. Mốc trong `daily.txt` chỉ đổi khi đợt tính toán hằng ngày thành công. Địa chỉ người nhận không nằm trong kho này.
 
 Số liệu phục vụ nghiên cứu. Hãy đối chiếu báo giá thực tế trước khi giao dịch.

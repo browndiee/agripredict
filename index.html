@@ -135,11 +135,16 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 @media(max-width:600px){#primary-odds{gap:6px}#primary-odds>div{padding:10px 8px}#primary-odds span{font-size:.83rem}
 .odds-actions{flex-wrap:wrap;gap:6px}#send-odds{font-size:.85rem}#chances td,#chances th{padding:8px 6px;font-size:.85rem}
 #chances button{padding:4px;font-size:.84rem}#odds-confidence{font-size:.85rem}}
+#digest{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-decoration:none;font-size:.9rem;font-weight:650;background:var(--lime);color:var(--deep);border-radius:10px;padding:9px 13px;min-height:40px}
+#digest:hover,#digest:focus-visible{background:white}
+@media(max-width:850px){.actions{gap:8px}.actions time{display:none}}
+@media(max-width:540px){#share{font-size:0;gap:0;padding:10px}#digest{padding:9px;font-size:.85rem}.brand{font-size:1.06rem;gap:5px}.brand svg{width:24px}.masthead{gap:5px;flex-wrap:wrap;padding-block:8px}}
+@media(max-width:370px){#digest svg,.brand svg{display:none}.actions{gap:4px}}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
 <header class="masthead"><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#d3ee95" d="M4 24C2 12 14 5 35 4c1 17-6 30-23 28 3-6 10-13 16-19C17 18 13 22 8 29z"/><path d="M4 36Q14 20 28 13" stroke="#f7fbe9" stroke-width="3" stroke-linecap="round"/></svg><div>Agri<span>Predict</span></div></div>
-<div class="actions"><time id="stamp"></time><button id="share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M10 6l2-2a5.6 5.6 0 0 1 8 8l-2 2m-4 4-2 2a5.6 5.6 0 0 1-8-8l2-2"/></svg>Sao chép link</button></div></header>
+<div class="actions"><time id="stamp"></time><a id="digest" href="ban-tin.html" aria-label="Bản tin email Đắk Lắk, dự báo 7 ngày"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Bản tin email</a><button id="share" aria-label="Sao chép link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M10 6l2-2a5.6 5.6 0 0 1 8 8l-2 2m-4 4-2 2a5.6 5.6 0 0 1-8-8l2-2"/></svg>Sao chép link</button></div></header>
 <div id="controls" class="controls" hidden><div class="tabs" role="group" aria-label="Nông sản"><button id="coffee"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.2" ry="11.1" transform="rotate(37 12 12)"/><path d="M18 3 Q10 6 12 12T6 21" class="crease" stroke-width="1.6" fill="none"/></svg>Cà phê</button><button id="pepper"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="11" r="4"/><circle cx="12" cy="17" r="4.5"/><circle cx="18" cy="10" r="4"/><path d="M12 8C11 4 12 1 21 1Q20 6 12 8M12 9Q5 9 4 2Q11 2 12 9"/></svg>Hồ tiêu</button></div>
 <label>Địa bàn <select id="area"></select></label></div>
 <div class="answer" aria-live="polite"><p id="title" class="kicker"></p><h1 id="outlook-date">Giá cà phê và hồ tiêu Tây Nguyên</h1>
