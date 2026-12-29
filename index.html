@@ -187,6 +187,7 @@ body.sequence-active .controls{padding-bottom:16px}
 @media(max-width:850px){.rf-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:480px){.rf-dates{gap:0;margin-left:44px}.rf-dates button{font-size:.8rem}.rf-legend{font-size:.78rem;gap:5px 10px}.rf-legend span:before{width:14px}.rf-detail{padding:12px}.rf-detail dt,.rf-detail dd{font-size:.87rem}#rf-compare .seq-grid strong{font-size:1.1rem}}
 #v-hybrid section{scroll-margin-top:12px}
+#v-hybrid #hai-huong{scroll-margin-top:74px}
 #v-hybrid .head{align-items:center;gap:12px}
 #v-hybrid .sub{max-width:100ch}
 .hb-switch{display:flex;padding:4px;background:var(--wash);border-radius:12px;gap:4px}
@@ -283,6 +284,7 @@ body.sequence-active .controls{padding-bottom:16px}
  <div class="hb-switch" role="group" aria-label="Đơn vị dự báo"><button id="hb-day">7 ngày</button><button id="hb-week">4 tuần</button></div></div>
  <div id="hb-intro"></div>
  <p id="qt-observed" class="fine" hidden></p>
+ <p><a href="#hai-huong" id="mo-jump" hidden>Kiểm tra tín hiệu tăng, giảm và hiệu quả sau phí ↓</a></p>
  <a href="#hieu-chinh" id="pc-jump" hidden>Xem xác suất sau hiệu chỉnh và kết quả sau phí ↓</a>
  <div id="ad-box">
   <div class="head"><h3 id="ad-regime"></h3><label>Trọng số cho <select id="ad-step"></select></label></div>
@@ -298,6 +300,32 @@ body.sequence-active .controls{padding-bottom:16px}
  <details class="space"><summary>Vì sao có kỳ không dự báo?</summary>
  <p>Trọng số tăng khi mô hình có sai số thấp trong những lần trước gặp cùng trạng thái thị trường. Các ngày gần đây được ưu tiên. Chỉ học từ kết quả đã công bố trước tháng dự báo và có thêm 7 ngày cách ly sau kỳ đích.</p>
  <p>Cần ít nhất 60 ngày gốc, trong đó 10 ngày cùng trạng thái. Xác suất cao nhất phải đạt 55%, vượt lựa chọn tiếp theo ít nhất 15 điểm phần trăm và có 2 trong 3 mô hình đồng thuận. Đây là ngưỡng thử nghiệm, không đảm bảo độ chính xác thực tế.</p></details>
+</section>
+<section id="hai-huong" hidden>
+ <div class="head"><div><h2>Tín hiệu tăng và giảm</h2><p id="mo-title" class="sub"></p></div>
+ <div class="hb-switch" role="group" aria-label="Kỳ theo dõi xu hướng"><button id="mo-day">7 ngày</button><button id="mo-week">4 tuần</button></div></div>
+ <div class="seq-grid" id="mo-market"></div>
+ <p class="fine" id="mo-band"></p>
+ <p class="hb-note" id="mo-status"></p>
+ <div id="mo-signals" class="scroll"></div>
+ <p id="mo-warning" class="fine" hidden></p>
+ <p class="fine" id="mo-live"></p>
+ <details class="space" open><summary>Giá từng vượt biên ±0,6% bao nhiêu lần?</summary>
+ <p class="fine">Tần suất trong quá khứ, theo từng kỳ trên ba vùng. “Đi ngang” bao gồm cả các bước giá nhỏ. Mỗi kỳ so với giá gốc. Không dùng tỷ lệ này làm dự báo cho hôm nay.</p>
+ <div class="scroll" id="mo-history"></div></details>
+ <div class="head"><h3>Kiểm định cuốn chiếu trên ba vùng</h3>
+ <label>So sánh <select id="mo-period" aria-label="Chọn kỳ kiểm định tăng giảm"></select></label></div>
+ <div id="mo-cards" class="seq-grid"></div>
+ <p id="mo-read"></p>
+ <div id="mo-scores" class="scroll"></div>
+ <p id="mo-fees" class="fine"></p>
+ <details class="space"><summary>Cách đo độ tin cậy và kiểm tra sau phí</summary>
+ <p>Giai đoạn chấm từ 20/04 đến 28/12/2026. Mô hình đối chứng kết hợp LSTM, GRU và XGBoost cửa sổ 60 ngày, đã hiệu chỉnh xác suất. Mô hình thử nghiệm cập nhật mỗi ngày theo diễn biến giá tương đồng của Robusta hoặc mùa vụ của hồ tiêu. Chọn cấu hình trên dữ liệu năm 2025. Khi dự báo, chỉ dùng nhãn đã công bố và kỳ đích kết thúc hơn 7 ngày trước ngày gốc.</p>
+ <p>Ngưỡng phát là 55% và cách xác suất đứng thứ hai ít nhất 15 điểm phần trăm. Xác suất cao chưa chắc dự báo đúng. Cột “Đúng trước lọc” tính cả lượt bị giữ lại. Brier càng thấp thì xác suất càng sát kết quả. Các tỷ lệ và lợi ích được bình quân theo ngày gốc, số lượt đếm riêng theo vùng và kỳ.</p>
+ <p id="mo-cost"></p>
+ <p id="mo-risk"></p>
+ <p id="mo-watch"></p>
+ </details>
 </section>
 <section id="hieu-chinh" hidden>
  <div class="head"><div><h2>Hiệu chỉnh xác suất</h2><p class="sub" id="pc-title"></p></div>
@@ -1073,6 +1101,7 @@ function sequenceStudy(){
  txt('seq-eco',(!row[8]&&!row[9]?'Không có lô đạt điều kiện hoãn ở mức phí mẫu. Số 0 do chốt ngay, không chứng minh được lợi nhuận.':'Ít giao dịch vượt ngưỡng, chưa đủ bằng chứng lợi nhuận ổn định.')+' Mỗi số là bình quân theo ngày gốc.');
 }
 const openRefit=location.hash==='#refit';
+const openMotion=location.hash==='#hai-huong';
 let pickedMonth=Math.max(4,int('month',11,11));
 $('rf-h').value=params.get('ahead')==='-1'?'-1':String(int('ahead',7,0));
 function refitLink(){
@@ -1234,6 +1263,78 @@ function hbAudit(g,mode){
  const keys=Object.keys(a),names=['Mô hình',...(group?['Sai số tập chọn']:[]),'MAE','Đúng xu hướng','Brier','Hoãn bán','Hoãn mua'];
  html('hb-rank',table(names,keys.map(k=>{const r=a[k];return [hbChoice(k)+(k===pick?' · đã khóa':''),...(group?[dec(100*r.validation,2)+'%']:[]),money(r.mae),pct(r.hit),dec(r.brier,3),dec(r.sell,2),dec(r.buy,2)]}),keys.indexOf(pick)));
 }
+function motionPanel(a,unit){
+ const panel=a.motion,section=$('hai-huong'),audit=data[crop].motionAudit,day=unit==='d';
+ section.hidden=$('mo-jump').hidden=!panel||!audit;
+ if(section.hidden)return;
+ $('mo-day').setAttribute('aria-pressed',String(day));$('mo-week').setAttribute('aria-pressed',String(!day));
+ const menu=$('mo-period');
+ if(menu.dataset.unit!==unit){
+  menu.replaceChildren(new Option(day?'Gộp 7 kỳ ngày':'Gộp 4 kỳ tuần',unit),
+   ...Array.from({length:day?7:4},(_,i)=>new Option(hbDate(unit+(i+1)),unit+(i+1))));
+  menu.value=unit;menu.dataset.unit=unit;
+ }
+ const s=audit[menu.value],coffee=crop==='coffee';
+ txt('mo-title',(coffee?'Robusta':'Hồ tiêu')+' · '+a.name+' · Giá thực tế đến '+full(data.origin));
+ const prices=new Map(a.history||[]),base=prices.get(data.origin),ago=n=>new Date(Date.parse(data.origin)-n*86400000).toISOString().slice(0,10);
+ const pairs=Array.from({length:7},(_,i)=>[prices.get(ago(i+1)),prices.get(ago(i))]).filter(([x,y])=>x&&y);
+ const before=prices.get(ago(7)),shift=base&&before?base/before-1:null;
+ const ups=pairs.filter(([x,y])=>y>x).length,downs=pairs.filter(([x,y])=>y<x).length;
+ const small=pairs.filter(([x,y])=>x!==y&&Math.abs(y/x-1)<=.006+1e-10).length;
+ html('mo-market',hbBox('Giá gốc',base?money(base)+' đ/kg':'—',full(data.origin))+
+  hbBox('So với 7 ngày trước',shift===null?'—':(shift>0?'+':'')+pct(shift),before?money(before)+' đ/kg · '+short(ago(7)):'Thiếu giá cùng ngày')+
+  hbBox('Tăng / giữ giá / giảm',pairs.length?[ups,pairs.length-ups-downs,downs].join(' / '):'—',pairs.length+' cặp ngày liền nhau có giá trong tuần')+
+  hbBox('Thay đổi nhỏ',pairs.length?small+' lượt':'—','Giá có đổi trong biên ±0,6%'));
+ txt('mo-band',base?'So với giá gốc, từ '+money(Math.ceil(base*994/1000))+' đến '+money(Math.floor(base*1006/1000))+' đ/kg vẫn được tính là đi ngang. '+(coffee?'':'Một bước 500 đ/kg tương ứng '+pct(500/base)+'. ')+
+  'Không nối các ngày thiếu báo giá.':'Không có giá gốc phù hợp để tính biên.');
+ const rows=Object.entries(panel.rows).filter(([k,r])=>k.startsWith(unit)&&r.first>today()).sort();
+ const sent=rows.filter(([,r])=>r.sent),n=sent.filter(([,r])=>r.call!==0).length;
+ txt('mo-status','Chỉ theo dõi nghiên cứu · '+(rows.length?sent.length+'/'+rows.length+' kỳ qua bộ lọc. '+(n?n+' tín hiệu tăng hoặc giảm. ':'Chưa có tín hiệu tăng hoặc giảm đủ ngưỡng. '):'Chưa có kỳ tương lai để xét. ')+
+  (day?'So từng ngày với giá gốc. ':'So giá bình quân từng tuần với giá gốc. ')+'Chưa dùng để khuyến nghị giao dịch.');
+ $('mo-signals').hidden=!sent.length;
+ html('mo-signals',sent.length?table(['Kỳ thử nghiệm','Xu hướng','Tăng','Đi ngang','Giảm','Đúng cùng hướng và kỳ trước đây'],sent.map(([k,r])=>{
+  const v=audit[k],field='new_'+['down','flat','up'][r.call+1];
+  return [hbDate(k)+' · '+full(r.first)+(day?'':' – '+full(r.end)),hbDirection(r.call),...r.prob.map(pct),
+   v[field]?v[field+'_ok']+' / '+v[field]+' lượt ('+pct(v[field+'_ok']/v[field])+')':'Chưa có mẫu'];
+ })):'' );
+ const t=panel.tracking[unit];
+ const caveats=sent.map(([k,r])=>{
+  const v=audit[k],key='new_'+['down','flat','up'][r.call+1];
+  if(v[key]===v.new_n)return hbDate(k)+' luôn cho cùng một kết quả trong mẫu. Tỷ lệ đúng chỉ bằng cách luôn chọn hướng này.';
+  if(v[key]<30)return hbDate(k)+' có dưới 30 lượt cùng hướng để kiểm tra.';
+  if(v[key+'_ok']*2<=v[key])return hbDate(k)+' đúng không quá một nửa số lần đã báo hướng này.';
+  if(v[key]===v.new_sent)return hbDate(k)+' chỉ phát một loại tín hiệu trong mẫu.';
+  return '';
+ }).filter(Boolean);
+ $('mo-warning').hidden=!caveats.length;txt('mo-warning',caveats.join(' '));
+ txt('mo-live','Sổ theo dõi tại '+a.name+' · '+(t.n?t.n+' kỳ có giá đối chiếu, '+t.sent+' kỳ đã phát, đúng '+t.right+' kỳ.':'Chưa có kỳ phát thực tế đã được đối chiếu.')+' Số liệu lịch sử gộp Đắk Lắk, Đắk Nông và Gia Lai.');
+ html('mo-history',table(['Kỳ','Số lượt','Tăng','Đi ngang','Giảm','Vượt biên'],Array.from({length:day?7:4},(_,i)=>{
+  const k=unit+(i+1),v=audit[k],x=v.new_n;
+  return [hbDate(k),money(x),pct(v.new_up_true/x),pct(1-v.band.moved/x),pct(v.new_down_true/x),pct(v.band.moved/x)];
+ })));
+ const b=s.band;
+ txt('mo-risk','Thử cảnh báo vượt biên khi hai mô hình cùng cho xác suất ít nhất 60%. '+(b.alarm?'Đúng '+b.right+'/'+b.alarm+' cảnh báo ('+pct(b.right/b.alarm)+'). ':'Không phát cảnh báo. ')+
+  'Tỷ lệ vượt biên tự nhiên là '+pct(b.moved/s.new_n)+'. '+(b.alarm===s.new_n?'Cảnh báo xuất hiện mọi lượt nên không giúp chọn thời điểm. ':'')+
+  'Brier nhị phân khi lấy trung bình hai mô hình là '+dec(b.brier,4)+', đối chứng '+dec(b.ref,4)+'. Chỉ dùng để kiểm tra lịch sử.');
+ html('mo-cards',hbBox('Báo tăng đúng',s.new_up_ok+' / '+s.new_up+' lượt',s.new_up_true+' lượt tăng thực tế')+
+  hbBox('Báo giảm đúng',s.new_down_ok+' / '+s.new_down+' lượt',s.new_down_true+' lượt giảm thực tế')+
+  hbBox('Báo đi ngang',s.new_flat+' lượt',s.new_flat_ok+' lượt đúng')+
+  hbBox('Không phát',money(s.new_n-s.new_sent)+' lượt',money(s.new_n)+' lượt được chấm'));
+ const bias=!s.new_directional?'Không phát hướng tăng hoặc giảm. ':!s.new_up||!s.new_down?'Chỉ phát một chiều. ':'';
+ txt('mo-read',bias+'Brier '+(s.new_brier>s.base_brier?'cao hơn':s.new_brier<s.base_brier?'thấp hơn':'bằng')+' đối chứng. '+
+  (s.new_sent?'Trên đúng các lượt thử nghiệm đã phát, tỷ lệ đúng của mô hình mới là '+pct(s.new_retained)+', đối chứng trước lọc là '+pct(s.matched_selected)+'. ':'')+
+  'Đây là kiểm định hồi cứu, nhiều kỳ chồng lấn.');
+ html('mo-scores',table(['Mô hình','Đúng trước lọc','Brier','Đúng / báo tăng giảm','Hoãn bán (đ/kg)','Hoãn mua (đ/kg)'],
+  ['base','new'].map((p,i)=>[i?'Thử nghiệm':'Đối chứng',pct(s[p+'_hit']),dec(s[p+'_brier'],4),
+   s[p+'_directional']?s[p+'_right']+' / '+s[p+'_directional']:'Không phát',dec(s[p+'_sell'],2),dec(s[p+'_buy'],2)])));
+ const net=side=>s['new_'+side+'_lots']+' lượt, khoảng 95% từ '+dec(s['new_'+side+'_lo'],1)+' đến '+dec(s['new_'+side+'_hi'],1)+' đ/kg';
+ txt('mo-fees','Lợi ích sau phí so với chốt ngay, bình quân cả cơ hội bỏ qua. Thử nghiệm hoãn bán '+net('sell')+'. Hoãn mua '+net('buy')+'. Số 0 khi không có giao dịch chỉ phản ánh việc đứng ngoài.');
+ txt('mo-cost','Phí hoãn bán và hoãn mua trong 7 ngày lần lượt là '+(coffee?'600 và 850':'1.200 và 600')+' đ/kg, điều chỉnh theo thời gian. Chỉ mô phỏng hoãn khi có tín hiệu cùng hướng, kỳ vọng dương và xác suất có lợi sau phí đạt 60%. Khoảng 95% lấy mẫu lại theo khối ngày gốc.');
+ txt('mo-watch','Thử thêm cách tách khả năng vượt biên và hướng khi vượt biên. Hai mô hình phải cùng nghiêng một phía và cả hai xác suất gộp phải đạt 60%. Trong '+(s.watch_up+s.watch_down)+' lượt, giá vượt biên '+(s.watch_up_moved+s.watch_down_moved)+' lần và đúng hướng '+(s.watch_up_ok+s.watch_down_ok)+' lần. Nếu chỉ dựa vào dấu này, lợi ích hoãn bán là '+dec(s.watch_sell,2)+' đ/kg và hoãn mua là '+dec(s.watch_buy,2)+' đ/kg. Đây là phân tích bổ sung sau khi xem kết quả.');
+}
+$('mo-period').onchange=()=>motionPanel(data[crop].areas[index],hybridH[0]);
+$('mo-day').onclick=()=>$('hb-day').click();
+$('mo-week').onclick=()=>$('hb-week').click();
 function probabilityPanel(){
  const area=data[crop].areas[index],panel=area.probability,unit=hybridH[0],day=unit==='d';
  const menu=$('pc-period');
@@ -1343,7 +1444,7 @@ function showHybrid(a){
  }
  const v=data[crop].adaptive[unit].all;
  txt('hb-notice','Kiểm định '+(day?'ngày':'tuần')+' · Chỉ phát '+pct(v.kept/v.n)+' số trường hợp, đúng '+pct(v.hit)+' trên mẫu giữ lại. Tỷ lệ đúng khi báo tăng hoặc giảm là '+(v.directional?pct(v.correct/v.directional):'—')+' ('+v.correct+'/'+v.directional+'). Chưa đủ bằng chứng để dùng vào giao dịch.');
- probabilityPanel();showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
+ motionPanel(a,unit);probabilityPanel();showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
 }
 function showSequence(a){
  document.body.classList.toggle('sequence-active',view==='sequence'||view==='hybrid');
@@ -1435,7 +1536,8 @@ function render(){
  const q=new URLSearchParams({crop,area:index,day:n,role,fee,contract:contractIndex,view});
  if(view==='hybrid'){q.set('horizon',hybridH);q.set('lookback',$('hb-period').value)}
  const refitAnchor=view==='sequence'&&location.hash==='#refit';
- history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':''));
+ const motionAnchor=view==='hybrid'&&location.hash==='#hai-huong'&&!$('hai-huong').hidden;
+ history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':''));
  if(refitAnchor)refitLink();
 }
 function choose(target){
@@ -1468,6 +1570,7 @@ async function start(){
  const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('unavailable');
  data=await r.json();tidy();$('ln-phase').value=londonNow().state==='open'?'open':'closed';if(!n)n=data.coffee.areas[0].days.findIndex(f=>!weekend(f.date))+1;html('area',data.coffee.areas.map(a=>'<option>'+a.name+'</option>').join(''));for(const k of ['app','controls','figures'])$(k).hidden=false;render()
  if(openRefit&&view==='sequence'&&data[crop].refit)$('refit').scrollIntoView?.();
+ if(openMotion&&view==='hybrid'&&!$('hai-huong').hidden)$('hai-huong').scrollIntoView?.();
  }catch(e){for(const k of ['app','controls','figures'])$(k).hidden=true;txt('lead','');html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
 }
 start();
