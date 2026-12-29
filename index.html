@@ -408,6 +408,98 @@ body.sequence-active #outlook{display:none}
  #trace-replay{min-width:90px}
  #trace-detail{padding-inline:7px}
 }
+
+/* Daily comparisons and calendar-week scorecard */
+#to-review{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;margin-top:12px;background:#edf7ef;border-radius:12px;text-decoration:none;font-weight:650;font-size:.94rem;min-height:44px}
+#to-review:hover{background:#dcefe2}#to-review span{font-size:1.1rem}
+#doi-chieu{--pred:#ae570f;--observed:#007658;--over:#6651b1;--under:#b54436}
+#doi-chieu .head{align-items:center}
+.review-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:22px;align-items:start;margin:17px 0 14px}
+.review-chart,.review-board{border-radius:18px;border:1px solid #dae6de;background:#fff;box-shadow:0 5px 18px #0c432a08;min-width:0;overflow:hidden}
+.review-pager,.review-verdict{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.review-pager{padding:12px 15px 10px;text-align:center;background:linear-gradient(105deg,#eaf7ef,#f2f7fc)}
+.review-pager small{display:block;margin-top:1px;font-size:.85rem}
+.review-pager strong{font-size:1.1rem}
+.review-pager button{flex:none;display:grid;place-items:center;width:44px;padding:0;color:var(--deep);border-color:#d8e6dd}
+.review-pager svg{pointer-events:none;width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#doi-chieu button{touch-action:manipulation}
+.review-pager button:disabled{opacity:.37;cursor:default}
+.review-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:15px 0 5px;text-align:center}
+.review-values>div+div{border-left:1px solid var(--line)}
+.review-values span,.review-verdict{font-size:.88rem;color:var(--soft)}
+.review-values i{display:inline-block;width:11px;height:11px;border:2px solid var(--pred);transform:rotate(45deg) scale(.85);margin-right:7px}
+.review-values div:nth-child(2) i{background:var(--observed);border:0;border-radius:50%;transform:none}
+.review-values b{display:block;font-size:clamp(1.12rem,2.25vw,1.48rem);line-height:1.3}
+#review-pred{color:var(--pred)}#review-real{color:var(--observed)}
+#review-miss[data-sign="1"]{color:var(--under)}#review-miss[data-sign="-1"]{color:var(--over)}
+#review-plot{touch-action:pan-y pinch-zoom;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#review-plot svg{width:100%;display:block;pointer-events:none}
+#review-plot:focus-visible{outline-offset:-3px}
+.review-verdict{margin:0 14px;padding:10px 1px 13px;border-top:1px solid var(--line);flex-wrap:wrap}
+#review-trend b{color:var(--observed)}#review-trend b.wrong{color:var(--under)}
+.review-board p{margin-top:5px}
+#review-weeks button:focus-visible{outline-offset:-3px}
+#review-weeks>button:first-child{border-bottom-color:#dbe7df}
+#review-rule{margin-bottom:5px}
+#review-mode{display:flex;background:#edf3ef;border-radius:11px;gap:3px;padding:3px;margin:10px 0}
+#review-mode button{flex:1;color:var(--soft);background:transparent;border:1px solid transparent;font-weight:600;font-size:.84rem;padding:5px 3px}
+#review-mode button[aria-pressed=true]{color:#fff;background:var(--deep)}
+#review-mode button:hover{border-color:#3b9075}
+#review-rule{font-size:.82rem;color:var(--soft)}
+#review-trend b{padding:2px 6px;border-radius:5px;background:#e4f5ea}
+#review-trend b.wrong{background:#fff0ec}
+#doi-chieu .review-ledger+p,#doi-chieu .review-ledger+p+p{max-width:100%}
+@media(max-width:360px){#review-mode button{font-size:.77rem}}
+.review-board{padding:17px}
+.review-board h3{font-size:1.09rem}
+.review-row{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,.71fr) minmax(0,1.15fr);gap:6px;text-align:right;align-items:center}
+.review-row>span:first-child{text-align:left}
+.review-labels{font-size:.8rem;color:var(--soft);padding:14px 8px 6px;font-weight:600}
+#review-weeks{display:grid;gap:5px}
+#review-weeks button{width:100%;font-size:.89rem;line-height:1.33;padding:11px 8px;border-color:transparent;border-radius:11px;font-weight:600}
+#review-weeks button:hover{background:#f2f7f2}
+#review-weeks [aria-pressed=true]{border-color:#188367;background:#eaf7ef;color:#0d4e40}
+#review-weeks small{display:block;margin-top:3px;font-size:.78rem;font-weight:450}
+#review-weeks i{display:block;margin-top:6px;height:5px;border-radius:8px;background:#dbe9e3;overflow:hidden}
+#review-weeks em{display:block;height:100%;background:#088466;border-radius:8px}
+#review-weeks b{font-weight:700}
+#review-note{padding-top:11px;border-top:1px solid var(--line);margin-top:10px}
+.review-ledger{margin:12px 0}
+#review-rows{display:grid;gap:6px;margin-top:10px}
+#review-rows>div{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.45fr;align-items:center;gap:9px;padding:10px 14px;border-radius:10px;background:var(--wash);font-size:.9rem}
+#review-rows small{display:block;font-size:.79rem}
+@media(max-width:900px){
+ .review-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .review-board{padding:14px}
+ #review-rows>div{grid-template-columns:repeat(3,1fr)}
+ #review-rows>div>:first-child,#review-rows>div>:last-child{grid-column:1/-1}
+ #review-rows>div>:last-child small{display:inline;margin-right:6px}
+}
+@media(max-width:560px){
+ #doi-chieu .head{gap:9px}#review-h{width:100%}
+ #review-title{font-size:1.17rem}
+ .review-layout{margin-top:12px}
+ .review-chart,.review-board{border-radius:14px}
+ .review-pager{padding:9px 8px;gap:3px}
+ .review-pager strong{font-size:.93rem}
+ .review-pager small{font-size:.74rem}
+ .review-values{padding-top:9px}
+ .review-values span{font-size:clamp(.73rem,3.15vw,.84rem)}
+ .review-values i{margin-right:5px;width:9px;height:9px}
+ .review-values b{font-size:clamp(1.01rem,4.7vw,1.24rem)}
+ .review-verdict{font-size:.81rem;margin:0 10px;gap:3px;padding:8px 0}
+ .review-board{padding:12px 10px}
+ .review-labels{font-size:.74rem;padding-inline:5px}
+ #review-weeks button{font-size:clamp(.78rem,3.45vw,.91rem);padding-inline:5px}
+ #review-weeks small{font-size:.73rem}
+ #review-rows>div{font-size:.83rem;padding-inline:10px}
+ #doi-chieu .fine{font-size:.81rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .fx-on #review-plot .reveal-lines{animation:reveal-lines .9s ease-out}
+ .fx-on #review-weeks em{transform-origin:left;animation:fill-bar .7s ease-out}
+ @keyframes reveal-lines{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -468,6 +560,7 @@ body.sequence-active #outlook{display:none}
  <p id="trace-help" class="fine">Chạm hoặc kéo ngang để xem từng ngày. Dùng phím mũi tên để di chuyển.</p>
  <div class="week" id="days" role="group" aria-label="Chọn ngày dự báo"></div>
  <p class="tile" id="plot-note"></p>
+ <a id="to-review" href="?view=accuracy#doi-chieu">So sánh dự báo với giá thực tế <span aria-hidden="true">→</span></a>
 </section>
 <section id="chances"><div class="head"><h2>Xác suất tăng, đứng giá và giảm</h2><p class="sub" id="cropTitle"></p></div>
 <p class="sub">Mỗi dòng so với giá gốc. Chọn ngày để xem chi tiết. Hai cột cuối là mức giá giả định nếu giá đi theo chiều đó.</p>
@@ -761,6 +854,52 @@ body.sequence-active #outlook{display:none}
 </details>
 </section></div>
 <div id="v-accuracy" role="tabpanel" aria-labelledby="t-accuracy" hidden>
+<section id="doi-chieu" aria-labelledby="review-title">
+ <div class="head">
+  <div><h2 id="review-title">Dự báo và giá thực tế từng ngày</h2><p class="sub" id="review-place"></p></div>
+  <select id="review-h" aria-label="Kỳ dự báo để đối chiếu từng ngày">
+   <option value="0">Kỳ ngắn nhất mỗi ngày</option>
+   <option value="1">Trước 1 ngày · T+1</option><option value="2">Trước 2 ngày · T+2</option>
+   <option value="3">Trước 3 ngày · T+3</option><option value="4">Trước 4 ngày · T+4</option>
+   <option value="5">Trước 5 ngày · T+5</option><option value="6">Trước 6 ngày · T+6</option>
+   <option value="7">Trước 7 ngày · T+7</option>
+  </select>
+ </div>
+ <p id="review-empty" class="tile" hidden></p>
+ <div id="review-content" hidden>
+  <div class="review-layout">
+   <div class="review-chart">
+    <div class="review-pager">
+     <button id="review-prev" type="button" aria-label="Ngày đối chiếu trước"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+     <div><strong id="review-date"></strong><small id="review-base"></small></div>
+     <button id="review-next" type="button" aria-label="Ngày đối chiếu sau"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+    </div>
+    <div class="review-values">
+     <div><span><i></i>Dự báo</span><b id="review-pred"></b></div>
+     <div><span><i></i>Thực tế</span><b id="review-real"></b></div>
+     <div><span>Chênh lệch</span><b id="review-miss"></b></div>
+    </div>
+    <div id="review-plot" role="slider" tabindex="0" aria-label="Ngày đối chiếu" aria-valuemin="1" aria-describedby="review-help"></div>
+    <div class="review-verdict"><span id="review-trend"></span><span id="review-ape"></span></div>
+   </div>
+   <div class="review-board">
+    <h3>Đúng xu hướng theo tuần</h3>
+    <div id="review-mode" role="group" aria-label="Cách chấm xu hướng">
+     <button type="button" id="by-prob">Theo xác suất</button>
+     <button type="button" id="by-price">Theo giá dự báo</button>
+    </div>
+    <p id="review-rule"></p>
+    <div class="review-row review-labels" aria-hidden="true"><span>Ngày đích</span><span>Lệch TB</span><span>Đúng / đã chấm</span></div>
+    <div id="review-weeks" role="group" aria-label="Chọn tuần theo ngày có giá thực tế"></div>
+    <p class="fine" id="review-note"></p>
+   </div>
+  </div>
+  <p id="review-help" class="fine">Chạm hoặc kéo ngang để xem từng ngày. Chọn một tuần để lọc biểu đồ.</p>
+  <details class="review-ledger"><summary id="review-summary">Chi tiết từng ngày</summary><div id="review-rows"></div></details>
+  <p class="fine">Chênh lệch = thực tế trừ dự báo. Cột cam phía trên vạch ngang cho biết giá thực tế cao hơn dự báo, cột tím phía dưới cho biết giá thấp hơn. Sai số % lấy độ lệch tuyệt đối chia cho giá thực tế. Lệch TB là trung bình độ lệch tuyệt đối, tính bằng đ/kg.</p>
+  <p class="fine">Mỗi ngày chỉ tính một lần. Mặc định dùng kỳ ngắn nhất đã lưu trước ngày đích. Tuần tính từ thứ Hai đến Chủ nhật. Hướng thực tế so với giá gốc của bản dự báo. Ngày không chấm được hướng vẫn tính sai số giá. Khoảng trống trên biểu đồ là ngày chưa có cặp giá đối chiếu.</p>
+ </div>
+</section>
 <section id="accuracy" hidden><div class="head"><div><h2>Độ chính xác so với thị trường</h2><p class="sub" id="ac-sub"></p></div><select id="ac-mode" aria-label="Cách đo"><option value="2">Lệch không quá 2%</option><option value="3">Lệch không quá 3%</option></select></div><div class="ac-grid" id="ac-tiles"></div>
 <div class="legend"><span><i class="bar"></i>Dự báo của trang</span><span><i class="bar base"></i>Giữ nguyên giá</span><span><i class="target"></i>Mốc 80%</span></div><div id="ac-plot"></div>
 <div class="ac-foot" id="ac-foot"></div><details><summary>Xem bảng số liệu</summary><div class="scroll" id="ac-table"></div><p class="fine" id="ac-note"></p></details><div id="ac-years"></div></section>
@@ -806,7 +945,7 @@ const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, t
 const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
 let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,0), data, timer;
 const VIEWS=['forecast','hybrid','business','sequence','accuracy','london','trade','guide'];
-let view=location.hash==='#london'?'london':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
+let view=location.hash==='#london'?'london':location.hash==='#doi-chieu'?'accuracy':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
 const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
 const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
 const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>', note=s=>'<div class="tip">'+s+'</div>';
@@ -821,6 +960,204 @@ function expected(){
  if(now.getUTCHours()<17)d.setUTCDate(d.getUTCDate()-1);
  while([0,6].includes(d.getUTCDay()))d.setUTCDate(d.getUTCDate()-1);
  return d.toISOString().slice(0,10);
+}
+
+// One locked forecast per target date, chosen without looking at its price or score.
+function dailyPairs(area,horizon,byPrice=false){
+ const byDate=new Map();
+ for(const [i,[date,h,base,pred,real]] of (area.checks||[]).entries()){
+  if((horizon&&h!==horizon)||(byDate.has(date)&&byDate.get(date).h<=h))continue;
+  const trend=byPrice?(pred>base?'U':pred<base?'D':'-'):(area.checkTrend?.[i]||'-');
+  const truth=real>base?'U':real<base?'D':'F';
+  const monday=dayAfter(date,-((new Date(date).getUTCDay()+6)%7));
+  byDate.set(date,{date,h,base,pred,real,monday,trend,truth,byPrice,hit:trend==='-'?null:trend===truth,
+   error:real-pred,ape:Math.abs(real-pred)/real});
+ }
+ return [...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
+}
+function reviewScore(rows){
+ const graded=rows.filter(r=>r.hit!=null);
+ const hits=graded.filter(r=>r.hit).length;
+ return {count:rows.length,mae:rows.reduce((sum,r)=>sum+Math.abs(r.error),0)/rows.length,
+  graded:graded.length,hits,rate:graded.length?hits/graded.length:null};
+}
+const reviewWords={U:'tăng',D:'giảm',F:'đứng giá'};
+const reviewDiff=r=>sign(r.error)+money(r.error);
+const reviewResult=r=>r.hit==null?(r.byPrice?'Giữ giá gốc':'Chưa rõ xác suất')+' · Thực tế '+reviewWords[r.truth]+' · Không chấm':
+ '<b class="'+(r.hit?'correct':'wrong')+'">'+(r.hit?'Đúng':'Sai')+'</b> '+(r.byPrice?'Giá dự báo ':'Xác suất cao nhất là ')+reviewWords[r.trend]+', thực tế '+reviewWords[r.truth];
+const reviewState={week:params.get('weekOf')||'',date:params.get('checked')||'',byPrice:params.get('score')==='price'};
+$('review-h').value=String(int('review',7,0));
+function reviewQuery(q){
+ for(const key of ['review','weekOf','checked','score'])q.delete(key);
+ if(reviewState.byPrice)q.set('score','price');
+ if(+$('review-h').value)q.set('review',$('review-h').value);
+ if(reviewState.week)q.set('weekOf',reviewState.week);
+ if(reviewState.date)q.set('checked',reviewState.date);
+}
+function shareReview(){
+ const q=new URLSearchParams(location.search);reviewQuery(q);
+ history.replaceState(null,'','?'+q+'#doi-chieu');
+}
+function refreshReview(){
+ const a=data[crop].areas[index];
+ showReview(crop==='coffee'?'Cà phê Robusta':'Hồ tiêu',a);
+ shareReview();
+}
+$('review-h').onchange=()=>{reviewState.week=reviewState.date='';refreshReview()};
+$('by-prob').onclick=$('by-price').onclick=e=>{
+ reviewState.byPrice=e.currentTarget.id==='by-price';refreshReview();
+};
+$('review-weeks').onclick=e=>{
+ const b=e.target.closest('[data-week]');if(!b)return;
+ reviewState.week=b.dataset.week;reviewState.date='';refreshReview();
+ $('review-weeks').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+ if(innerWidth<=900)$('doi-chieu').scrollIntoView?.({behavior:'instant'});
+};
+function showReview(name,area,query){
+ const h=+$('review-h').value,all=dailyPairs(area,h,reviewState.byPrice);
+ $('by-price').setAttribute('aria-pressed',reviewState.byPrice);
+ $('by-prob').setAttribute('aria-pressed',!reviewState.byPrice);
+ txt('review-rule',reviewState.byPrice?'So chiều tăng, giảm của giá dự báo với thực tế. Bỏ qua dự báo giữ nguyên giá gốc.':
+  'Chấm khả năng cao nhất đã lưu trong ba hướng tăng, đứng giá và giảm. Bỏ qua ngày thiếu xác suất hoặc đồng hạng.');
+ const weeks=[...new Set(all.map(r=>r.monday))].reverse();
+ if(!weeks.includes(reviewState.week))reviewState.week='';
+ const rows=reviewState.week?all.filter(r=>r.monday===reviewState.week):all;
+ if(!rows.some(r=>r.date===reviewState.date))reviewState.date=rows.at(-1)?.date||'';
+ if(query)reviewQuery(query);
+ txt('review-place',name+' · '+area.name+' · đ/kg');
+ $('review-empty').hidden=!!rows.length;
+ $('review-content').hidden=!rows.length;
+ $('review-h').hidden=!area.checks?.length;
+ if(!rows.length){
+  txt('review-empty',area.base==null?'Chưa có giá thực tế tại địa bàn này để đối chiếu.':
+    'Chưa có bản tin đúng ngày đích để đối chiếu'+(h?' ở kỳ T+'+h:'')+'.');
+  for(const k of ['review-plot','review-weeks','review-rows','review-trend','review-pred','review-real','review-miss','review-note'])txt(k,'');
+  return;
+ }
+ const scoreRow=(key,sample)=>{
+  const s=reviewScore(sample),end=key?dayAfter(key,6):'';
+  const title=key?short(key)+' – '+short(end):'Tất cả';
+  const count=key&&end>data.origin?'Đến '+short(data.origin):s.count+' ngày';
+  const rate=s.graded?'<b>'+pct(s.rate)+'</b><small>'+s.hits+' / '+s.graded+'</small><i aria-hidden="true"><em style="width:'+100*s.rate+'%"></em></i>':'Chưa chấm';
+  return '<button type="button" data-week="'+key+'" class="review-row" aria-pressed="'+(key===reviewState.week)+'">'+
+   '<span>'+title+'<small>'+count+'</small></span><span>'+money(s.mae)+'</span><span>'+rate+'</span></button>';
+ };
+ html('review-weeks',scoreRow('',all)+weeks.map(key=>scoreRow(key,all.filter(r=>r.monday===key))).join(''));
+ const s=reviewScore(rows);
+ txt('review-note','Đang xem '+s.count+' ngày có giá thực tế, '+s.graded+' ngày chấm được hướng.'+
+   (s.graded<10?' Mẫu còn ít, cần theo dõi thêm.':''));
+ txt('review-summary','Xem chi tiết '+s.count+' ngày đối chiếu');
+ html('review-rows',rows.slice().reverse().map(r=>'<div><b>'+full(r.date)+' · T+'+r.h+
+  '<small>Gốc '+money(r.base)+' ngày '+short(dayAfter(r.date,-r.h))+'</small></b>'+
+  '<span><small>Dự báo</small>'+money(r.pred)+'</span><span><small>Thực tế</small>'+money(r.real)+'</span>'+
+  '<span><small>Chênh lệch</small>'+reviewDiff(r)+'<small>'+pct(r.ape)+'</small></span>'+
+  '<span><small>Xu hướng</small>'+reviewResult(r)+'</span></div>').join(''));
+ drawReview(rows);
+}
+
+function drawReview(rows){
+ const plot=$('review-plot'),W=Math.max(260,plot.clientWidth||660),small=W<480;
+ const H=small?234:292,L=small?54:67,R=W-23,T=18,B=H-99,zero=H-57;
+ const first=Date.parse(rows[0].date),span=(Date.parse(rows.at(-1).date)-first)/86400000;
+ const step=(R-L)/Math.max(1,span);
+ const x=r=>span?L+(Date.parse(r.date)-first)/86400000*step:(L+R)/2;
+ const prices=scaleOf(rows.flatMap(r=>[r.pred,r.real]),small?4:5);
+ const y=p=>B-(B-T)*(p-prices.lo)/(prices.hi-prices.lo);
+ const peak=Math.max(1,...rows.map(r=>Math.abs(r.error)));
+ const width=Math.min(20,step*.53),forecast='#c66921',actual='#008060';
+ const square=(x,y,size)=>'<path d="M'+x+' '+(y-size)+'l'+size+' '+size+' -'+size+' '+size+' -'+size+' -'+size+'Z" fill="white" stroke="'+forecast+'" stroke-width="2"/>';
+ const circle=(x,y,size)=>'<circle cx="'+x+'" cy="'+y+'" r="'+size+'" fill="'+actual+'" stroke="white" stroke-width="1"/>';
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+ for(const [i,r] of rows.entries()){
+  if(!i||dayAfter(rows[i-1].date)===r.date)continue;
+  const left=x(rows[i-1])+step*.5,gap=x(r)-step*.5-left;
+  svg+='<rect x="'+left+'" y="6" width="'+gap+'" height="'+(zero+22)+'" rx="5" fill="#f4f7f6"/>';
+  if(gap>54)svg+=say(left+gap/2,T+13,gap>112?'Thiếu cặp giá':'Trống',{size:11});
+ }
+ svg+='<g id="review-focus"></g>';
+ for(const v of prices.ticks)svg+=say(L-8,y(v)+4,money(v),{anchor:'end',size:small?10.5:12})+
+  '<path d="M'+L+' '+y(v)+'H'+R+'" stroke="#dce7e2" stroke-dasharray="3 4"/>';
+ svg+=say(L-15,zero+4,'Lệch',{anchor:'end',size:11,bold:true})+
+  '<path d="M'+L+' '+zero+'H'+R+'" stroke="#b5c6c1"/><g class="reveal-lines">';
+ // Break each series when the next calendar date has no verified pair.
+ function path(key,color,dash){
+  const d=rows.map((r,i)=>(i&&dayAfter(rows[i-1].date)===r.date?'L':'M')+x(r)+' '+y(r[key])).join(' ');
+  return '<path data-series="'+key+'" d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.5" '+(dash?'stroke-dasharray="6 5"':'')+' stroke-linejoin="round" stroke-linecap="round"/>';
+ }
+ svg+=path('real',actual,false)+path('pred',forecast,true);
+ const size=Math.min(5,step*.33);
+ for(const r of rows){
+  const height=Math.max(2,24*Math.abs(r.error)/peak);
+  const fill=r.error>0?'#cc634e':r.error<0?'#7961bf':'#8aaba2';
+  const top=r.error>0?zero-height:r.error<0?zero:zero-1;
+  svg+=square(x(r),y(r.pred),size)+circle(x(r),y(r.real),Math.min(3.8,size*.78))+
+   '<rect data-error="'+r.error+'" x="'+(x(r)-width/2)+'" y="'+top+'" width="'+width+'" height="'+height+'" rx="2" fill="'+fill+'"/>';
+ }
+ svg+='</g><g id="review-marker"></g><g id="review-axis"></g></svg>';
+ html('review-plot',svg);
+ let current=-1;
+ plot.setAttribute('aria-valuemax',rows.length);
+ function inspect(i,save=true){
+  if(i<0||i>=rows.length||i===current)return;
+  current=i;
+  const r=rows[i],at=x(r),tint=Math.min(44,step*.84);
+  reviewState.date=r.date;
+  txt('review-date',full(r.date)+' · T+'+r.h);
+  txt('review-base','Gốc '+money(r.base)+' ngày '+short(dayAfter(r.date,-r.h)));
+  txt('review-pred',money(r.pred));txt('review-real',money(r.real));
+  txt('review-miss',reviewDiff(r));$('review-miss').dataset.sign=Math.sign(r.error);
+  txt('review-ape','Sai số '+pct(r.ape));html('review-trend',reviewResult(r));
+  $('review-prev').disabled=i===0;$('review-next').disabled=i===rows.length-1;
+  const px=at-tint/2;
+  html('review-focus','<rect x="'+px+'" y="5" width="'+tint+'" height="'+(zero+24)+'" rx="7" fill="#e9f5f0"/>'+
+   '<path d="M'+at+' 5V'+(zero+27)+'" stroke="#74a18f" stroke-dasharray="3 4"/>');
+  html('review-marker',square(at,y(r.pred),7.8)+circle(at,y(r.real),5.3));
+  const used=[];
+  let labels='';
+  for(const p of [r,rows[0],rows.at(-1),...rows]){
+   if(used.some(u=>Math.abs(u-x(p))<(small?36:44)))continue;
+   used.push(x(p));labels+=say(x(p),H-9,short(p.date),{size:small?11:12,bold:p===r,fill:p===r?INK:SOFT});
+  }
+  html('review-axis',labels);
+  plot.setAttribute('aria-valuenow',i+1);
+  plot.setAttribute('aria-valuetext',full(r.date)+', dự báo '+money(r.pred)+', thực tế '+money(r.real)+', lệch '+reviewDiff(r)+' đ/kg. '+$('review-trend').textContent);
+  if(save)shareReview();
+ }
+ inspect(rows.findIndex(r=>r.date===reviewState.date),false);
+ // On touch screens a horizontal swipe can suppress the following synthetic
+ // click. Handle the release, and ignore just its matching compatibility click.
+ for(const [button,dir] of [[$('review-prev'),-1],[$('review-next'),1]]){
+  let press=null,handled=-Infinity;
+  button.onpointerdown=e=>{
+   handled=-Infinity;
+   if(e.pointerType==='touch'&&e.isPrimary)press={x:e.clientX,y:e.clientY,id:e.pointerId};
+  };
+  button.onpointercancel=()=>{press=null};
+  button.onpointerup=e=>{
+   if(press?.id!==e.pointerId)return;
+   const tap=Math.hypot(press.x-e.clientX,press.y-e.clientY)<12;
+   press=null;handled=e.timeStamp;
+   if(tap)inspect(current+dir);
+  };
+  button.onclick=e=>{if(e.detail===0||e.timeStamp-handled>700)inspect(current+dir)};
+ }
+ plot.onkeydown=e=>{
+  const i={Home:0,End:rows.length-1,ArrowLeft:current-1,ArrowRight:current+1,ArrowUp:current+1,ArrowDown:current-1}[e.key];
+  if(i!=null){e.preventDefault();inspect(i)}
+ };
+ const point=e=>{
+  const box=plot.getBoundingClientRect(),px=(e.clientX-box.left)*W/(box.width||W);
+  return rows.reduce((best,r,i)=>Math.abs(px-x(r))<Math.abs(px-x(rows[best]))?i:best,0);
+ };
+ let drag=null;
+ plot.onpointerdown=e=>{
+  if(e.isPrimary===false||e.button!==0)return;
+  drag={id:e.pointerId,start:current};
+  plot.setPointerCapture?.(e.pointerId);inspect(point(e),false);
+ };
+ plot.onpointermove=e=>{if(drag?.id===e.pointerId)inspect(point(e),false)};
+ plot.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;inspect(point(e),false);shareReview()}};
+ plot.onpointercancel=()=>{if(drag)inspect(drag.start,false);drag=null};
 }
 function showChecks(name,area){
  const local=area.base!=null, every=area.checks||[], all=data[crop].areas.flatMap(a=>a.checks||[]), kinds=[...new Set(every.map(v=>v[1]))].sort();
@@ -2388,6 +2725,8 @@ function render(){
  if(local)drawErrors(a);
  const q=new URLSearchParams({crop,area:index,day:n,role,fee,contract:contractIndex,view});
  if(view==='forecast'&&local&&$('period').value!=='14')q.set('period',$('period').value);
+ $('to-review').href='?'+new URLSearchParams({crop,area:index,view:'accuracy'})+'#doi-chieu';
+ if(view==='accuracy')showReview(name,a,q);
  $('compare-link').hidden=!(a.twostage&&a.branching);
  if(!$('compare-link').hidden){
   const query=new URLSearchParams(q);query.set('view','hybrid');query.set('horizon',hybridH[0]);
@@ -2401,7 +2740,8 @@ function render(){
  const fusionAnchor=view==='hybrid'&&location.hash==='#tu-chon'&&!$('tu-chon').hidden;
  const chartAnchor=view==='forecast'&&location.hash==='#bieu-do';
  $('to-chart').hidden=false;
- history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':chartAnchor?'#bieu-do':''));
+ const reviewAnchor=view==='accuracy'&&location.hash==='#doi-chieu';
+ history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':chartAnchor?'#bieu-do':reviewAnchor?'#doi-chieu':''));
  if(refitAnchor)refitLink();
  updateArt();
 }
@@ -2447,6 +2787,10 @@ async function start(){
  if(openTests&&view==='hybrid'&&!$('kiem-dinh').hidden)$('kiem-dinh').scrollIntoView?.();
  if(openFusion&&view==='hybrid'&&!$('tu-chon').hidden)$('tu-chon').scrollIntoView?.();
  if(view==='forecast'&&location.hash==='#bieu-do')$('bieu-do').scrollIntoView?.({behavior:'instant'});
+ if(view==='accuracy'&&location.hash==='#doi-chieu'){
+  $('views').scrollLeft=$('t-accuracy').offsetLeft-$('views').clientWidth/2+$('t-accuracy').offsetWidth/2;
+  $('doi-chieu').scrollIntoView?.({behavior:'instant'});
+ }
  }catch(e){for(const k of ['app','controls','figures'])$(k).hidden=true;txt('lead','');html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
 }
 start();
