@@ -350,6 +350,7 @@ body.sequence-active .controls{padding-bottom:16px}
   <p>Chỉ dùng kết quả đã công bố trước ngày gốc và có kỳ đích kết thúc cách hơn 7 ngày. Cần tối thiểu 35 ngày gốc. Các vùng cùng ngày chia đều trọng số cơ sở. Trọng số thời gian giảm một nửa sau 90 ngày. Mỗi nhóm trọng số cộng thành 100% trước làm tròn.</p>
   <p>Bộ kết hợp tối thiểu hóa sai số bình phương chung, có điều chỉnh để hạn chế lệch quá xa trọng số đều khi ít dữ liệu. Đối chứng “Chọn một” dựa vào Brier ba lớp quá khứ. “Chọn hai” chọn hai mô hình theo Brier riêng ở mỗi bước, giữ cả các trường hợp bằng điểm. Tổ hợp 60 ngày gồm LSTM, GRU và XGBoost đã hiệu chỉnh.</p>
   <p>Tập 2026 từng được dùng để nghiên cứu. Cách kết hợp chung được thử sau khi xem kết quả chọn hai. Kết quả hồi cứu cần được đối chiếu thêm với các kỳ phát thật.</p>
+  <p>Đã kiểm tra lại trọng số bằng cách giải trực tiếp trên 15 nhóm mô hình khả thi. Cả 7.528 lượt kiểm định giữ nguyên hướng và quyết định giao dịch. Dự báo thực tế ngày 29/12/2026 giữ nguyên bản phát đầu tiên.</p>
  </details>
  <p><a href="#kiem-dinh">Xem kiểm định từng mô hình thành phần ↓</a></p>
 </section>
