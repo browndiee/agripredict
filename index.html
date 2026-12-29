@@ -150,6 +150,20 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 .lot-band{margin:16px 0 20px;padding:16px 18px;background:#edf6f0;border-radius:12px}.lot-band p{color:#38554c;margin-top:5px}#lot-table,#lot-score{margin:8px 0}#lot-panel details,#lot-check details{font-size:.95rem}
 @media(max-width:930px){.lot-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.lot-top{grid-template-columns:1fr;gap:12px}.lot-top>div+div{padding-top:10px;border-top:1px solid #ffffff30}.lot-top strong{margin:0}}
 @media(max-width:420px){.lot-fields label{font-size:.78rem}.lot-fields{gap:10px}.lot-fields input,.lot-fields select{padding:8px}}
+body.sequence-active .answer,body.sequence-active #figures{display:none}
+body.sequence-active .controls{padding-bottom:16px}
+.seq-board{display:grid;grid-template-columns:1fr 1fr;border-radius:15px;overflow:hidden;margin:18px 0;background:var(--deep);color:#f6fcf7}
+.seq-board>div{padding:18px 22px}.seq-board>div+div{background:#185144}.seq-board strong{display:block;color:var(--lime);font-size:clamp(1.18rem,2vw,1.62rem);margin:4px 0}
+.seq-board span,.seq-board small{font-size:.89rem;color:#e1eee7}
+.seq-grid,.seq-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.seq-grid>div{border:1px solid var(--line);padding:12px 14px;border-radius:12px}
+.seq-grid span,.seq-grid small{font-size:.86rem;color:var(--soft)}.seq-grid strong{display:block;font-size:1.19rem;margin:4px 0}
+.seq-flow>div{background:var(--wash);border-radius:8px;text-align:center;padding:11px 8px;font-size:.94rem}.seq-flow b{color:var(--green)}
+.seq-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 9px}.seq-controls label{font-weight:600}
+#seq-alert{background:#fff7e8;color:#75430a;padding:10px 14px;border-radius:10px;border-left:4px solid #c4852c;max-width:none}
+#seq-summary .head,#seq-audit .head{flex-wrap:wrap}#seq-audit select{max-width:100%;margin-top:6px}#seq-audit details,#seq-summary details{font-size:.94rem}
+@media(max-width:800px){.seq-grid,.seq-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.seq-board{grid-template-columns:1fr}.seq-board>div{padding:15px}.seq-flow>div{font-size:.82rem}}
+@media(max-width:405px){.seq-flow span{display:block}.seq-grid>div{padding:8px}.seq-grid strong{font-size:1.06rem}}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -168,7 +182,7 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 <div id="figures" class="figures" hidden><div id="base"></div><div id="target"></div><div id="weekly"></div></div>
 </div></div>
 <div id="app" hidden>
-<nav class="views" aria-label="Nội dung"><div class="wrap" role="tablist" id="views"><button role="tab" id="t-forecast" aria-controls="v-forecast">Dự báo</button><button role="tab" id="t-business" aria-controls="v-business">Lô hàng</button><button role="tab" id="t-accuracy" aria-controls="v-accuracy">Độ chính xác</button><button role="tab" id="t-london" aria-controls="v-london">Giá London</button><button role="tab" id="t-trade" aria-controls="v-trade">Theo tuần và mua bán</button><button role="tab" id="t-guide" aria-controls="v-guide">Cách đọc</button></div></nav>
+<nav class="views" aria-label="Nội dung"><div class="wrap" role="tablist" id="views"><button role="tab" id="t-forecast" aria-controls="v-forecast">Dự báo</button><button role="tab" id="t-business" aria-controls="v-business">Lô hàng</button><button role="tab" id="t-sequence" aria-controls="v-sequence">Chuỗi 2 tháng</button><button role="tab" id="t-accuracy" aria-controls="v-accuracy">Độ chính xác</button><button role="tab" id="t-london" aria-controls="v-london">Giá London</button><button role="tab" id="t-trade" aria-controls="v-trade">Theo tuần và mua bán</button><button role="tab" id="t-guide" aria-controls="v-guide">Cách đọc</button></div></nav>
 <main class="wrap">
 <div id="feedback" role="status" hidden></div><input id="fallback" aria-label="Đường dẫn chia sẻ" readonly hidden>
 <div id="status"></div>
@@ -234,6 +248,45 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 <p class="tile">Phép thử kinh tế dùng giá gốc, phí mẫu, hoãn toàn lô nếu kỳ vọng dương và xác suất bù phí ít nhất 60%. Mỗi lô là một phép so sánh độc lập. Kết quả gộp Đắk Lắk, Đắk Nông và Gia Lai. Các tham số bạn nhập không làm thay đổi bảng kiểm tra này.</p>
 </details>
 </section></div>
+<div id="v-sequence" role="tabpanel" aria-labelledby="t-sequence" hidden>
+<section id="seq-summary">
+<div class="head"><div><h2 id="seq-title">Dự báo theo chuỗi hai tháng</h2><p class="sub" id="seq-caption"></p></div><span class="flag amber" id="seq-state">Thử nghiệm</span></div>
+<div id="seq-values" hidden>
+<div class="seq-board">
+ <div><small>Giá bình quân tháng · Trung vị dự báo</small><strong id="seq-mid"></strong><span id="seq-delta"></span></div>
+ <div><small>Khoảng dự báo P10–P90</small><strong id="seq-range"></strong><span id="seq-recipe"></span></div>
+</div>
+<div id="seq-bars" class="seq-grid"></div>
+<p class="fine">Các đoạn là dự báo riêng cho từng phần của tháng. Khoảng P10–P90 mô tả độ bất định của giá bình quân, không phải giá trần và giá sàn.</p>
+</div>
+<p id="seq-alert" class="tile"></p>
+<div class="space"><h3>Cửa sổ trượt theo tháng</h3>
+<p class="sub">Mỗi lần tiến một tháng, giữ lại tháng gần nhất làm đầu vào. Chỉ dùng giá và thông tin đã có trước tháng đích.</p></div>
+<div class="seq-flow">
+ <div><span>Tháng 1 + 2</span> → <b>Tháng 3</b></div>
+ <div><span>Tháng 2 + 3</span> → <b>Tháng 4</b></div>
+ <div><span>Tháng 3 + 4</span> → <b>Tháng 5</b></div>
+ <div><span>Tháng 4 + 5</span> → <b>Tháng 6</b></div>
+</div>
+<details id="seq-dates"><summary>Đối chiếu từng tháng với giá thực tế</summary><div id="seq-windows" class="scroll"></div></details>
+</section>
+<section id="seq-audit">
+<div class="head"><div><h2>Kiểm định từng nguồn dữ liệu</h2><p id="seq-test" class="sub"></p></div>
+<select id="seq-mode" aria-label="Kỳ kiểm định"><option value="month">Bình quân tháng sau</option><option value="daily">Từ 1 đến 7 ngày</option></select></div>
+<p id="seq-judge" class="tile"></p>
+<div class="seq-controls"><label>Nguồn cần so sánh <select id="seq-signal"></select></label><span class="fine">Đối chứng dùng cùng chuỗi giá địa phương, không thêm nguồn khác.</span></div>
+<div id="seq-one" class="scroll"></div>
+<p id="seq-significance" class="sub"></p>
+<details class="space" id="seq-list"><summary>Xem kết quả của tất cả các nguồn</summary>
+<p class="sub">Cột dương cho biết mức giảm điểm sai số phân phối CRPS so với chuỗi địa phương. Cột “Trễ thêm 7 ngày” kiểm tra độ nhạy với ngày công bố.</p><div id="seq-all" class="scroll"></div></details>
+<h3 class="space">So sánh sau chi phí</h3>
+<div id="seq-cost" class="scroll"></div><p id="seq-eco" class="sub"></p>
+<details class="space"><summary>Cách tách dữ liệu và tính chi phí</summary>
+<p class="tile">Học ban đầu đến tháng 5/2024. Chọn nguồn từ tháng 7/2024 đến tháng 11/2025. Trong bước chọn theo tháng, chỉ thêm tháng đã kết thúc và công bố trước lần dự báo tiếp theo. Khóa lựa chọn trước khi chấm tháng 1–11/2026. Dữ liệu để học lại dừng ở 30/11/2025. Các vùng cùng kỳ được xếp cùng tập.</p>
+<p class="tile">Thiếu chuỗi tháng 1/2026 và tháng 2 có ít giá. Chỉ 8 tháng đích từ tháng 4 đến tháng 11 đủ điều kiện. Kỳ ngày có 155 ngày gốc. Các phép so sánh là hồi cứu và chưa xác nhận lợi nhuận thực. Một số thời điểm phát hành lịch sử là giả định.</p>
+<p class="tile">Giả định chờ khi xác suất lợi ích dương sau phí đạt 60% và kỳ vọng dương. Phí theo thời gian chờ, dài 15 ngày cho giao dịch ở giá bình quân tháng. Mỗi lô chấm riêng so với chốt ngay, không cộng dồn lợi nhuận các lô chồng lấn.</p>
+</details>
+</section></div>
 <div id="v-accuracy" role="tabpanel" aria-labelledby="t-accuracy" hidden>
 <section id="accuracy" hidden><div class="head"><div><h2>Độ chính xác so với thị trường</h2><p class="sub" id="ac-sub"></p></div><select id="ac-mode" aria-label="Cách đo"><option value="2">Lệch không quá 2%</option><option value="3">Lệch không quá 3%</option></select></div><div class="ac-grid" id="ac-tiles"></div>
 <div class="legend"><span><i class="bar"></i>Dự báo của trang</span><span><i class="bar base"></i>Giữ nguyên giá</span><span><i class="target"></i>Mốc 80%</span></div><div id="ac-plot"></div>
@@ -279,7 +332,7 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, txt=(id,v)=>$(id).textContent=v;
 const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
 let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,0), data, timer;
-const VIEWS=['forecast','business','accuracy','london','trade','guide'];
+const VIEWS=['forecast','business','sequence','accuracy','london','trade','guide'];
 let view=location.hash==='#london'?'london':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
 const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
 const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
@@ -803,6 +856,67 @@ $('lot-day').onchange=()=>{n=Number($('lot-day').value);render()};
 $('lot-role').onchange=$('lot-wait').onchange=renderDeal;
 for(const id of ['lot-offer','lot-fee','lot-tonnes'])$(id).oninput=renderDeal;
 $('lot-reset').onclick=()=>{resetDeal();renderDeal()};
+const seqNames={local:'Chỉ giá địa phương',brl:'Real Brazil / USD',idr:'Rupiah Indonesia / USD',inr:'Rupee Ấn Độ / USD',cny:'Nhân dân tệ / USD',
+ soil:'Độ ẩm đất 0–7 cm',balance:'Mưa trừ bốc thoát hơi',rain:'Lượng mưa',heat:'Nhiệt độ cực đại',export:'Lượng xuất khẩu',eu:'Đơn giá nhập khẩu EU',
+ usd:'Tỷ giá USD/VND',inventory:'Tồn kho London',oi:'Số hợp đồng mở Coffee C',fund:'Vị thế ròng quỹ Coffee C',london:'Xung lực Robusta London',
+ arabica:'Giá Arabica',vn500:'Tiêu Việt Nam 500 g/l',vn550:'Tiêu Việt Nam 550 g/l',indonesia:'Tiêu đen Indonesia',brazil:'Tiêu đen Brazil',
+ malaysia:'Tiêu đen Malaysia',domestic:'Tiêu nội địa lân cận'};
+let seqSelection='';
+const seqPercent=v=>(v>0?'+':'')+dec(v*100,2)+'%';
+const monthLabel=d=>d.slice(5,7)+'/'+d.slice(0,4);
+function sequenceStudy(){
+ const mode=$('seq-mode').value,score=data[crop].sequence?.[mode];
+ $('seq-audit').hidden=!score;if(!score)return;
+ const monthly=mode==='month', options=score.rows, pick=score.pick, series=crop+'-'+mode;
+ if(series!==seqSelection){
+  $('seq-signal').replaceChildren(...Object.keys(options).map(k=>new Option(seqNames[k]+(k===pick?' · đã chọn':''),k)));
+  $('seq-signal').value=pick;seqSelection=series;
+ }
+ const key=$('seq-signal').value, row=options[key], ref=options.local;
+ const ratio=options[pick][4]/score.flat-1;
+ txt('seq-test',score.count+(monthly?' tháng đích':' ngày gốc')+' · '+money(score.n)+' trường hợp tại 3 địa bàn · Kiểm tra đến 30/11/2026');
+ txt('seq-judge','Đã khóa trước kiểm tra · '+seqNames[pick]+'. Sai số giá trung vị '+money(options[pick][4])+' đ/kg, '+(ratio>0?'cao hơn ':ratio<0?'thấp hơn ':'bằng ')+(ratio===0?'':pct(Math.abs(ratio))+' so với ')+'mốc giữ nguyên giá ('+money(score.flat)+' đ/kg).');
+ html('seq-one',table(['Chỉ tiêu','Chuỗi địa phương','Đang xem'],[
+  ['CRPS · thấp hơn tốt hơn',dec(ref[5]),dec(row[5])],
+  ['Sai số giá trung vị (đ/kg)',money(ref[4]),money(row[4])],
+  ['Mức giảm CRPS trên tập chọn','—',key==='local'?'Đối chứng':seqPercent(row[0])],
+  ['Mức giảm CRPS trên tập kiểm tra','—',key==='local'?'Đối chứng':seqPercent(row[1])],
+  ['Trễ thêm 7 ngày','—',key==='local'?'—':seqPercent(row[2])],
+  ['Tỷ lệ có tín hiệu dùng được','—',key==='local'?'—':pct(row[3])]
+ ]));
+ txt('seq-significance',(key===pick?'Đây là cấu hình chốt trước khi kiểm tra. ':'Chỉ xem đối chiếu, không đổi mô hình theo kết quả kiểm tra. ')+(key==='local'?'Mô hình chỉ dùng lịch sử giá.':'Khoảng 95% cho mức giảm CRPS từ '+dec(row[16])+' đến '+dec(row[17])+' đ/kg. '+(row[16]<=0&&row[17]>=0?'Chưa đủ bằng chứng cải thiện.':'So sánh nhiều nguồn nên cần xác nhận trên bản tin mới.')));
+ html('seq-all',table(['Nguồn','Tập chọn','Kiểm tra','Trễ thêm 7 ngày','MAE (đ/kg)'],Object.entries(options).map(([k,v])=>[seqNames[k]+(k===pick?' · đã chọn':''),...v.slice(0,3).map(x=>k==='local'?'—':seqPercent(x)),money(v[4])])));
+ html('seq-cost',table(['So với chốt ngay','Người bán','Người mua'],[
+  ['Số lô hoãn theo phí mẫu',money(row[8]),money(row[9])],
+  ['Phí 50% (đ/kg)',dec(row[12],2),dec(row[13],2)],
+  ['Phí mẫu (đ/kg)',dec(row[6],2),dec(row[7],2)],
+  ['Phí 150% (đ/kg)',dec(row[14],2),dec(row[15],2)],
+  ['Nếu luôn chờ, phí mẫu (đ/kg)',dec(row[10],2),dec(row[11],2)]
+ ]));
+ txt('seq-eco',(!row[8]&&!row[9]?'Không có lô đạt điều kiện hoãn ở mức phí mẫu. Số 0 do chốt ngay, không chứng minh được lợi nhuận.':'Ít giao dịch vượt ngưỡng, chưa đủ bằng chứng lợi nhuận ổn định.')+' Mỗi số là bình quân theo ngày gốc.');
+}
+function showSequence(a){
+ document.body.classList.toggle('sequence-active',view==='sequence');
+ if(view!=='sequence')return;
+ const w=a.window, cropName=crop==='coffee'?'Cà phê':'Hồ tiêu';
+ $('seq-values').hidden=!w;
+ txt('seq-title',cropName+' · '+a.name+(w?' · Tháng '+monthLabel(w.first):''));
+ txt('seq-state',!w?'Thiếu dữ liệu':w.complete?'Hai tháng đầy đủ':'Bản tạm tính');
+ txt('seq-caption',w?'Đầu vào '+full(w.start)+' – '+full(w.end)+' → Dự báo '+full(w.first)+' – '+full(w.target):'Cửa sổ 2 tháng → 1 tháng kế tiếp');
+ txt('seq-alert',!w?'Chưa có cửa sổ đủ điều kiện. Bản tạm tính được lập từ ngày 20 nếu đã có đủ dữ liệu.':(!w.complete?'Tháng đầu vào cuối chưa khép lại. ':'')+'Đây là mô hình nghiên cứu riêng. Chưa chứng minh được lợi nhuận sau phí. Không dùng kết quả này để tự động chốt lô.');
+ if(w){
+  const [base,lo,mid,hi,...parts]=w.prices,last=w.target.slice(8);
+  txt('seq-mid',money(mid)+' đ/kg');txt('seq-range',money(lo)+' – '+money(hi)+' đ/kg');
+  txt('seq-delta',signedDong(mid-base)+'/kg so với giá gần nhất '+money(base)+' đ/kg');
+  txt('seq-recipe','Cấu hình · '+seqNames[w.source]);
+  html('seq-bars',parts.map((p,i)=>'<div><span>Ngày '+['01–07','08–14','15–21','22–'+last][i]+'</span><strong>'+money(p)+' đ/kg</strong><small>'+signedDong(p-base)+'/kg so với gốc</small></div>').join(''));
+ }
+ const history=a.windowChecks||[];
+ $('seq-dates').hidden=!history.length;
+ html('seq-windows',table(['Hai tháng đầu vào','Tháng đích','Dự báo','Thực tế','Sai số tuyệt đối'],history.map(([start,end,target,est,actual])=>[monthLabel(start)+' → '+monthLabel(end),monthLabel(target),money(est),money(actual),money(Math.abs(est-actual))])));
+ sequenceStudy();
+}
+$('seq-mode').onchange=$('seq-signal').onchange=sequenceStudy;
 function render(){
  showView();
  const name=crop==='coffee'?'Cà phê':'Hồ tiêu', group=data[crop],a=group.areas[index], f=a.days[n-1], w=a.weeks[0], local=a.base!=null;
@@ -816,6 +930,7 @@ function render(){
  txt('title','Giá '+name.toLowerCase()+' '+region);
  showChances(a,f,name,stale);
  renderDeal();
+ showSequence(a);
  const s1=signal(a);
  txt('verdict',s1.state==='call'?(s1.dir>0?'▲':'▼')+' Bản tin '+lowerDay(a.days[0].date)+' '+short(a.days[0].date)+' nghiêng về '+way(s1.dir)+'.':probabilityText(a,f));
  txt('lead',s1.why+(s1.state==='call'?' Đây là bản tin bắt kịp giá London, không phải đoán trước thị trường. Các ngày sau đó thì trang chưa đoán được hướng.':' Chiều giá thực tế vẫn có thể khác.'));
