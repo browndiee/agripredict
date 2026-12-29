@@ -187,7 +187,29 @@ body.sequence-active .controls{padding-bottom:16px}
 @media(max-width:850px){.rf-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:480px){.rf-dates{gap:0;margin-left:44px}.rf-dates button{font-size:.8rem}.rf-legend{font-size:.78rem;gap:5px 10px}.rf-legend span:before{width:14px}.rf-detail{padding:12px}.rf-detail dt,.rf-detail dd{font-size:.87rem}#rf-compare .seq-grid strong{font-size:1.1rem}}
 #v-hybrid section{scroll-margin-top:12px}
-#v-hybrid #hai-huong{scroll-margin-top:74px}
+#v-hybrid #hai-huong,#v-hybrid #kiem-dinh{scroll-margin-top:74px}
+#ts-jump{display:block;margin:12px 0;padding:13px 15px;background:var(--wash);border-radius:10px;color:var(--green);font-weight:650}
+#ts-jump[hidden]{display:none}
+#compare-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:15px 0;padding:13px 16px;background:var(--wash);color:var(--deep);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:.94rem}
+#compare-link[hidden]{display:none}
+#compare-link span{color:var(--green);font-weight:650}
+#compare-link:hover{border-color:var(--green)}
+@media(max-width:600px){#compare-link{align-items:start;flex-direction:column;gap:4px}}
+#ts-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.ts-card{padding:15px 16px;border:1px solid var(--line);border-radius:14px}
+.ts-card h3{font-size:1.05rem;margin:0 0 6px}
+.ts-card p{margin:0 0 8px;color:var(--soft);font-size:.87rem}
+.ts-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:13px 0 6px;gap:6px}
+.ts-counts b,.ts-counts small{display:block}
+.ts-counts small{font-size:.8rem;color:var(--soft)}
+.ts-bar{display:flex;height:9px;overflow:hidden;background:var(--wash);border-radius:8px;margin:10px 0}
+.ts-bar span:nth-child(1){background:var(--green)}
+.ts-bar span:nth-child(2){background:#b9c7bf}
+.ts-bar span:nth-child(3){background:#be6740}
+#kiem-dinh select{max-width:100%;padding:8px 10px}
+#kiem-dinh .scroll{margin-top:8px}
+#kiem-dinh details{margin-top:15px}
+@media(max-width:680px){#ts-compare{grid-template-columns:1fr}.ts-card{padding:12px}#kiem-dinh .head{flex-wrap:wrap}}
 #v-hybrid .head{align-items:center;gap:12px}
 #v-hybrid .sub{max-width:100ch}
 .hb-switch{display:flex;padding:4px;background:var(--wash);border-radius:12px;gap:4px}
@@ -253,6 +275,7 @@ body.sequence-active .controls{padding-bottom:16px}
 <div id="status"></div>
 
 <div id="v-forecast" role="tabpanel" aria-labelledby="t-forecast">
+<a id="compare-link" hidden><b>Kiểm định dự báo tăng, giảm và đi ngang</b><span>So sánh 4 mô hình và hiệu quả sau phí →</span></a>
 <section id="tonight" hidden><div class="head"><h2>Giá cà phê sáng mai theo London</h2></div>
 <div><div id="ln-known"></div><p class="tile" id="ln-session"></p></div>
 <div id="ln-out" aria-live="polite"></div>
@@ -284,6 +307,7 @@ body.sequence-active .controls{padding-bottom:16px}
  <div class="hb-switch" role="group" aria-label="Đơn vị dự báo"><button id="hb-day">7 ngày</button><button id="hb-week">4 tuần</button></div></div>
  <div id="hb-intro"></div>
  <p id="qt-observed" class="fine" hidden></p>
+ <a href="#kiem-dinh" id="ts-jump" hidden>So sánh mô hình hai bước và mô hình cây ↓</a>
  <p><a href="#hai-huong" id="mo-jump" hidden>Kiểm tra tín hiệu tăng, giảm và hiệu quả sau phí ↓</a></p>
  <a href="#hieu-chinh" id="pc-jump" hidden>Xem xác suất sau hiệu chỉnh và kết quả sau phí ↓</a>
  <div id="ad-box">
@@ -301,8 +325,36 @@ body.sequence-active .controls{padding-bottom:16px}
  <p>Trọng số tăng khi mô hình có sai số thấp trong những lần trước gặp cùng trạng thái thị trường. Các ngày gần đây được ưu tiên. Chỉ học từ kết quả đã công bố trước tháng dự báo và có thêm 7 ngày cách ly sau kỳ đích.</p>
  <p>Cần ít nhất 60 ngày gốc, trong đó 10 ngày cùng trạng thái. Xác suất cao nhất phải đạt 55%, vượt lựa chọn tiếp theo ít nhất 15 điểm phần trăm và có 2 trong 3 mô hình đồng thuận. Đây là ngưỡng thử nghiệm, không đảm bảo độ chính xác thực tế.</p></details>
 </section>
+<section id="kiem-dinh" hidden>
+ <div class="head"><div><h2>Kiểm định tín hiệu tăng giảm</h2><p class="sub" id="ts-title"></p></div>
+ <div class="hb-switch" role="group" aria-label="Xem theo ngày hoặc tuần"><button id="ts-day">7 ngày</button><button id="ts-week">4 tuần</button></div></div>
+ <p class="hb-note" id="ts-status"></p>
+ <div id="ts-live" class="scroll"></div>
+ <p id="ts-caution" class="fine"></p>
+ <div class="head space"><h3>Tín hiệu nào từng đúng?</h3>
+ <label>Kỳ kiểm định <select id="ts-period"></select></label></div>
+ <p id="ts-sample" class="fine"></p>
+ <div id="ts-compare" aria-live="polite"></div>
+ <p id="ts-verdict"></p>
+ <div class="scroll" id="ts-scores"></div>
+ <p class="fine">Đúng trước lọc tính cả dự báo không phát. Brier càng nhỏ thì mức sai của xác suất càng thấp. Dấu gạch ngang nghĩa là chưa có lượt để chấm.</p>
+ <h3 class="space">Hoãn giao dịch có lợi sau phí?</h3>
+ <p class="fine" id="ts-fees"></p>
+ <div class="scroll" id="ts-net"></div>
+ <p id="ts-note" class="fine"></p>
+ <details><summary>Nếu chỉ dựa vào hướng hoặc thay đổi phí</summary>
+ <p class="fine">Hai cột đầu giả định hoãn bán khi báo tăng và hoãn mua khi báo giảm, bỏ điều kiện về lợi ích. Hai cột sau giữ điều kiện này và tính lại tín hiệu khi thay đổi phí.</p>
+ <div class="scroll" id="ts-stress"></div></details>
+ <details><summary>Đối chiếu dự báo đã phát tại địa phương</summary>
+ <p class="fine" id="ts-track"></p><div class="scroll" id="ts-ledger"></div></details>
+ <details><summary>Cách kiểm định và giới hạn</summary>
+ <p>Mô hình hai bước học khả năng vượt biên ±0,6% rồi học hướng khi đã vượt biên. Mô hình cây học cùng lúc ba lớp. Cả hai chỉ phát khi lớp dẫn đầu đạt 55% và cách lớp kế ít nhất 15 điểm phần trăm. Không phát và đi ngang là hai kết quả khác nhau.</p>
+ <p>Đối chứng gồm mô hình theo lịch sử của lần thử trước và tổ hợp LSTM, GRU, XGBoost 60 ngày đã hiệu chỉnh. Tỷ lệ và lợi ích tính bình quân theo ngày gốc. Số lượt đếm riêng từng vùng và kỳ. Nhiều kỳ có thể chồng lấn.</p>
+ <p>Cấu hình hai bước chọn trên tháng 1–11/2025. Mô hình cây được thử thêm sau khi xem kết quả. Mỗi tháng chỉ học từ nhãn đã công bố trước tháng đó, có ngày đích cách đầu tháng hơn 7 ngày. Một ngày thiếu giá được bỏ khỏi tập chấm. Giá tuần là bình quân ít nhất ba báo giá.</p>
+ <p id="ts-uncertainty"></p></details>
+</section>
 <section id="hai-huong" hidden>
- <div class="head"><div><h2>Tín hiệu tăng và giảm</h2><p id="mo-title" class="sub"></p></div>
+ <div class="head"><div><h2>Tín hiệu tăng và giảm · Mô hình theo lịch sử</h2><p id="mo-title" class="sub"></p></div>
  <div class="hb-switch" role="group" aria-label="Kỳ theo dõi xu hướng"><button id="mo-day">7 ngày</button><button id="mo-week">4 tuần</button></div></div>
  <div class="seq-grid" id="mo-market"></div>
  <p class="fine" id="mo-band"></p>
@@ -1102,6 +1154,7 @@ function sequenceStudy(){
 }
 const openRefit=location.hash==='#refit';
 const openMotion=location.hash==='#hai-huong';
+const openTests=location.hash==='#kiem-dinh';
 let pickedMonth=Math.max(4,int('month',11,11));
 $('rf-h').value=params.get('ahead')==='-1'?'-1':String(int('ahead',7,0));
 function refitLink(){
@@ -1263,6 +1316,71 @@ function hbAudit(g,mode){
  const keys=Object.keys(a),names=['Mô hình',...(group?['Sai số tập chọn']:[]),'MAE','Đúng xu hướng','Brier','Hoãn bán','Hoãn mua'];
  html('hb-rank',table(names,keys.map(k=>{const r=a[k];return [hbChoice(k)+(k===pick?' · đã khóa':''),...(group?[dec(100*r.validation,2)+'%']:[]),money(r.mae),pct(r.hit),dec(r.brier,3),dec(r.sell,2),dec(r.buy,2)]}),keys.indexOf(pick)));
 }
+function testPanel(a,unit){
+ const g=data[crop],day=unit==='d',menu=$('ts-period'),section=$('kiem-dinh');
+ section.hidden=$('ts-jump').hidden=!(a.twostage&&a.branching&&g.twostageAudit&&g.branchingAudit);
+ if(section.hidden)return;
+ const steps=Array.from({length:day?7:4},(_,i)=>unit+(i+1));
+ if(menu.dataset.unit!==unit){
+  menu.replaceChildren(new Option(day?'Gộp 7 kỳ ngày':'Gộp 4 kỳ tuần',unit),...steps.map(k=>new Option(hbDate(k),k)));
+  menu.dataset.unit=unit;menu.value=unit;
+ }
+ $('ts-day').setAttribute('aria-pressed',String(day));$('ts-week').setAttribute('aria-pressed',String(!day));
+ const names=['Hai bước','Cây phân loại'],models=['twostage','branching'],period=menu.value;
+ const rows=models.map(m=>g[m+'Audit'][period]),old=g.motionAudit[period],ref=g.probAudit[period][3];
+ const signals=[],stamp=today(),label=day?'ngày':'tuần';
+ let weak=0,considered=0;
+ for(const k of steps)models.forEach((m,i)=>{
+  const r=a[m].rows[k];
+  if(!r||r.first<=stamp)return;
+  considered++;
+  if(!r.sent)return;
+  const v=g[m+'Audit'][k],side=['down','flat','up'][r.call+1],calls=v[side],hit=v[side+'_ok'];
+  const unreliable=calls<30||hit*2<=calls;
+  if(unreliable)weak++;
+  signals.push([hbDate(k)+' · '+short(r.first)+(day?'':' – '+short(r.end)),names[i],hbDirection(r.call),
+   pct(Math.max(...r.prob)),calls?hit+' / '+calls+' ('+pct(hit/calls)+')':'Chưa có mẫu',
+   calls<30?'Ít mẫu':unreliable?'Đúng ≤ 50%':v.sent===calls?'Chỉ một lớp':'Theo dõi']);
+ });
+ txt('ts-title',(crop==='coffee'?'Robusta':'Hồ tiêu')+' · '+a.name+' · Giá gốc '+money(a.base)+' đ/kg ngày '+full(data.origin));
+ txt('ts-status','Thử nghiệm, chưa dùng để tư vấn mua bán. '+(considered?signals.length+'/'+considered+' lượt qua ngưỡng của hai mô hình theo '+label+'. ':'Chưa có kỳ mới. ')+
+  (day?'So giá từng ngày với giá gốc.':'So giá bình quân từng tuần với giá gốc.'));
+ $('ts-live').hidden=!signals.length;
+ html('ts-live',signals.length?table(['Kỳ','Mô hình','Tín hiệu','Xác suất','Đúng cùng kỳ, cùng hướng','Lưu ý'],signals):'');
+ txt('ts-caution',signals.length?(weak?weak+' tín hiệu từng đúng không quá một nửa hoặc có dưới 30 lượt cùng hướng. ':'')+
+  'Tỷ lệ lịch sử gộp ba vùng. Xác suất cao vẫn có thể đi kèm tỷ lệ đúng thấp.':'Các kỳ chưa đủ tin cậy được giữ lại.');
+ txt('ts-sample','Kiểm định hồi cứu 20/04–28/12/2026 · '+money(ref.n)+' lượt ở Đắk Lắk, Đắk Nông và Gia Lai. Thực tế có '+money(old.new_up_true)+' lượt tăng và '+money(old.new_down_true)+' lượt giảm.');
+ const ratio=(ok,n)=>n?ok+' / '+n:'—';
+ html('ts-compare',rows.map((s,i)=>{
+  const sides=['up','flat','down'],count=s.up+s.down;
+  const bar=sides.map(k=>'<span style="width:'+100*s[k]/Math.max(1,s.sent)+'%"></span>').join('');
+  const blocks=sides.map((k,j)=>'<div><small>'+['Tăng','Đi ngang','Giảm'][j]+'</small><b>'+ratio(s[k+'_ok'],s[k])+'</b></div>').join('');
+  return '<article class="ts-card"><h3>'+names[i]+'</h3><p>'+s.sent+' lượt phát · '+money(s.n-s.sent)+' lượt giữ lại</p>'+
+   '<div class="ts-bar" aria-hidden="true">'+bar+'</div><small>Số đúng / số đã báo</small><div class="ts-counts">'+blocks+'</div>'+
+   '<p>'+(count?'Khi báo tăng hoặc giảm, đúng '+pct((s.up_ok+s.down_ok)/count)+'.':'Chưa báo tăng hoặc giảm.')+'</p></article>';
+ }).join(''));
+ const cmp=(x,y)=>Math.abs(x-y)<.00001?'ngang bằng':(x>y?'cao hơn ':'thấp hơn ')+dec(Math.abs(x-y)*100,2)+' điểm phần trăm so với';
+ txt('ts-verdict','Tỷ lệ đúng trước lọc của mô hình hai bước '+cmp(rows[0].hit,old.new_hit)+' mô hình theo lịch sử và '+cmp(rows[0].hit,ref.hit)+' tổ hợp đã hiệu chỉnh.');
+ const scores=[['Tổ hợp đã hiệu chỉnh',ref.hit,ref.hit_sent,ref.brier,ref.right,ref.directed],
+  ['Theo lịch sử',old.new_hit,old.new_retained,old.new_brier,old.new_right,old.new_directional],
+  ...rows.map((s,i)=>[names[i],s.hit,s.retained,s.brier,s.up_ok+s.down_ok,s.up+s.down])];
+ html('ts-scores',table(['Mô hình','Đúng trước lọc','Đúng sau lọc','Brier','Đúng / báo hướng'],scores.map(([n,h,r,b,x,y])=>[n,pct(h),pct(r),dec(b,4),ratio(x,y)])));
+ txt('ts-fees','Lợi ích bình quân so với giao dịch ngay, đ/kg. Phí hoãn bán và mua trong 7 ngày là '+(crop==='coffee'?'600 và 850':'1.200 và 600')+' đ/kg. Lượt bỏ qua được tính bằng 0.');
+ const benefit=(s,k)=>s[k+'_lots']?dec(s[k],2)+' ('+s[k+'_lots']+' lượt)':'Không hoãn';
+ const interval=(s,k)=>s[k+'_lots']?dec(s[k+'_lo'],2)+' đến '+dec(s[k+'_hi'],2):'—';
+ html('ts-net',table(['Mô hình','Hoãn bán','Khoảng 95%','Hoãn mua','Khoảng 95%'],rows.map((s,i)=>[names[i],benefit(s,'sell'),interval(s,'sell'),benefit(s,'buy'),interval(s,'buy')])));
+ txt('ts-note','Chỉ hoãn khi đúng hướng, kỳ vọng dương và xác suất có lợi sau phí đạt 60%. Không hoãn nghĩa là không có giao dịch đủ điều kiện. Chưa có bằng chứng độc lập về lợi nhuận bền vững.');
+ const pair=(s,t)=>dec(s['sell_'+t],2)+' / '+dec(s['buy_'+t],2);
+ html('ts-stress',table(['Mô hình','Hoãn bán','Hoãn mua','Nửa phí · bán / mua','Gấp 1,5 · bán / mua'],rows.map((s,i)=>[names[i],dec(s.all_sell,2),dec(s.all_buy,2),pair(s,'half'),pair(s,'stress')])));
+ const ledger=models.map(m=>a[m].tracking[unit]);
+ txt('ts-track',a.name+' · Toàn bộ kỳ '+label+' · '+(ledger.some(v=>v.n)?'Chỉ tính kỳ đã đủ giá sau ngày đích.':'Chưa có kỳ đã đối chiếu. Các số liệu ở trên là kiểm định lịch sử.'));
+ html('ts-ledger',table(['Mô hình','Đã đối chiếu','Đúng / đã phát','Đúng / báo hướng','Brier','Hoãn bán','Hoãn mua'],ledger.map((s,i)=>[names[i],s.n,ratio(s.right,s.sent),ratio(s.correct,s.directed),s.n?dec(s.brier,4):'—',s.n?dec(s.sell,2):'—',s.n?dec(s.buy,2):'—'])));
+ const ci=s=>dec(100*s.ref_hit_gain_lo,2)+' đến '+dec(100*s.ref_hit_gain_hi,2);
+ txt('ts-uncertainty','Khoảng 95% cho mức thay đổi tỷ lệ đúng trước lọc so với tổ hợp đã hiệu chỉnh là '+ci(rows[0])+' điểm % với mô hình hai bước và '+ci(rows[1])+' điểm % với mô hình cây. Lấy lại mẫu theo khối ngày gốc. Khoảng chứa 0 nghĩa là chưa rõ có khác biệt ổn định.');
+}
+$('ts-day').onclick=()=>$('hb-day').click();
+$('ts-week').onclick=()=>$('hb-week').click();
+$('ts-period').onchange=()=>testPanel(data[crop].areas[index],hybridH[0]);
 function motionPanel(a,unit){
  const panel=a.motion,section=$('hai-huong'),audit=data[crop].motionAudit,day=unit==='d';
  section.hidden=$('mo-jump').hidden=!panel||!audit;
@@ -1444,7 +1562,7 @@ function showHybrid(a){
  }
  const v=data[crop].adaptive[unit].all;
  txt('hb-notice','Kiểm định '+(day?'ngày':'tuần')+' · Chỉ phát '+pct(v.kept/v.n)+' số trường hợp, đúng '+pct(v.hit)+' trên mẫu giữ lại. Tỷ lệ đúng khi báo tăng hoặc giảm là '+(v.directional?pct(v.correct/v.directional):'—')+' ('+v.correct+'/'+v.directional+'). Chưa đủ bằng chứng để dùng vào giao dịch.');
- motionPanel(a,unit);probabilityPanel();showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
+ testPanel(a,unit);motionPanel(a,unit);probabilityPanel();showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
 }
 function showSequence(a){
  document.body.classList.toggle('sequence-active',view==='sequence'||view==='hybrid');
@@ -1534,10 +1652,16 @@ function render(){
   '<p class="fine space">'+name+' T+'+n+', '+s[0]+' ngày thử. '+(s[5]>0?'Xác suất của mô hình tốt hơn tần suất quá khứ ở mức tin cậy 95%.':s[6]<0?'Xác suất của mô hình kém hơn tần suất quá khứ.':'Chưa đủ bằng chứng mô hình đoán hướng giá tốt hơn tần suất quá khứ.')+'</p>');
  if(local)drawErrors(a);
  const q=new URLSearchParams({crop,area:index,day:n,role,fee,contract:contractIndex,view});
+ $('compare-link').hidden=!(a.twostage&&a.branching);
+ if(!$('compare-link').hidden){
+  const query=new URLSearchParams(q);query.set('view','hybrid');query.set('horizon',hybridH[0]);
+  $('compare-link').href='?'+query+'#kiem-dinh';
+ }
  if(view==='hybrid'){q.set('horizon',hybridH);q.set('lookback',$('hb-period').value)}
  const refitAnchor=view==='sequence'&&location.hash==='#refit';
  const motionAnchor=view==='hybrid'&&location.hash==='#hai-huong'&&!$('hai-huong').hidden;
- history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':''));
+ const testAnchor=view==='hybrid'&&location.hash==='#kiem-dinh'&&!$('kiem-dinh').hidden;
+ history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':''));
  if(refitAnchor)refitLink();
 }
 function choose(target){
@@ -1571,6 +1695,7 @@ async function start(){
  data=await r.json();tidy();$('ln-phase').value=londonNow().state==='open'?'open':'closed';if(!n)n=data.coffee.areas[0].days.findIndex(f=>!weekend(f.date))+1;html('area',data.coffee.areas.map(a=>'<option>'+a.name+'</option>').join(''));for(const k of ['app','controls','figures'])$(k).hidden=false;render()
  if(openRefit&&view==='sequence'&&data[crop].refit)$('refit').scrollIntoView?.();
  if(openMotion&&view==='hybrid'&&!$('hai-huong').hidden)$('hai-huong').scrollIntoView?.();
+ if(openTests&&view==='hybrid'&&!$('kiem-dinh').hidden)$('kiem-dinh').scrollIntoView?.();
  }catch(e){for(const k of ['app','controls','figures'])$(k).hidden=true;txt('lead','');html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
 }
 start();
