@@ -1,7 +1,7 @@
 AgriPredict DL20261229 | Cà phê và hồ tiêu Đắk Lắk | Dự báo 7 ngày
-Cập nhật 2026-12-29T21:58:27+07:00
+Cập nhật 2026-12-29T22:20:25+07:00
 30/12/2026 – 05/01/2027
-Giá gốc ngày 29/12/2026 · Cập nhật lúc 21:58 ngày 29/12/2026 (giờ Việt Nam)
+Giá gốc ngày 29/12/2026 · Cập nhật lúc 22:20 ngày 29/12/2026 (giờ Việt Nam)
 Mỗi dòng so với giá gốc, không so với hôm trước. Giá tính bằng đ/kg.
 
 Cà phê · 74.600 đ/kg
