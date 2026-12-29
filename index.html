@@ -283,6 +283,7 @@ body.sequence-active .controls{padding-bottom:16px}
  <div class="hb-switch" role="group" aria-label="Đơn vị dự báo"><button id="hb-day">7 ngày</button><button id="hb-week">4 tuần</button></div></div>
  <div id="hb-intro"></div>
  <p id="qt-observed" class="fine" hidden></p>
+ <a href="#hieu-chinh" id="pc-jump" hidden>Xem xác suất sau hiệu chỉnh và kết quả sau phí ↓</a>
  <div id="ad-box">
   <div class="head"><h3 id="ad-regime"></h3><label>Trọng số cho <select id="ad-step"></select></label></div>
   <div id="ad-bars" aria-hidden="true"></div>
@@ -297,6 +298,27 @@ body.sequence-active .controls{padding-bottom:16px}
  <details class="space"><summary>Vì sao có kỳ không dự báo?</summary>
  <p>Trọng số tăng khi mô hình có sai số thấp trong những lần trước gặp cùng trạng thái thị trường. Các ngày gần đây được ưu tiên. Chỉ học từ kết quả đã công bố trước tháng dự báo và có thêm 7 ngày cách ly sau kỳ đích.</p>
  <p>Cần ít nhất 60 ngày gốc, trong đó 10 ngày cùng trạng thái. Xác suất cao nhất phải đạt 55%, vượt lựa chọn tiếp theo ít nhất 15 điểm phần trăm và có 2 trong 3 mô hình đồng thuận. Đây là ngưỡng thử nghiệm, không đảm bảo độ chính xác thực tế.</p></details>
+</section>
+<section id="hieu-chinh" hidden>
+ <div class="head"><div><h2>Hiệu chỉnh xác suất</h2><p class="sub" id="pc-title"></p></div>
+ <label>Xem kết quả <select id="pc-period" aria-label="Kỳ kiểm định xác suất"></select></label></div>
+ <p id="pc-live"></p>
+ <div class="scroll" id="pc-signals"></div>
+ <p class="fine" id="pc-track"></p>
+ <div id="pc-cards" class="seq-grid"></div>
+ <p id="pc-read" class="hb-note"></p>
+ <details class="space"><summary>So sánh dữ liệu gốc, dữ liệu bổ sung và chi phí</summary>
+ <p class="fine" id="pc-explain"></p>
+ <div id="pc-table" class="scroll"></div>
+ <p class="fine" id="pc-net"></p>
+ <div id="pc-cut" class="scroll"></div>
+ <p class="fine">Điểm Brier đo mức sai của xác suất cả ba lớp. ECE so sánh xác suất với tần suất thực tế trong 10 khoảng, sau đó lấy trung bình ba lớp. Cả hai chỉ số càng thấp càng tốt. Tỷ lệ đúng trước lọc bao gồm cả những lượt không phát. Các điểm được bình quân theo ngày gốc.</p>
+ </details>
+ <details class="space"><summary>Đã bổ sung những ngày nào?</summary>
+ <p>Đã bổ sung 401/402 báo giá của Đắk Lắk, Đắk Nông và Gia Lai trong hai khoảng 22/07–23/08/2023 và 01/01–03/02/2026. Giá cà phê Đắk Lắk ngày 30/07/2023 chưa đủ căn cứ xác nhận. Kho dữ liệu còn có thêm 23 báo giá cà phê Lâm Đồng ngoài mẫu chấm.</p>
+ <p>Ưu tiên bản tin Sở Công Thương Đắk Lắk. Bổ sung từ VietnamBiz khi thiếu hoặc có giá bất thường. Tháng 2/2026, hai nguồn trùng 21/21 giá tiêu và 2/14 giá cà phê trên các lượt kiểm tra chéo. Giữ nguyên giá đích của Sở khi so sánh. Không điền nhãn bằng nội suy.</p>
+ <p>Học cuốn chiếu theo tháng. Tách 7 ngày trước tháng dự báo. Chỉ dùng sai số của các kỳ đã có kết quả. Kiểm định hồi cứu trên cùng 7.528 lượt của ba vùng, giá đích đến 28/12/2026.</p>
+ </details>
 </section>
 <section id="qt-panel" hidden>
  <div class="head"><div><h2 id="qt-title"></h2><p id="qt-method" class="sub"></p></div></div>
@@ -1212,6 +1234,46 @@ function hbAudit(g,mode){
  const keys=Object.keys(a),names=['Mô hình',...(group?['Sai số tập chọn']:[]),'MAE','Đúng xu hướng','Brier','Hoãn bán','Hoãn mua'];
  html('hb-rank',table(names,keys.map(k=>{const r=a[k];return [hbChoice(k)+(k===pick?' · đã khóa':''),...(group?[dec(100*r.validation,2)+'%']:[]),money(r.mae),pct(r.hit),dec(r.brier,3),dec(r.sell,2),dec(r.buy,2)]}),keys.indexOf(pick)));
 }
+function probabilityPanel(){
+ const area=data[crop].areas[index],panel=area.probability,unit=hybridH[0],day=unit==='d';
+ const menu=$('pc-period');
+ $('hieu-chinh').hidden=$('pc-jump').hidden=!panel;
+ if(!panel)return;
+ if(menu.dataset.unit!==unit){
+  menu.replaceChildren(new Option(day?'Gộp 7 kỳ ngày':'Gộp 4 kỳ tuần',unit),
+   ...Array.from({length:day?7:4},(_,i)=>new Option(hbDate(unit+(i+1)),unit+(i+1))));
+  menu.dataset.unit=unit;menu.value=unit;
+ }
+ const period=menu.value,rows=Object.entries(panel.rows).filter(([k,r])=>k.startsWith(period)&&r.first>today()).sort();
+ const sent=rows.filter(([,r])=>r.sent);
+ txt('pc-title',(day?'Theo ngày':'Theo tuần')+' · '+area.name+' · LSTM, GRU và XGBoost · 60 ngày · Thử nghiệm');
+ txt('pc-live',(sent.length?'Qua bộ lọc '+sent.length+'/'+rows.length+' kỳ. ':rows.length?'Không kỳ nào đủ tin cậy để phát. ':'Không có kỳ mới để xét. ')+
+  'So với giá ngày '+full(data.origin)+'. Đi ngang trong ±0,6%. Phần này không thay đổi tư vấn chính.');
+ $('pc-signals').hidden=!sent.length;
+ html('pc-signals',sent.length?table(['Kỳ','Xu hướng','Tăng','Đi ngang','Giảm'],sent.map(([k,r])=>
+  [hbDate(k)+' · '+full(r.first)+(day?'':' – '+full(r.end)),hbDirection(r.call),...r.prob.map(pct)])):'');
+ const t=panel.tracking[unit];
+ txt('pc-track','Theo dõi thực tế · '+(day?'Tất cả kỳ ngày':'Tất cả kỳ tuần')+' · '+(t.n?
+  money(t.n)+' lượt đã có giá. Brier trước và sau hiệu chỉnh '+dec(t.base_brier,4)+' → '+dec(t.brier,4)+'.':'Chưa có kỳ đã đối chiếu. Điểm dưới đây là kiểm định lịch sử trên ba vùng.'));
+ const steps=data[crop].probAudit[period], [orig,,raw,cal]=steps;
+ html('pc-cards',hbBox('Brier sau hiệu chỉnh',dec(cal.brier,4),'Trước hiệu chỉnh '+dec(raw.brier,4))+
+  hbBox('ECE sau hiệu chỉnh',pct(cal.ece),'Trước hiệu chỉnh '+pct(raw.ece))+
+  hbBox('Đúng khi đã phát',pct(cal.hit_sent),money(cal.sent)+' / '+money(cal.n)+' lượt qua lọc')+
+  hbBox('Khi báo tăng hoặc giảm',cal.directed?pct(cal.right/cal.directed):'—',cal.directed?cal.right+' đúng / '+cal.directed+' lần báo':'Không có tín hiệu tăng giảm'));
+ txt('pc-read','Bổ sung dữ liệu làm Brier '+(raw.brier<orig.brier?'giảm':raw.brier>orig.brier?'tăng':'không đổi')+
+  ' ('+dec(orig.brier,4)+' → '+dec(raw.brier,4)+'). Hiệu chỉnh tiếp '+(cal.brier<raw.brier?'làm giảm':'không làm giảm')+
+  ' Brier. '+(cal.cal_lo<=0&&cal.cal_hi>=0?'Khoảng 95% chứa 0 nên chưa thể kết luận có cải thiện ổn định. ':'')+
+  (cal.sent?'':'Không phát dự báo nào trong mẫu này.'));
+ txt('pc-explain','Cùng '+money(cal.n)+' lượt có giá đối chiếu. Lợi ích hoãn bán hoặc mua tính bằng đ/kg trên mọi cơ hội so với chốt ngay. Lượt bỏ qua ghi 0. Không cộng dồn các kỳ chồng lấn.');
+ const labels=['Gốc','Gốc + hiệu chỉnh','Bổ sung','Bổ sung + hiệu chỉnh'];
+ html('pc-table',table(['Dữ liệu','Brier','ECE','Đúng trước lọc','Hoãn bán','Hoãn mua'],steps.map((s,i)=>
+  [labels[i],dec(s.brier,4),pct(s.ece),pct(s.hit),dec(s.sell,2),dec(s.buy,2)]),3));
+ txt('pc-net','Đã mô phỏng hoãn bán '+cal.sell_lots+' lượt, hoãn mua '+cal.buy_lots+' lượt. Chi phí mẫu cho 7 ngày hoãn bán và mua lần lượt là '+
+  (crop==='coffee'?'600 và 850':'1.200 và 600')+' đ/kg. Chỉ hoãn khi xác suất có lợi sau phí từ 60% và kỳ vọng dương.');
+ html('pc-cut',table(['Mức phí','Hoãn bán (đ/kg)','Hoãn mua (đ/kg)'],['','_half','_stress'].map((k,i)=>
+   [['Phí mẫu','50%','150%'][i],dec(cal['sell'+k],2),dec(cal['buy'+k],2)])));
+}
+$('pc-period').onchange=probabilityPanel;
 function showQuoteTrial(a,day){
  const oldDay=new Date(Date.parse(data.origin)-7*86400000).toISOString().slice(0,10);
  const before=a.history?.find(r=>r[0]===oldDay)?.[1],now=a.history?.find(r=>r[0]===data.origin)?.[1];
@@ -1281,7 +1343,7 @@ function showHybrid(a){
  }
  const v=data[crop].adaptive[unit].all;
  txt('hb-notice','Kiểm định '+(day?'ngày':'tuần')+' · Chỉ phát '+pct(v.kept/v.n)+' số trường hợp, đúng '+pct(v.hit)+' trên mẫu giữ lại. Tỷ lệ đúng khi báo tăng hoặc giảm là '+(v.directional?pct(v.correct/v.directional):'—')+' ('+v.correct+'/'+v.directional+'). Chưa đủ bằng chứng để dùng vào giao dịch.');
- showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
+ probabilityPanel();showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
 }
 function showSequence(a){
  document.body.classList.toggle('sequence-active',view==='sequence'||view==='hybrid');
