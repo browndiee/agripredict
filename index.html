@@ -339,6 +339,75 @@ body.sequence-active #outlook{display:none}
  @keyframes lift{from{transform:perspective(500px) translateY(6px) rotateX(-17deg);opacity:.66}}
  @keyframes fill-bar{from{transform:scaleX(0)}}
 }
+
+/* The readout stays outside the plot so a finger never covers the numbers. */
+.outlook-links,.trace-actions,#to-chart,#trace-replay{display:flex;align-items:center;gap:9px}
+.outlook-links{flex-wrap:wrap;margin-top:4px}
+#to-chart{justify-content:center;min-height:44px;padding:8px 15px;border:1px solid #ddffed80;border-radius:10px;text-decoration:none;font-size:.95rem;font-weight:650;color:#effff9}
+#to-chart:hover{background:#ffffff14;border-color:var(--lime)}
+#bieu-do{--climb:#00815e;--drop:#c73b50;--flat:#466799;--estimate:#7856bc}
+#bieu-do>.head{align-items:center}
+#trace-replay{min-width:112px;justify-content:center;background:var(--deep);color:white;border-color:var(--deep)}
+#trace-replay:hover{background:var(--green)}
+#trace-replay[data-playing=true] svg{display:none}
+#trace-replay[data-playing=true]:before{content:"";display:block;width:11px;height:11px;border-radius:2px;background:var(--lime)}
+.price-frame{margin-top:16px;border-radius:18px;background:#fff;border:1px solid #d9e6df;box-shadow:0 5px 20px #0c442a09;overflow:hidden}
+#trace-detail{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;padding:14px 22px;background:linear-gradient(105deg,#edf7ef,#f4faf8 58%,#eff5fb);border-bottom:1px solid #deebe5}
+#trace-detail>div{display:grid;gap:2px}
+#trace-detail span{font-size:.85rem;font-weight:550;color:#466157}
+#trace-detail strong{font-size:1.32rem;line-height:1.24;letter-spacing:-.02em}
+#trace-detail>div:not(:first-child){text-align:right}
+#trace-detail>div:first-child{margin-right:auto}
+#trace-detail .up strong{color:var(--climb)}
+#trace-detail .down strong{color:var(--drop)}
+#trace-detail .flat strong{color:var(--flat)}
+#trace-detail .estimate strong{color:var(--estimate)}
+#trace-detail .call{padding-right:14px;border-right:1px solid #c5d8cf}
+#trace-detail:has(.call){flex-wrap:wrap}
+#trace-detail .call span{color:inherit}
+#trace-key .dot.fall{background:var(--drop)}
+#plot{cursor:crosshair;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#plot:focus-visible{outline-offset:-3px}
+#trace-key{align-items:center;justify-content:center;padding:10px 10px 13px;margin:0;border-top:1px solid #eff4f0;gap:6px 20px}
+#trace-key span{white-space:nowrap}
+#trace-key .rise{border-color:var(--climb)}#trace-key .fall{border-color:var(--drop)}
+#trace-key .level{border-color:var(--flat)}#trace-key .estimate{border-color:var(--estimate)}
+#trace-help{margin-top:9px}
+#plot-note{max-width:none;color:#466157;font-size:.89rem}
+#days [aria-pressed=true]{border-color:var(--green);background:#e9f7ef;box-shadow:inset 0 0 0 1px var(--green)}
+#days .mini-day{display:none}
+@media(max-width:900px){
+ #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;border:0;margin-top:10px}
+ #days button{display:block;border:1px solid var(--line);padding:7px 0;text-align:center;border-radius:10px;min-height:52px}
+ #days .mini-day{display:grid;font-size:.84rem;line-height:1.5;font-weight:650}
+ #days .mini-day small{font-size:.74rem;font-weight:500}
+ #days [aria-pressed=true]{color:white;background:var(--deep);border-color:var(--deep);box-shadow:none}
+ #days [aria-pressed=true] small{color:var(--lime)}
+ #days :is(.day,b,.state){display:none}
+}
+@media(max-width:620px){
+ #bieu-do .head{gap:10px}
+ .trace-actions{width:100%;justify-content:space-between}
+ .trace-actions select{min-width:0;flex:1;font-size:.9rem;padding-left:10px}
+ #trace-replay{min-width:99px;font-size:.88rem;padding:8px;gap:6px}
+ .price-frame{border-radius:14px;margin-top:11px}
+ #trace-detail{padding:10px 11px;min-height:74px;gap:6px}
+ #trace-detail strong{font-size:clamp(.86rem,3.8vw,1.12rem)}
+ #trace-detail span{font-size:clamp(.7rem,2.95vw,.8rem)}
+ #trace-detail .call{padding:0;border:0}
+ #trace-detail .call span{font-size:.68rem}
+ #trace-key{justify-content:start;padding:9px 11px;gap:5px 14px;font-size:.79rem}
+ #trace-key i{margin-right:5px;width:16px}#trace-key i:is(.rest,.reach){width:11px;height:11px}
+ #trace-help,#plot-note{font-size:.82rem}
+ #days{gap:3px}
+ #days .mini-day{font-size:clamp(.68rem,3.12vw,.8rem)}
+ #days .mini-day small{font-size:.69rem}
+}
+@media(max-width:370px){
+ .trace-actions select{font-size:.8rem;padding-left:7px;padding-right:28px;background-position:right 7px center}
+ #trace-replay{min-width:90px}
+ #trace-detail{padding-inline:7px}
+}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -357,7 +426,8 @@ body.sequence-active #outlook{display:none}
  <p id="conditional-prices"></p>
  <textarea id="copy-odds" readonly hidden aria-label="Nội dung dự báo để sao chép"></textarea>
 </div>
-<p id="verdict"></p><p id="lead"></p><p id="byline">Đang tải kết quả nghiên cứu…</p><button id="to-tonight" hidden>Xem giá dự đoán sáng mai theo London</button></div>
+<p id="verdict"></p><p id="lead"></p><p id="byline">Đang tải kết quả nghiên cứu…</p>
+<div class="outlook-links"><a href="#bieu-do" id="to-chart" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 4 6-9"/></svg>Xem biểu đồ</a><button id="to-tonight" hidden>Xem giá dự đoán sáng mai theo London</button></div></div>
 <div id="harvest" hidden>
  <canvas id="crop-art" width="460" height="380" aria-hidden="true"></canvas>
  <button type="button" id="spin" aria-label="Xoay mô hình 3D" title="Xoay mô hình 3D">
@@ -383,10 +453,22 @@ body.sequence-active #outlook{display:none}
 <label>Giá thị trường hôm nay, đ/kg<input id="ln-base" inputmode="numeric" autocomplete="off" aria-describedby="ln-base-help"><small class="muted" id="ln-base-help"></small></label>
 <label>Phiên London<select id="ln-phase"><option value="open">Đang giao dịch</option><option value="closed">Đã đóng cửa</option></select></label></div>
 <p class="fine">Chỉ nhập mức đổi của phiên tối nay. Các phiên trước đã nằm trong giá thị trường hôm nay, nhập lại sẽ tính hai lần. Để trống thì trang dùng số liệu tự lấy.</p></details></section>
-<section><div class="head"><div><h2>Giá đã qua và 7 ngày tới</h2><p class="sub">Đồng/kg. Chọn một ngày để xem chi tiết.</p></div><select id="period" aria-label="Khoảng lịch sử"><option value="14">14 ngày qua</option><option value="30">30 ngày qua</option><option value="45">45 ngày qua</option></select></div>
-<div class="legend"><span id="real"><i></i>Giá đã công bố</span><span><i class="future none" id="mid-key"></i><span id="mid-name">Giá gần nhất, để so sánh</span></span><span id="band-key"><i class="reach"></i>Khoảng giá có thể xảy ra</span><span><i class="rest"></i>Ngày nghỉ, không có bản tin</span></div>
-<div id="plot"></div><div class="week" id="days" role="group" aria-label="Chọn ngày dự báo"></div>
-<p class="tile" id="plot-note"></p></section>
+<section id="bieu-do" aria-labelledby="chart-heading">
+ <div class="head"><div><h2 id="chart-heading">Giá đã qua và 7 ngày tới</h2><p class="sub" id="chart-place"></p></div>
+  <div class="trace-actions">
+   <select id="period" aria-label="Phạm vi biểu đồ"><option value="14">14 ngày + dự báo</option><option value="30">30 ngày + dự báo</option><option value="45">45 ngày + dự báo</option><option value="0">Chỉ 7 ngày tới</option></select>
+   <button id="trace-replay" type="button" aria-controls="plot" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 2 8"/></svg><span id="play-label">Phát lại</span></button>
+  </div>
+ </div>
+ <div class="price-frame">
+  <div id="trace-detail"></div>
+  <div id="plot" tabindex="0" role="slider" aria-label="Ngày trên biểu đồ giá" aria-describedby="trace-help" aria-valuemin="1"></div>
+  <div id="trace-key" class="legend"></div>
+ </div>
+ <p id="trace-help" class="fine">Chạm hoặc kéo ngang để xem từng ngày. Dùng phím mũi tên để di chuyển.</p>
+ <div class="week" id="days" role="group" aria-label="Chọn ngày dự báo"></div>
+ <p class="tile" id="plot-note"></p>
+</section>
 <section id="chances"><div class="head"><h2>Xác suất tăng, đứng giá và giảm</h2><p class="sub" id="cropTitle"></p></div>
 <p class="sub">Mỗi dòng so với giá gốc. Chọn ngày để xem chi tiết. Hai cột cuối là mức giá giả định nếu giá đi theo chiều đó.</p>
 <div class="scroll" id="forecasts"></div><p class="fine" id="fine"></p></section>
@@ -774,58 +856,241 @@ function hint(id,W,px,rows){
  const el=$(id);el.innerHTML=rows;el.hidden=false;
  const half=el.offsetWidth/2+4;el.style.left=Math.min(W-half,Math.max(half,px))+'px';
 }
-function draw(){
- const a=data[crop].areas[index], period=Number($('period').value), local=a.base!=null;
- $('period').hidden=!local;for(const k of ['real','band-key','plot-note'])$(k).hidden=!local;
- txt('plot-note','Vùng màu cam cho biết giá có thể đi xa tới đâu, không cho biết giá sẽ tăng hay giảm.');
- const start=Date.parse(data.origin), day=86400000;
- const prev=a.history.filter(([d])=>Date.parse(d)>start-period*day);
- const future=a.days.map(f=>({d:f.date,v:f.price,c:call(a,f),r:f.test?.[0]!=null?[f.test[0],f.test[1]]:null}));
- const W=Math.max(265,$('plot').clientWidth||640), small=W<480, H=small?290:360, L=58, R=W-14, T=44, B=H-30;
- const first=prev.length?Math.min(start-day,Date.parse(prev[0][0])):start+day*.5, end=start+7.5*day;
- const x=d=>L+(R-L)*((typeof d==='number'?d:Date.parse(d))-first)/(end-first);
- const s=scaleOf([...prev.map(q=>q[1]),...(local?[a.base]:future.map(q=>q.v)),...future.flatMap(q=>q.r||[])],6), y=v=>B-(B-T)*(v-s.lo)/(s.hi-s.lo);
- const x0=prev.length?x(data.origin):L, pick=future[n-1], px=x(pick.d), slot=(R-L)*day/(end-first);
- let svg='<svg role="img" aria-label="Biểu đồ giá đã công bố và khoảng giá 7 ngày tới. Số liệu có trong các ô chọn ngày bên dưới." viewBox="0 0 '+W+' '+H+'"><rect x="'+x0+'" y="'+T+'" width="'+(R-x0)+'" height="'+(B-T)+'" fill="#fefaf5"/>';
- future.filter(q=>weekend(q.d)).forEach(q=>{svg+='<rect x="'+(x(q.d)-slot/2)+'" y="'+T+'" width="'+slot+'" height="'+(B-T)+'" fill="#e9edeb"/>'});
- s.ticks.forEach(v=>{svg+='<path d="M'+L+' '+y(v)+'H'+R+'" stroke="#e3e9e6"/>'+say(L-8,y(v)+4,money(v),{anchor:'end'})});
- // Dates in order of importance. A label is dropped when it would touch another.
- const used=[];
- for(const [d,strong] of [[pick.d,1],...(prev.length?[[data.origin,1],[prev[0][0],0]]:[]),[future[6].d,0],...future.map(q=>[q.d,0]),...prev.slice().reverse().map(q=>[q[0],0])]){
-  const at=Math.max(L+10,Math.min(R-14,x(d)));if(used.some(u=>Math.abs(u-at)<43))continue;
-  used.push(at);svg+=say(at,B+20,short(d),strong?{bold:1,fill:INK}:{});
+// One observer and one animation clock, even after a resize or a day change.
+const priceMotion=(()=>{
+ const plot=$('plot'),button=$('trace-replay'),pref=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ let chart,visible=false,frame=0,first,queued=false;
+ const available=()=>!!(window.IntersectionObserver&&window.requestAnimationFrame)&&!pref?.matches&&document.body.classList.contains('fx-on');
+ function label(on){
+  button.dataset.playing=String(on);txt('play-label',on?'Dừng':'Phát lại');
+  button.hidden=!available();
  }
- if(prev.length){
-  svg+='<path d="M'+x0+' '+(T-8)+'V'+B+'" stroke="'+SOFT+'" stroke-width="1.5" stroke-dasharray="6 4"/>'+say(x0-8,T-14,small?'Đã công bố':'Giá đã công bố',{anchor:'end'})+say(x0+8,T-14,small?'Sắp tới':'7 ngày tới',{anchor:'start'});
-  const pts=prev.map(q=>x(q[0])+','+y(q[1])).join(' ');
-  svg+='<polygon fill="'+SEEN+'" fill-opacity=".09" points="'+x(prev[0][0])+','+B+' '+pts+' '+x(prev.at(-1)[0])+','+B+'"/>';
+ function stop(){
+  if(frame)window.cancelAnimationFrame(frame);
+  frame=0;queued=false;
+  chart?.fullView();label(false);
  }
- const known=future.filter(q=>q.r);
- if(prev.length&&known.length>1)svg+='<polygon fill="'+GUESS+'" fill-opacity=".1" points="'+x0+','+y(prev.at(-1)[1])+' '+known.map(q=>x(q.d)+','+y(q.r[1])).join(' ')+' '+known.slice().reverse().map(q=>x(q.d)+','+y(q.r[0])).join(' ')+'"/>';
- future.forEach((q,i)=>{if(q.r){const w=Math.min(i===n-1?16:11,slot*.7);svg+='<rect x="'+(x(q.d)-w/2)+'" y="'+y(q.r[1])+'" width="'+w+'" height="'+Math.max(3,y(q.r[0])-y(q.r[1]))+'" rx="'+Math.min(5,w/2)+'" fill="'+GUESS+'" fill-opacity="'+(i===n-1?.38:.17)+'"/>'}});
- if(prev.length)svg+='<polyline fill="none" stroke="'+SEEN+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="'+prev.map(q=>x(q[0])+','+y(q[1])).join(' ')+'"/>';
- $('mid-name').textContent=local?'Giá gần nhất, để so sánh':'Mức ước tính';$('mid-key').className=local?'future none':'future';
- // One level line for today's price. A line through the middle of the ranges would read as a predicted path.
- if(local)svg+='<path d="M'+x0+' '+y(a.base)+'H'+R+'" stroke="'+BASELINE+'" stroke-width="2" stroke-dasharray="5 4"/>';
- else svg+='<polyline fill="none" stroke="'+GUESS+'" stroke-width="2" stroke-dasharray="5 4" points="'+future.map(q=>x(q.d)+','+y(q.v)).join(' ')+'"/>';
- if(period<=30||!small)prev.slice(0,-1).forEach(q=>{svg+='<circle cx="'+x(q[0])+'" cy="'+y(q[1])+'" r="3" fill="'+SEEN+'" stroke="#fff" stroke-width="1.5"/>'});
- if(!local)future.forEach((q,i)=>{svg+='<circle cx="'+x(q.d)+'" cy="'+y(q.v)+'" r="'+(i===n-1?6.5:3.6)+'" fill="#fff" stroke="'+GUESS+'" stroke-width="'+(i===n-1?3:2)+'"/>'});
- const side=n<=2?'start':n>=6?'end':'middle', lx=side==='start'?px-6:side==='end'?px+8:px;
- if(pick.r){const loud={size:14,bold:1,fill:INK};svg+=say(lx,y(pick.r[1])-7,money(pick.r[1]),{anchor:side,halo:1,...loud})+say(lx,Math.min(B-5,y(pick.r[0])+18),money(pick.r[0]),{anchor:side,halo:1,...loud})}
- if(!local)svg+=say(lx,y(pick.v)-13,money(pick.v),{anchor:side,size:14,bold:1,fill:INK,halo:1});
- if(prev.length)svg+='<circle cx="'+x0+'" cy="'+y(prev.at(-1)[1])+'" r="5.5" fill="'+SEEN+'" stroke="#fff" stroke-width="2"/>'+say(x0-7,y(prev.at(-1)[1])-12,money(prev.at(-1)[1]),{anchor:'end',size:14,bold:1,fill:INK,halo:1});
- html('plot',svg+'<path id="cross" stroke="'+SOFT+'" stroke-width="1" d=""/></svg><div hidden class="tooltip" id="hint"></div>');
- const all=[...prev.map((q,i)=>({d:q[0],v:q[1],was:prev[i-1]?.[1]})),...future.map((q,i)=>({...q,k:i+1}))];
- const near=e=>{const at=e.clientX-$('plot').getBoundingClientRect().left;return all.reduce((m,t)=>Math.abs(x(t.d)-at)<Math.abs(x(m.d)-at)?t:m)};
- $('plot').onpointermove=e=>{
-  const q=near(e);$('cross').setAttribute('d','M'+x(q.d)+' '+T+'V'+B);
-  const open=q.k&&local, band=q.r&&money(q.r[0])+' – '+money(q.r[1]);
-  hint('hint',W,x(q.d),'<b>'+(open?band||'Chưa có khoảng giá':money(q.v)+' đ/kg')+'</b><br>'+brief(q.d)+' '+short(q.d)+' · '+(q.k?(open?'':local?'dự báo ':'ước tính ')+'T+'+q.k:'đã công bố')+
-   (q.k?open?'<br>'+(q.c?'Nghiêng về '+way(q.c):'Chưa rõ tăng hay giảm'):'':q.was!=null?'<br>'+(q.v===q.was?'Không đổi':sign(q.v-q.was)+money(q.v-q.was))+' so với phiên trước':''));
+ function tick(now){
+  first??=now;
+  if(!chart.run(now-first))stop();
+  else frame=requestAnimationFrame(tick);
+ }
+ function play(){
+  if(!visible||!chart||document.hidden||!available()||frame)return;
+  queued=false;first=null;label(true);chart.run(0);
+  frame=requestAnimationFrame(tick);
+ }
+ button.onclick=()=>{if(frame)stop();else play()};
+ if(window.IntersectionObserver)new IntersectionObserver(entries=>{
+  visible=entries.at(-1).isIntersecting;
+  if(!visible&&frame)stop();
+  else if(visible&&queued)play();
+ },{threshold:.12}).observe(plot);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)stop();else if(queued)play()});
+ return {
+  stop,get running(){return !!frame},
+  sync(){
+   if(!available()){stop();return}
+   label(!!frame);if(queued)play();
+  },
+  bind(next){
+   const fresh=chart?.key!==next.key||queued;
+   chart=next;stop();queued=fresh;
+   if(fresh)play();
+  }
  };
- $('plot').onpointerleave=()=>{$('hint').hidden=true;$('cross').setAttribute('d','')};
- $('plot').onclick=e=>{const q=near(e);if(q.k&&q.k!==n){n=q.k;render()}};
- explain(a,prev,period);
+})();
+const traceInk={rise:'#008863',fall:'#d64758',level:'#4a71ba',estimate:'#7856bc'};
+const traceTone=change=>change>0?'rise':change<0?'fall':'level';
+function priceDetail(q,local){
+ const stat=(label,value,tone='')=>'<div class="'+tone+'"><span>'+label+'</span><strong>'+value+'</strong></div>';
+ if(!q.k){
+  const change=q.v-q.was;
+  return stat('Đã công bố · '+short(q.d),money(q.v)+' đ/kg')+
+   (q.was==null?'':stat('So với phiên trước',change?sign(change)+money(change)+' đ/kg':'Không đổi',change>0?'up':change<0?'down':'flat'));
+ }
+ const when='T+'+q.k+' · '+short(q.d);
+ if(!local)return stat('Ước tính liên vùng · '+when,money(q.v)+' đ/kg','estimate');
+ const text=q.r?q.r.map(money).join(' – '):weekend(q.d)?'Ngày nghỉ':'Chưa có khoảng';
+ const mark=q.c?stat('Nghiêng về '+way(q.c),money(q.v),'call '+(q.c>0?'up':'down')):'';
+ return stat(when+(q.r?' · Khoảng giá':''),text)+mark+(q.pair?stat('↗ Nếu tăng',money(q.pair[1]),'up')+stat('↘ Nếu giảm',money(q.pair[0]),'down'):'');
+}
+function draw(){
+ const a=data[crop].areas[index],local=a.base!=null,period=Number($('period').value),focus=!period||!local;
+ const start=Date.parse(data.origin),day=86400000;
+ const history=a.history.filter(([d])=>Date.parse(d)>start-(period||14)*day);
+ const prev=(focus?history.slice(-1):history).map(([d,v],i,list)=>({d,v,was:list[i-1]?.[1]}));
+ const future=a.days.map((f,i)=>({
+  d:f.date,k:i+1,v:f.price,c:call(a,f),pair:local?f.scenarios:null,
+  r:local&&f.test?.[0]!=null?[f.test[0],f.test[1]]:null
+ }));
+ const all=[...prev,...future],pick=future[n-1],branches=future.some(q=>q.pair);
+ $('period').hidden=!local;
+ txt('chart-heading',focus?'Giá 7 ngày tới':'Giá đã qua và 7 ngày tới');
+ txt('chart-place',(crop==='coffee'?'Cà phê Robusta':'Hồ tiêu')+' · '+a.name+' · đ/kg');
+ const key=(color,title)=>'<span><i class="'+color+'"></i>'+title+'</span>';
+ html('trace-key',!local?key('future estimate','Ước tính liên vùng'):
+  (focus?'':key('rise','↗ Tăng')+key('fall','↘ Giảm')+key('level','→ Đứng giá'))+
+  key('future none','Giá gốc '+money(a.base))+
+  (future.some(q=>q.r)?key('reach','Khoảng giá'):'')+
+  (branches?key('future rise','Nếu tăng')+key('future fall','Nếu giảm'):'')+
+  (future[0].c?key('dot '+traceTone(future[0].c),'Hướng đã phát'):'')+
+  (future.some(q=>weekend(q.d)&&!q.r&&!q.pair)?key('rest','Ngày nghỉ'):''));
+ txt('plot-note',!local?'Địa bàn chưa có giá tại chỗ. Đường tím là ước tính từ các vùng lân cận.':
+  (focus?'':'Nét liền đổi màu theo giá so với phiên trước. ')+
+  (branches?'Hai nét đứt xanh và đỏ là kịch bản so với giá gốc, không cho biết hướng nào sẽ xảy ra. ':'')+
+  'Vùng cam thể hiện khoảng giá có thể xảy ra. Ngày thiếu dữ liệu được để trống.');
+ const plot=$('plot'),W=Math.max(248,plot.clientWidth||640),small=W<530,H=small?264:335,L=small?54:71,R=W-(small?13:26),T=42,B=H-33;
+ txt('trace-help',small?'Chạm hoặc kéo ngang để xem từng ngày.'+(focus?'':' Chọn “Chỉ 7 ngày tới” để xem gần hơn.'):'Chạm hoặc kéo ngang để xem từng ngày. Dùng phím mũi tên để di chuyển.');
+ const first=prev.length?Date.parse(prev[0].d):start+day*.5;
+ const slot=(R-L)*day/(start+7.5*day-first),x=d=>L+slot*(Date.parse(d)-first)/day;
+ const x0=local?x(data.origin):L;
+ // Never read an unissued model point into the path or its scale.
+ const scale=scaleOf([...prev.map(q=>q.v),...future.flatMap(q=>[
+  ...(!local||q.c?[q.v]:[]),...(q.r||[]),...(q.pair||[])
+ ])],6);
+ const y=v=>B-(B-T)*(v-scale.lo)/(scale.hi-scale.lo);
+ const point=(q,v)=>x(q.d)+','+y(v);
+ const dot=(at,py,color,r,solid=true)=>'<circle cx="'+at+'" cy="'+py+'" r="'+r+'" fill="'+(solid?color:'#fff')+'" stroke="'+(solid?'#fff':color)+'" stroke-width="1.65"/>';
+ const stroke=(from,to,tone,dash=false)=>'<path class="trace-segment '+tone+'" d="M'+from+' L'+to+'" stroke="'+traceInk[tone]+'" stroke-width="'+(dash?2.3:3)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 4"':'')+'/>';
+ let svg='<svg aria-hidden="true" viewBox="0 0 '+W+' '+H+'"><defs>'+
+  '<clipPath id="price-clip"><rect id="trace-mask" width="'+W+'" height="'+H+'"/></clipPath>'+
+  '<linearGradient id="past-wash" x2="0" y2="1"><stop stop-color="#25b888" stop-opacity=".18"/><stop offset="1" stop-color="#25b888" stop-opacity="0"/></linearGradient></defs>'+
+  '<rect x="'+x0+'" y="'+T+'" width="'+(R-x0)+'" height="'+(B-T)+'" fill="#fffbf5"/>';
+ if(local)for(const q of future)if(weekend(q.d)&&!q.r&&!q.pair)
+  svg+='<rect x="'+(x(q.d)-slot/2)+'" y="'+T+'" width="'+slot+'" height="'+(B-T)+'" fill="#edf1f1"/>';
+ for(const v of scale.ticks)svg+='<path d="M'+L+' '+y(v)+'H'+R+'" stroke="#dfe9e4" stroke-dasharray="3 4"/>'+say(L-7,y(v)+4,money(v),{anchor:'end',size:small?11:12});
+ const caption=(at,label)=>say(at,24,label,{size:small?11:13,bold:1,fill:INK});
+ if(!focus)svg+=caption((L+x0)/2,small?'Đã công bố':'Giá đã công bố')+'<path d="M'+x0+' '+(T-6)+'V'+B+'" stroke="#8faaa4" stroke-dasharray="4 4"/>';
+ svg+=caption(Math.min((x0+R)/2,W-24),!local?'Ước tính liên vùng':(R-x0<105?'7 ngày':branches?'Kịch bản 7 ngày':'7 ngày tới'));
+ const used=[];
+ for(const q of [pick,...prev.slice(-1),future[6],...prev.slice(0,1),...future,...prev.slice().reverse()]){
+  const at=Math.max(L,Math.min(W-19,x(q.d)));
+  if(used.some(u=>Math.abs(u-at)<(small?36:44)))continue;
+  used.push(at);svg+=say(at,B+21,short(q.d),{size:small?11:12,bold:q===pick,fill:q===pick?INK:SOFT});
+ }
+ if(local)svg+='<path d="M'+x0+' '+y(a.base)+'H'+R+'" stroke="'+BASELINE+'" stroke-width="1.7" stroke-dasharray="5 5"/>';
+ svg+='<g clip-path="url(#price-clip)">';
+ if(prev.length>1){
+  svg+='<polygon fill="url(#past-wash)" points="'+L+','+B+' '+prev.map(q=>point(q,q.v)).join(' ')+' '+x0+','+B+'"/>';
+  prev.slice(1).forEach((q,i)=>{svg+=stroke(point(prev[i],q.was),point(q,q.v),traceTone(q.v-q.was))});
+  if(slot>8)for(const q of prev.slice(0,-1))svg+=dot(x(q.d),y(q.v),q.was==null?INK:traceInk[traceTone(q.v-q.was)],3.4);
+ }
+ // A missing day breaks both the interval and the conditional paths.
+ const origin=prev.at(-1);
+ for(const [i,q] of future.entries()){
+  const before=i?future[i-1]:origin;
+  if(q.r){
+   const from=i?before.r:[a.base,a.base];
+   if(from)svg+='<polygon data-band="'+q.k+'" fill="#ed9c44" opacity=".16" points="'+[point(before,from[0]),point(before,from[1]),point(q,q.r[1]),point(q,q.r[0])].join(' ')+'"/>';
+   const width=Math.min(q===pick?18:12,slot*.66);
+   svg+='<rect x="'+(x(q.d)-width/2)+'" y="'+y(q.r[1])+'" width="'+width+'" height="'+Math.max(3,y(q.r[0])-y(q.r[1]))+'" rx="'+Math.min(5,width/2)+'" fill="#d87c24" fill-opacity="'+(q===pick ? .48 : .26)+'"/>';
+  }
+  if(!local&&before)svg+=stroke(point(before,before.v),point(q,q.v),'estimate',true);
+  if(q.c)svg+='<g data-issued="'+traceTone(q.c)+'">'+stroke(point(origin,a.base),point(q,q.v),traceTone(q.c))+'</g>';
+  if(!q.pair)continue;
+  const from=i?before.pair:[a.base,a.base];
+  if(from)for(const side of [1,0])svg+='<g data-scenario="'+q.k+'">'+stroke(point(before,from[side]),point(q,q.pair[side]),side?'rise':'fall',true)+'</g>';
+ }
+ for(const q of future){
+  const r=Math.min(q===pick?5:3.5,slot*.36);
+  if(q.pair)for(const side of [1,0]){
+   const cy=y(q.pair[side]),color=side?traceInk.rise:traceInk.fall;
+   svg+=slot>=9?dot(x(q.d),cy,color,r,false):'<circle cx="'+x(q.d)+'" cy="'+cy+'" r="1.65" fill="'+color+'"/>';
+  }
+  if(q.c)svg+=dot(x(q.d),y(q.v),traceInk[traceTone(q.c)],5);
+  if(!local)svg+=dot(x(q.d),y(q.v),traceInk.estimate,r,false);
+ }
+ if(origin)svg+=dot(x0,y(a.base),INK,5.5);
+ svg+='</g><g id="trace-cursor"></g></svg>';
+ html('plot',svg);
+ // Keep the motion, tap readout and accessibility values on one timeline.
+ const mask=$('trace-mask'),cursor=$('trace-cursor');
+ let last=null;
+ function inspect(q,at=x(q.d),trail=null){
+  if(q!==last){
+   const panel=$('trace-detail');
+   panel.innerHTML=priceDetail(q,local);
+   plot.setAttribute('aria-valuenow',all.indexOf(q)+1);
+   plot.setAttribute('aria-valuetext',Array.from(panel.querySelectorAll('span,strong'),el=>el.textContent).join(' · '));
+   last=q;
+  }
+  const halo=(v,c)=>'<circle cy="'+y(v)+'" r="'+Math.min(10,slot)+'" fill="'+c+'" opacity=".15"/>'+dot(0,y(v),c,Math.min(4.6,slot*.67));
+  let pins='';
+  if(trail!=null)pins=trail;
+  else if(!q.k||!local)pins=halo(q.v,q.k?traceInk.estimate:q.was==null?INK:traceInk[traceTone(q.v-q.was)]);
+  else{
+   if(q.pair)pins=halo(q.pair[1],traceInk.rise)+halo(q.pair[0],traceInk.fall);
+   if(q.c)pins+=halo(q.v,traceInk[traceTone(q.c)]);
+   if(q.r)for(const v of q.r)pins+='<path d="M-5 '+y(v)+'h10" stroke="#be641c" stroke-width="2.5" stroke-linecap="round"/>';
+  }
+  cursor.setAttribute('transform','translate('+at+' 0)');
+  cursor.innerHTML='<path d="M0 '+T+'V'+B+'" stroke="#123f37" opacity=".56" stroke-dasharray="3 3"/>'+pins+
+   '<path d="M-4 '+(B+2)+'l4 -5 4 5" fill="#123f37"/>';
+ }
+ // Interpolate only the moving marker on a visible segment, never the readout.
+ function sweep(at){
+  mask.setAttribute('width',at+1);
+  const i=all.findIndex(q=>x(q.d)>=at);
+  if(i<=0){inspect(i<0?all.at(-1):all[0]);return}
+  const q=all[i],p=all[i-1],t=(at-x(p.d))/(x(q.d)-x(p.d));
+  const head=(a,b,color)=>dot(0,y(a+(b-a)*t),color,4.6);
+  let pins='';
+  if(!q.k)pins=head(p.v,q.v,traceInk[traceTone(q.v-p.v)]);
+  else if(!local)pins=head(p.v,q.v,traceInk.estimate);
+  else{
+   const from=p.k?p.pair:[a.base,a.base];
+   if(q.pair&&from)pins=head(from[1],q.pair[1],traceInk.rise)+head(from[0],q.pair[0],traceInk.fall);
+   if(q.c)pins+=head(a.base,q.v,traceInk[traceTone(q.c)]);
+  }
+  inspect(t<.5?p:q,at,pins);
+ }
+ plot.setAttribute('aria-valuemax',all.length);
+ const fullView=()=>{mask.setAttribute('width',W);inspect(pick)};
+ const near=e=>{
+  const box=plot.getBoundingClientRect(),at=(e.clientX-box.left)*W/(box.width||W);
+  return all.reduce((m,q)=>Math.abs(x(q.d)-at)<Math.abs(x(m.d)-at)?q:m);
+ };
+ priceMotion.bind({key:[crop,index,focus?0:period].join('/'),fullView,run:elapsed=>{
+  const past=focus?0:Math.min(1950,prev.length*137);
+  if(elapsed<past)sweep(L+(x0-L)*elapsed/past);
+  else{
+   const k=(elapsed-past)/360;
+   // Briefly dwell on each calendar day before moving to the next.
+   const step=Math.min(7,Math.floor(k)+Math.min(1,(k%1)*1.5));
+   sweep(Math.min(x(future[6].d),x0+slot*step));
+  }
+  return elapsed<past+2650;
+ }});
+ function select(q){
+  priceMotion.stop();
+  if(q.k&&q!==pick){n=q.k;render()}
+  else inspect(q);
+ }
+ let touch=null;
+ plot.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  priceMotion.stop();
+  touch=e.pointerId;
+  plot.setPointerCapture?.(touch);inspect(near(e));
+ };
+ plot.onpointermove=e=>{
+  if(touch===null&&(e.pointerType!=='mouse'||priceMotion.running))return;
+  if(touch!==null&&touch!==e.pointerId)return;
+  inspect(near(e));
+ };
+ plot.onpointerup=e=>{
+  if(touch!==e.pointerId)return;
+  touch=null;select(near(e));
+ };
+ plot.onpointercancel=()=>{touch=null;fullView()};
+ plot.onpointerleave=e=>{if(e.pointerType==='mouse'&&touch===null&&!priceMotion.running)fullView()};
+ plot.onkeydown=e=>{
+  const i=all.indexOf(last),next={ArrowLeft:i-1,ArrowDown:i-1,ArrowRight:i+1,ArrowUp:i+1,Home:0,End:all.length-1}[e.key];
+  if(next===undefined)return;
+  e.preventDefault();select(all[Math.min(all.length-1,Math.max(0,next))]);
+ };
+ explain(a,history,period||14);
 }
 function explain(a,prev,period){
  const name=crop==='coffee'?'cà phê':'hồ tiêu', f=a.days[n-1], t=f.test, when=lowerDay(f.date)+' '+short(f.date);
@@ -981,6 +1246,7 @@ function drawTonight(){
 $('ln-move').oninput=$('ln-phase').onchange=drawTonight;
 $('ln-base').oninput=()=>{baseTyped=true;txt('ln-base-help','Đang dùng giá bạn nhập.');drawTonight()};
 $('to-tonight').onclick=()=>{if(view!=='forecast')openView('forecast');$('tonight').scrollIntoView({behavior:'instant'})};
+$('to-chart').onclick=()=>{if(view!=='forecast')openView('forecast')};
 function showCalls(a,name){
  const rows=a.calls||[], board=data.accuracy?.[crop][0], period=data.accuracy?.period;
  const known=crop==='coffee'&&a.base!=null&&board&&board[9]>=30&&board[8]!=null;
@@ -1985,6 +2251,7 @@ function harvestMotion(){
  function controls(){
   const active=enabled&&!preference?.matches;
   document.body.classList.toggle('fx-on',active);
+  priceMotion.sync();
   toggle.hidden=!host||!!preference?.matches;
   toggle.setAttribute('aria-checked',String(active));spin.hidden=!active;
   return active;
@@ -2084,7 +2351,8 @@ function render(){
  html('days',a.days.map((d,i)=>{
   const s=span(d), shut=local&&!s&&weekend(d.date), k=call(a,d), main=!local?money(d.price):s?s.replace(' – ',' –<br> '):shut?'Nghỉ':'Chưa có khoảng';
   const note=!local?'Ước tính':k?(k>0?'▲':'▼')+' Nghiêng về '+way(k):shut?'Không có bản tin':d.prob?'↑ '+pct(oddsOf(d.prob)[0])+' · ↓ '+pct(oddsOf(d.prob)[2]):'Chưa rõ hướng';
-  return '<button data-day="'+(i+1)+'" class="'+(weekend(d.date)?'off ':'')+(k?'told':'')+'" aria-pressed="'+(i+1===n)+'"><span class="day">'+brief(d.date)+' '+short(d.date)+'</span><b>'+main+'</b><span class="state">'+note+'</span></button>'}).join(''));
+  const mini='<span class="mini-day"><small>T+'+(i+1)+'</small>'+short(d.date)+'</span>';
+  return '<button data-day="'+(i+1)+'" class="'+(weekend(d.date)?'off ':'')+(k?'told':'')+'" aria-pressed="'+(i+1===n)+'">'+mini+'<span class="day">'+brief(d.date)+' '+short(d.date)+'</span><b>'+main+'</b><span class="state">'+note+'</span></button>'}).join(''));
  draw();
  txt('comp',target+' so với giá gần nhất '+orig);
  const p=oddsOf(f.prob), low=f.prob&&f.prob[3]<5;
@@ -2119,6 +2387,7 @@ function render(){
   '<p class="fine space">'+name+' T+'+n+', '+s[0]+' ngày thử. '+(s[5]>0?'Xác suất của mô hình tốt hơn tần suất quá khứ ở mức tin cậy 95%.':s[6]<0?'Xác suất của mô hình kém hơn tần suất quá khứ.':'Chưa đủ bằng chứng mô hình đoán hướng giá tốt hơn tần suất quá khứ.')+'</p>');
  if(local)drawErrors(a);
  const q=new URLSearchParams({crop,area:index,day:n,role,fee,contract:contractIndex,view});
+ if(view==='forecast'&&local&&$('period').value!=='14')q.set('period',$('period').value);
  $('compare-link').hidden=!(a.twostage&&a.branching);
  if(!$('compare-link').hidden){
   const query=new URLSearchParams(q);query.set('view','hybrid');query.set('horizon',hybridH[0]);
@@ -2130,7 +2399,9 @@ function render(){
  const motionAnchor=view==='hybrid'&&location.hash==='#hai-huong'&&!$('hai-huong').hidden;
  const testAnchor=view==='hybrid'&&location.hash==='#kiem-dinh'&&!$('kiem-dinh').hidden;
  const fusionAnchor=view==='hybrid'&&location.hash==='#tu-chon'&&!$('tu-chon').hidden;
- history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':''));
+ const chartAnchor=view==='forecast'&&location.hash==='#bieu-do';
+ $('to-chart').hidden=false;
+ history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':chartAnchor?'#bieu-do':''));
  if(refitAnchor)refitLink();
  updateArt();
 }
@@ -2142,7 +2413,15 @@ function choose(target){
 }
 $('app').onclick=$('controls').onclick=e=>choose(e.target);
 $('area').onchange=()=>{index=$('area').selectedIndex;render()};
-$('period').onchange=draw;$('ac-mode').onchange=render;
+if(['0','14','30','45'].includes(params.get('period')))$('period').value=params.get('period');
+$('period').onchange=()=>{
+ draw();
+ const url=new URL(location.href);
+ if($('period').value==='14')url.searchParams.delete('period');
+ else url.searchParams.set('period',$('period').value);
+ history.replaceState(null,'',url.search+'#bieu-do');
+};
+$('ac-mode').onchange=render;
 $('ck-h').onchange=()=>{ckH=+$('ck-h').value;render()};
 $('role').onchange=$('fees').onchange=render;
 $('role').selectedIndex=int('role',2,0);$('fees').selectedIndex=int('fee',2,1);
@@ -2151,7 +2430,7 @@ $('share').onclick=async()=>{
  try{await navigator.clipboard.writeText(link);txt('feedback','Đã sao chép link tới lựa chọn này');$('feedback').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('feedback').hidden=true,2600)}
  catch{$('fallback').hidden=false;$('fallback').value=link;$('fallback').select()}
 };
-let wide=0;window.addEventListener('resize',()=>{if(data&&innerWidth!==wide){wide=innerWidth;render()}});
+let wide=innerWidth;window.addEventListener('resize',()=>{if(data&&innerWidth!==wide){wide=innerWidth;render()}});
 // Ranges are estimates: show them to the nearest 100 đ, always rounded outwards.
 function tidy(){
  for(const c of ['coffee','pepper']){
@@ -2167,6 +2446,7 @@ async function start(){
  if(openMotion&&view==='hybrid'&&!$('hai-huong').hidden)$('hai-huong').scrollIntoView?.();
  if(openTests&&view==='hybrid'&&!$('kiem-dinh').hidden)$('kiem-dinh').scrollIntoView?.();
  if(openFusion&&view==='hybrid'&&!$('tu-chon').hidden)$('tu-chon').scrollIntoView?.();
+ if(view==='forecast'&&location.hash==='#bieu-do')$('bieu-do').scrollIntoView?.({behavior:'instant'});
  }catch(e){for(const k of ['app','controls','figures'])$(k).hidden=true;txt('lead','');html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
 }
 start();
