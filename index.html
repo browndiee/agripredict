@@ -1147,7 +1147,7 @@ function hbTrack(a,unit){
  const s=item.stats[period];
  txt('hb-ledger','Từ khi theo dõi đã xét '+money(item.total)+' lượt, phát '+money(item.n)+', bỏ qua '+money(item.total-item.n)+'. Đã chấm '+money(item.stats[2].n)+' dự báo, còn '+money(item.waiting)+' chưa hết kỳ và '+money(item.missing)+' chưa đủ giá sau hạn.');
  if(!s.n){
-  txt('hb-real','Chưa có kết quả đủ điều kiện trong khoảng đã chọn. Độ chính xác và lợi ích thực tế đang chờ đối chiếu.');
+  txt('hb-real',s.total?'Cả '+money(s.total)+' lượt đã có giá đối chiếu đều bị bỏ qua. Chưa có dự báo để chấm. Lợi ích mô phỏng so với chốt ngay bằng 0.':'Chưa có kết quả đủ điều kiện trong khoảng đã chọn. Độ chính xác và lợi ích thực tế đang chờ đối chiếu.');
   return;
  }
  $('hb-stats').hidden=$('hb-recent').hidden=false;
@@ -1158,7 +1158,10 @@ function hbTrack(a,unit){
  html('hb-recent',table(['Kỳ','Ngày gốc','Đến','Dự báo','Thực tế','Đã báo','Thực tế','Kết quả'],recent.map(([k,o,t,p,y,call,truth])=>
  [hbDate(k),full(o),full(t),money(p),money(y),hbDirection(call),hbDirection(truth),call===truth?'Đúng':'Sai'])));
  txt('hb-real',(s.mae<s.flat?'Sai số thấp hơn giữ giá. ':s.mae>s.flat?'Sai số cao hơn giữ giá. ':'Sai số ngang giữ giá. ')+
-  (s.dates<30?'Còn ít ngày gốc để kết luận. ':'')+'Đã phát '+s.n+' trong '+s.total+' cơ hội có giá thực tế ở kỳ xem. MAE và độ chính xác chỉ tính trên các dự báo đã phát. Lợi ích sau phí tính cả lượt bỏ qua. Bảng liệt kê tối đa 5 lượt mới nhất.');
+  (s.dates<30?'Còn ít ngày gốc để kết luận. ':'')+'Đã phát '+s.n+' trong '+s.total+' cơ hội có giá đối chiếu. '+
+  'Xác suất bình quân của hướng đã báo là '+pct(s.conf)+', tỷ lệ đúng là '+pct(s.hit)+'. '+
+  (s.directional?'Có '+s.correct+'/'+s.directional+' lượt báo tăng hoặc giảm đúng hướng. ':'Tất cả dự báo đã chấm đều báo đi ngang. ')+
+  'Các chỉ số bình quân cho mỗi ngày gốc trọng số như nhau. Sai số và độ chính xác chỉ tính khi đã phát. Lợi ích mô phỏng sau phí tính cả lượt bỏ qua. Bảng liệt kê tối đa 5 lượt mới nhất.');
 }
 const adReasons={weak:'Xác suất cao nhất dưới 55%.',split:'Hai hướng dẫn đầu cách nhau dưới 15 điểm phần trăm.',disagree:'Chưa có 2 mô hình cùng xác nhận hướng.',unknown:'Chưa xác định được trạng thái.',sample:'Chưa đủ lịch sử để đánh giá.',late:'Kỳ đã bắt đầu khi cập nhật.',stale:'Giá gốc đã cũ.'};
 function adWeights(){
