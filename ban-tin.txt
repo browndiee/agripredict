@@ -1,8 +1,9 @@
-AgriPredict DL20261229 | Cà phê và hồ tiêu Đắk Lắk | Dự báo 7 ngày
-Cập nhật 2026-12-29T22:20:25+07:00
+AgriPredict DL20261230 | Cà phê và hồ tiêu Đắk Lắk | Dự báo 7 ngày
+Cập nhật 2026-12-30T00:32:35+07:00
 30/12/2026 – 05/01/2027
-Giá gốc ngày 29/12/2026 · Cập nhật lúc 22:20 ngày 29/12/2026 (giờ Việt Nam)
+Giá gốc ngày 29/12/2026 · Cập nhật lúc 00:32 ngày 30/12/2026 (giờ Việt Nam)
 Mỗi dòng so với giá gốc, không so với hôm trước. Giá tính bằng đ/kg.
+Chưa có đủ báo giá mới cho ngày lập bản tin. Chỉ dùng để đối chiếu, tạm ẩn tỷ lệ giao dịch.
 
 Cà phê · 74.600 đ/kg
 Ngày | Tăng | Đứng giá | Giảm | Khoảng giá
@@ -15,8 +16,8 @@ Ngày | Tăng | Đứng giá | Giảm | Khoảng giá
 05/01 | 45,6% | 2,5% | 51,9% | 71.600–77.600
 Mô phỏng riêng cho lô 1 tấn đến 05/01 theo giá gốc. Khoảng P10–P90 là 71.259–78.320 đ/kg. Chờ bán có lợi trong 26/61 kịch bản, trung bình -424 đ/kg sau phí 600 đ/kg. Chờ mua có lợi trong 21/61 kịch bản, trung bình -1.026 đ/kg sau phí 850 đ/kg. Kết quả thử nghiệm, chưa chứng minh được lợi ích ổn định.
 
-Người mua · Mô phỏng mua 30% vào ngày giá gốc và 70% vào 30/12. Chi phí chờ giả định 121 đ/kg.
-Người bán · Mô phỏng bán 60% vào ngày giá gốc và 40% vào 30/12. Chi phí chờ giả định 86 đ/kg.
+Người mua · Đối chiếu giá chào với đơn hàng đã cam kết. Chưa có cơ sở mua thêm để đón giá lên.
+Người bán · Kiểm tra giá thu mua sau phí và nhu cầu tiền mặt. Chưa có cơ sở giữ hàng chỉ để chờ giá lên.
 https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=7&view=business&role=1&fee=1
 
 Hồ tiêu · 133.500 đ/kg
