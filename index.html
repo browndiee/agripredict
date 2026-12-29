@@ -140,6 +140,16 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 @media(max-width:850px){.actions{gap:8px}.actions time{display:none}}
 @media(max-width:540px){#share{font-size:0;gap:0;padding:10px}#digest{padding:9px;font-size:.85rem}.brand{font-size:1.06rem;gap:5px}.brand svg{width:24px}.masthead{gap:5px;flex-wrap:wrap;padding-block:8px}}
 @media(max-width:370px){#digest svg,.brand svg{display:none}.actions{gap:4px}}
+#lot-panel .head{flex-wrap:wrap}.lot-fields,.lot-top{display:grid;gap:12px;margin:18px 0 10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.lot-fields label{color:var(--soft);font-size:.87rem;font-weight:600}
+.lot-fields input,.lot-fields select,#lot-day{width:100%;min-width:0;display:block;background:white;box-sizing:border-box;padding:10px;border:1px solid #b6c9c0;color:var(--ink);border-radius:9px;margin-top:6px;font:500 1rem system-ui}
+#lot-day{width:auto;max-width:100%}.lot-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.lot-line button{font-size:.86rem;padding:6px 12px}
+#lot-alert:not(:empty){border-left:4px solid #c68737;background:#fffaeb;color:#764614;padding:10px 12px;margin-top:12px;border-radius:5px}
+.lot-top{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:15px;overflow:hidden;background:var(--deep);padding:20px;color:#f4fbf7;gap:20px}
+.lot-top span{font-size:.94rem;color:#e1eee8}.lot-top small{color:#d4e3dd}.lot-top strong{display:block;font-size:clamp(1.3rem,2.3vw,1.8rem);letter-spacing:-.025em;margin:4px 0;color:var(--lime);overflow-wrap:anywhere}
+.lot-band{margin:16px 0 20px;padding:16px 18px;background:#edf6f0;border-radius:12px}.lot-band p{color:#38554c;margin-top:5px}#lot-table,#lot-score{margin:8px 0}#lot-panel details,#lot-check details{font-size:.95rem}
+@media(max-width:930px){.lot-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.lot-top{grid-template-columns:1fr;gap:12px}.lot-top>div+div{padding-top:10px;border-top:1px solid #ffffff30}.lot-top strong{margin:0}}
+@media(max-width:420px){.lot-fields label{font-size:.78rem}.lot-fields{gap:10px}.lot-fields input,.lot-fields select{padding:8px}}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -158,7 +168,7 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 <div id="figures" class="figures" hidden><div id="base"></div><div id="target"></div><div id="weekly"></div></div>
 </div></div>
 <div id="app" hidden>
-<nav class="views" aria-label="Nội dung"><div class="wrap" role="tablist" id="views"><button role="tab" id="t-forecast" aria-controls="v-forecast">Dự báo</button><button role="tab" id="t-accuracy" aria-controls="v-accuracy">Độ chính xác</button><button role="tab" id="t-london" aria-controls="v-london">Giá London</button><button role="tab" id="t-trade" aria-controls="v-trade">Theo tuần và mua bán</button><button role="tab" id="t-guide" aria-controls="v-guide">Cách đọc</button></div></nav>
+<nav class="views" aria-label="Nội dung"><div class="wrap" role="tablist" id="views"><button role="tab" id="t-forecast" aria-controls="v-forecast">Dự báo</button><button role="tab" id="t-business" aria-controls="v-business">Lô hàng</button><button role="tab" id="t-accuracy" aria-controls="v-accuracy">Độ chính xác</button><button role="tab" id="t-london" aria-controls="v-london">Giá London</button><button role="tab" id="t-trade" aria-controls="v-trade">Theo tuần và mua bán</button><button role="tab" id="t-guide" aria-controls="v-guide">Cách đọc</button></div></nav>
 <main class="wrap">
 <div id="feedback" role="status" hidden></div><input id="fallback" aria-label="Đường dẫn chia sẻ" readonly hidden>
 <div id="status"></div>
@@ -189,12 +199,47 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 </details></section>
 </div>
 
+<div id="v-business" role="tabpanel" aria-labelledby="t-business" hidden>
+<section id="lot-panel">
+<div class="head"><div><h2>Chốt ngay hay chờ thêm?</h2><p id="lot-base" class="sub"></p></div><select id="lot-day" aria-label="Ngày chốt dự kiến"></select></div>
+<div class="lot-fields">
+<label>Giao dịch<select id="lot-role"><option value="buy">Mua vào</option><option value="sell">Bán ra</option></select></label>
+<label>Khối lượng (tấn)<input id="lot-tonnes" type="number" inputmode="decimal" min="0.001" max="100000" step="any" value="1"></label>
+<label>Giá chào hôm nay (đ/kg)<input id="lot-offer" type="number" inputmode="numeric" min="1" max="500000" step="1"></label>
+<label>Phí hoãn cả kỳ (đ/kg)<input id="lot-fee" type="number" inputmode="numeric" min="0" max="50000" step="1"></label>
+<label>Phần chờ chốt<select id="lot-wait"><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select></label>
+</div>
+<div class="lot-line"><span class="fine">Phí mẫu tính theo kỳ hạn. Hãy thay bằng chi phí thực của phần chờ. Thông tin nhập chỉ dùng trên thiết bị này.</span><button id="lot-reset" type="button">Dùng giá và phí mẫu</button></div>
+<div id="lot-alert" class="tile" role="status"></div>
+<div id="lot-result" aria-live="polite" hidden>
+<div class="lot-top">
+ <div><span>Khả năng chờ có lợi sau phí</span><strong id="lot-odds"></strong><small id="lot-count"></small></div>
+ <div><span>Chênh lệch kỳ vọng cả lô</span><strong id="lot-mean"></strong><small id="lot-unit"></small></div>
+ <div><span>Kịch bản bất lợi · P10</span><strong id="lot-tail"></strong><small id="lot-loss"></small></div>
+</div>
+<div class="lot-band"><h3 id="lot-cut"></h3><p id="lot-negotiate"></p></div>
+<h3 id="lot-table-title">Giá đích và tác động lên lô hàng</h3>
+<div id="lot-table" class="scroll"></div>
+<p id="lot-note" class="sub"></p>
+<details class="space"><summary>Vì sao xác suất khác bảng tăng, đứng giá và giảm?</summary>
+<p class="tile">Bảng chính dùng mô hình hướng giá so với giá gốc. Tại đây, mô hình độc lập so sánh 61 kịch bản giá với giá chào bạn nhập, sau phí hoãn. Nó ưu tiên các phiên có biến động, số ngày làm việc và tín hiệu thị trường gần với hiện tại. Giá có thể tăng mà người bán vẫn chưa bù đủ chi phí.</p>
+<p class="tile">Phần còn lại của lô được chốt ngay. Giả định cùng chất lượng và địa điểm, chi phí tỷ lệ thuận khối lượng, không tính phí cố định chia lô. Các phân vị 10%, 50%, 90% mô tả kịch bản chứ không giới hạn lỗ tối đa. Chưa có dữ liệu giá khớp thực tế của doanh nghiệp.</p></details>
+</div></section>
+<section id="lot-check" hidden><div class="head"><h2>Kiểm tra trên dữ liệu tách riêng</h2><span class="flag">Mô hình lô hàng · v1</span></div>
+<p class="tile" id="lot-proof"></p><div class="scroll" id="lot-score"></div>
+<p id="lot-history" class="sub"></p>
+<details class="space"><summary>Chia dữ liệu và kiểm tra rò rỉ</summary>
+<p class="tile">Học đến 23/06/2025. Chọn mô hình từ 01/07/2025 đến 23/06/2026. Bỏ 7 ngày gốc trước mỗi lần chia và loại các nhãn chưa công bố kịp. Tất cả các vùng cùng ngày ở cùng một tập. Sau khi chọn, chỉ học lại trên hai phần này.</p>
+<p class="tile">Kiểm tra từ 01/07/2026 với kết quả công bố đến 28/12/2026. Thử lại trên lịch sử có sẵn của dự án. Điểm CRPS đo sai số cả phân phối giá, càng thấp càng tốt. Đối chứng là 252 ngày gốc gần cuối tập học lại. Khoảng tin cậy lấy mẫu lại theo khối 7 ngày gốc.</p>
+<p class="tile">Phép thử kinh tế dùng giá gốc, phí mẫu, hoãn toàn lô nếu kỳ vọng dương và xác suất bù phí ít nhất 60%. Mỗi lô là một phép so sánh độc lập. Kết quả gộp Đắk Lắk, Đắk Nông và Gia Lai. Các tham số bạn nhập không làm thay đổi bảng kiểm tra này.</p>
+</details>
+</section></div>
 <div id="v-accuracy" role="tabpanel" aria-labelledby="t-accuracy" hidden>
 <section id="accuracy" hidden><div class="head"><div><h2>Độ chính xác so với thị trường</h2><p class="sub" id="ac-sub"></p></div><select id="ac-mode" aria-label="Cách đo"><option value="2">Lệch không quá 2%</option><option value="3">Lệch không quá 3%</option></select></div><div class="ac-grid" id="ac-tiles"></div>
 <div class="legend"><span><i class="bar"></i>Dự báo của trang</span><span><i class="bar base"></i>Giữ nguyên giá</span><span><i class="target"></i>Mốc 80%</span></div><div id="ac-plot"></div>
 <div class="ac-foot" id="ac-foot"></div><details><summary>Xem bảng số liệu</summary><div class="scroll" id="ac-table"></div><p class="fine" id="ac-note"></p></details><div id="ac-years"></div></section>
 <section id="checks"><div class="head"><div><h2>Dự báo so với giá thực tế</h2><p class="sub" id="ck-sub"></p></div><select id="ck-h" aria-label="Lọc theo kỳ dự báo"></select></div><div id="ck-body"></div></section>
-<section id="direction-audit" hidden><h2>Kiểm định hướng giá</h2>
+<section id="direction-audit" hidden><h2>Kiểm định hướng giá</h2><p class="sub">Phân tích hồi cứu của bảng chính có dùng lịch sử để chọn mô hình. Kết quả kiểm tra tách riêng theo thời gian nằm trong mục Lô hàng.</p>
 <p class="sub" id="direction-dates"></p><div class="scroll" id="direction-results"></div>
 <p class="tile" id="point-note"></p><p class="fine space" id="direction-note"></p></section>
 <section><h2>Mô hình học máy khi thử lại</h2><div id="validation"></div></section>
@@ -234,7 +279,7 @@ main{padding-top:14px}section{padding:22px 0}h2{font-size:1.18rem}
 const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, txt=(id,v)=>$(id).textContent=v;
 const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
 let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,0), data, timer;
-const VIEWS=['forecast','accuracy','london','trade','guide'];
+const VIEWS=['forecast','business','accuracy','london','trade','guide'];
 let view=location.hash==='#london'?'london':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
 const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
 const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
@@ -678,6 +723,86 @@ $('send-odds').onclick=async()=>{
  try{await navigator.clipboard.writeText(text);txt('feedback','Đã sao chép dự báo và đường dẫn');$('feedback').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('feedback').hidden=true,3200)}
  catch{const area=$('copy-odds');area.hidden=false;area.value=text;area.select()}
 };
+// All entered deal terms stay in memory. Rendering the page never serializes them into the URL.
+let lotKey='',lotScope='';
+const signedDong=x=>(Math.round(x)>0?'+':'')+money(Math.round(x))+' đ';
+function deal(prices,offer,cost,kg,buy){
+ const net=prices.map(value=>(buy?offer-value:value-offer)-cost);
+ const gains=net.filter(v=>v>0).length, mu=net.reduce((a,b)=>a+b,0)/net.length;
+ const asc=net.slice().sort((a,b)=>a-b);
+ const cut=prices[buy?36:24]+(buy?cost:-cost);
+ return {net,gains,mu,tail:asc[6]*kg,cut,threshold:offer+(buy?-cost:cost)};
+}
+function resetDeal(){
+ const a=data[crop].areas[index], buy=$('lot-role').value==='buy';
+ $('lot-offer').value=a.base??'';
+ $('lot-fee').value=Math.round((crop==='coffee'?(buy?850:600):(buy?600:1200))*n/7);
+}
+function auditDeal(b,buy){
+ $('lot-check').hidden=!b;
+ if(!b)return;
+ const [all]=b.scores, score=b.scores[n], side=buy?'buy':'sell';
+ const verdict=all.lo>0?'Cận dưới của mức cải thiện lớn hơn 0.':all.hi<0?'Đối chứng tốt hơn.':'Khoảng này chứa 0, chưa đủ bằng chứng mô hình tốt hơn một cách ổn định.';
+ txt('lot-proof',all.days+' ngày gốc · '+money(all.pairs)+' trường hợp. So với đối chứng, điểm CRPS '+(all.crps<=all.reference?'giảm ':'tăng ')+pct(Math.abs(1-all.crps/all.reference))+'. Khoảng tin cậy 95% cho mức giảm là '+dec(all.lo)+' đến '+dec(all.hi)+' đ/kg. '+verdict);
+ html('lot-score',table(['Chỉ tiêu','T+'+n,'Gộp 7 kỳ'],[
+  ['CRPS mô hình (đ/kg)',dec(score.crps),dec(all.crps)],
+  ['CRPS đối chứng (đ/kg)',dec(score.reference),dec(all.reference)],
+  ['Sai số giá trung vị (đ/kg)',money(score.mae),money(all.mae)],
+  ['Sai số nếu giữ giá (đ/kg)',money(score.flat),money(all.flat)],
+  ['Giá thực trong P10–P90',pct(score.coverage),pct(all.coverage)],
+  ['Tỷ lệ hoãn '+(buy?'mua':'bán'),pct(score['delay_'+side]),pct(all['delay_'+side])],
+  ['Chênh lệch sau phí (đ/kg)',dec(score['gain_'+side]),dec(all['gain_'+side])],
+  ['Khoảng 95% (đ/kg)',...[score,all].map(v=>v['delay_'+side]===0?'Không hoãn':dec(v[side+'_low'])+' đến '+dec(v[side+'_high']))]
+ ]));
+ txt('lot-history',(all['delay_'+side]===0?'Không có lần hoãn nào theo quy tắc nên chưa thể kết luận về lợi ích của việc chờ.':all[side+'_low']<=0?'Chưa chứng minh được lợi ích sau phí so với chốt ngay.':'Kết quả lịch sử cần đối chiếu thêm với các lô mới.')+' Đã lưu dự báo trước hạn cho '+b.issued+' ngày gốc mới, trong đó '+b.settled+' ngày có ít nhất một giá đích để chấm.');
+}
+function renderDeal(){
+ const a=data[crop].areas[index], f=a.days[n-1], r=f.lotRisk, b=data[crop].business;
+ const buy=$('lot-role').value==='buy', scope=crop+'-'+index, key=scope+'-'+n+'-'+buy;
+ if(scope!==lotScope){
+  $('lot-day').replaceChildren(...a.days.map((v,i)=>new Option('T+'+(i+1)+' · '+full(v.date)+(v.lotRisk?'':' · ít mẫu'),String(i+1))));
+  lotScope=scope;
+ }
+ $('lot-day').value=String(n);
+ if(key!==lotKey){
+  const offer=$('lot-offer').value, same=lotKey.startsWith(scope+'-');
+  resetDeal();if(same)$('lot-offer').value=offer;
+  lotKey=key;
+ }
+ txt('lot-base',(crop==='coffee'?'Cà phê':'Hồ tiêu')+' · '+a.name+' · '+full(data.origin)+(a.base?' · Giá gốc '+money(a.base)+' đ/kg':''));
+ auditDeal(b,buy);
+ $('lot-result').hidden=true;
+ if(!r||!b){
+  txt('lot-alert',!b?'Chưa có bảng kiểm tra đã khóa cho bản tin này.':!a.base?'Địa bàn này chưa có chuỗi giá gốc để đánh giá lô hàng.':'Chưa đủ 10 cặp giá cùng thứ cho ngày đích. Chọn kỳ hạn có báo giá thường xuyên hơn.');return;
+ }
+ const offer=$('lot-offer').valueAsNumber,cost=$('lot-fee').valueAsNumber,tonnes=$('lot-tonnes').valueAsNumber;
+ if(![offer,cost,tonnes].every(Number.isFinite)||['lot-offer','lot-fee','lot-tonnes'].some(id=>!$(id).validity.valid)){
+  txt('lot-alert','Nhập khối lượng từ 0,001 đến 100.000 tấn, giá từ 1 đến 500.000 đ/kg và phí từ 0 đến 50.000 đ/kg.');return;
+ }
+ const kg=tonnes*1000*(Number($('lot-wait').value)/100);
+ const prices=r.moves.map(v=>v+a.base), result=deal(prices,offer,cost,kg,buy);
+ const ref=deal(r.ref.map(v=>v+a.base),offer,cost,kg,buy);
+ const warnings=[];
+ if(!data.fresh||data.origin!==today()||data.backup)warnings.push('Giá gốc chưa mới. Chỉ đối chiếu với ngày ghi trên bản tin.');
+ if(!r.news)warnings.push('Chưa khớp phiên London, mô hình đang thiếu tín hiệu này.');
+ warnings.push('Đây là mô phỏng. Chưa đủ bằng chứng để tự động đề xuất hoãn giao dịch.');
+ txt('lot-alert',warnings.join(' '));
+ txt('lot-odds',pct(result.gains/61));
+ txt('lot-count',result.gains+'/61 kịch bản · Đối chứng '+pct(ref.gains/61));
+ txt('lot-mean',signedDong(kg*result.mu));
+ txt('lot-unit',signedDong(result.mu)+'/kg trên '+kg.toLocaleString('vi-VN',{maximumFractionDigits:3})+' kg chờ chốt');
+ txt('lot-tail',signedDong(result.tail));
+ txt('lot-loss','Khoảng 10% kết quả ở phía bất lợi nhất');
+ txt('lot-cut','Để chờ '+(buy?'mua':'bán')+' có lợi, giá ngày '+short(f.date)+' phải '+(buy?'dưới ':'trên ')+money(result.threshold)+' đ/kg.');
+ txt('lot-negotiate','Với mức phí đã nhập, để ít nhất 60% kịch bản có lợi khi chờ, giá chào hiện tại cần '+(buy?'cao hơn ':'thấp hơn ')+money(result.cut)+' đ/kg. Mốc này giúp so sánh báo giá khi đàm phán.');
+ html('lot-table',table(['Phân vị giá','Giá đích (đ/kg)','Chờ so với chốt ngay'],[6,30,54].map((j,i)=>[['Thấp · P10','Trung vị · P50','Cao · P90'][i],money(prices[j]),signedDong(result.net[j]*kg)])));
+ txt('lot-note','Số dương là lợi ích khi chờ, số âm là bất lợi. Mô hình có '+r.support+' cặp giá cùng thứ tại '+a.name+'. Khi đổi ngày hoặc vai trò, phí mẫu được đặt lại.');
+ $('lot-result').hidden=false;
+}
+$('lot-day').onchange=()=>{n=Number($('lot-day').value);render()};
+$('lot-role').onchange=$('lot-wait').onchange=renderDeal;
+for(const id of ['lot-offer','lot-fee','lot-tonnes'])$(id).oninput=renderDeal;
+$('lot-reset').onclick=()=>{resetDeal();renderDeal()};
 function render(){
  showView();
  const name=crop==='coffee'?'Cà phê':'Hồ tiêu', group=data[crop],a=group.areas[index], f=a.days[n-1], w=a.weeks[0], local=a.base!=null;
@@ -690,6 +815,7 @@ function render(){
  for(const k of ['coffee','pepper']) $(k).setAttribute('aria-pressed',k===crop);
  txt('title','Giá '+name.toLowerCase()+' '+region);
  showChances(a,f,name,stale);
+ renderDeal();
  const s1=signal(a);
  txt('verdict',s1.state==='call'?(s1.dir>0?'▲':'▼')+' Bản tin '+lowerDay(a.days[0].date)+' '+short(a.days[0].date)+' nghiêng về '+way(s1.dir)+'.':probabilityText(a,f));
  txt('lead',s1.why+(s1.state==='call'?' Đây là bản tin bắt kịp giá London, không phải đoán trước thị trường. Các ngày sau đó thì trang chưa đoán được hướng.':' Chiều giá thực tế vẫn có thể khác.'));

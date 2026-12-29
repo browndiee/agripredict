@@ -14,11 +14,11 @@ Ngày | Tăng | Đứng giá | Giảm | Khoảng giá
 02/01 * | 46,3% | 6,2% | 47,5% | —
 03/01 * | 47,3% | 4,2% | 48,5% | —
 04/01 | 45,2% | 2,8% | 52,0% | 72.000–78.000
-Kịch bản ngày 04/01 nếu giá tăng là 76.300 đ/kg, nếu giảm là 73.300 đ/kg. Đây là hai mức tham khảo theo từng kịch bản.
+Mô phỏng riêng cho lô 1 tấn đến 04/01 theo giá gốc. Khoảng P10–P90 là 71.204–78.703 đ/kg. Chờ bán có lợi trong 25/61 kịch bản, trung bình -509 đ/kg sau phí 600 đ/kg. Chờ mua có lợi trong 22/61 kịch bản, trung bình -941 đ/kg sau phí 850 đ/kg. Kết quả thử nghiệm, chưa chứng minh được lợi ích ổn định.
 Chưa ghép được phiên London tương ứng với giá cà phê trong nước. Tạm ẩn tỷ lệ giao dịch.
 Người mua · Đối chiếu giá chào với đơn hàng đã cam kết. Chưa có cơ sở mua thêm để đón giá lên.
 Người bán · Kiểm tra giá thu mua sau phí và nhu cầu tiền mặt. Chưa có cơ sở giữ hàng chỉ để chờ giá lên.
-https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=1&view=trade&role=1&fee=1
+https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=7&view=business&role=1&fee=1
 
 Hồ tiêu · 133.000 đ/kg
 Ngày | Tăng | Đứng giá | Giảm | Khoảng giá
@@ -29,11 +29,11 @@ Ngày | Tăng | Đứng giá | Giảm | Khoảng giá
 02/01 * | 39,2% | 26,2% | 34,6% | —
 03/01 * | 39,1% | 24,5% | 36,4% | —
 04/01 | 41,0% | 19,8% | 39,2% | 130.000–136.000
-Kịch bản ngày 04/01 nếu giá tăng là 134.200 đ/kg, nếu giảm là 131.400 đ/kg. Đây là hai mức tham khảo theo từng kịch bản.
+Mô phỏng riêng cho lô 1 tấn đến 04/01 theo giá gốc. Khoảng P10–P90 là 129.813–136.075 đ/kg. Chờ bán có lợi trong 15/61 kịch bản, trung bình -1.168 đ/kg sau phí 1200 đ/kg. Chờ mua có lợi trong 25/61 kịch bản, trung bình -632 đ/kg sau phí 600 đ/kg. Kết quả thử nghiệm, chưa chứng minh được lợi ích ổn định.
 
 Người mua · Đối chiếu giá chào với đơn hàng đã cam kết. Chưa có cơ sở mua thêm để đón giá lên.
 Người bán · Kiểm tra giá thu mua sau phí và nhu cầu tiền mặt. Chưa có cơ sở giữ hàng chỉ để chờ giá lên.
-https://browndiee.github.io/agripredict/?crop=pepper&area=0&day=1&view=trade&role=1&fee=1
+https://browndiee.github.io/agripredict/?crop=pepper&area=0&day=7&view=business&role=1&fee=1
 
 Dấu * chỉ ngày có dưới 5 mẫu cùng thứ. Dấu — cho biết chưa có khoảng giá đủ tin cậy. Tỷ lệ chia lô chỉ hiện ở kỳ gần nhất vượt kiểm định chi phí và rủi ro theo mức phí chuẩn.
 Bản tin phục vụ nghiên cứu. Hãy kiểm tra giá chào thực tế trước khi giao dịch.
