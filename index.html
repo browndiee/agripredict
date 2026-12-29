@@ -282,6 +282,7 @@ body.sequence-active .controls{padding-bottom:16px}
  <div class="head"><div><h2 id="hb-title">Xu hướng ngày và tuần</h2><p class="sub" id="hb-method"></p></div>
  <div class="hb-switch" role="group" aria-label="Đơn vị dự báo"><button id="hb-day">7 ngày</button><button id="hb-week">4 tuần</button></div></div>
  <div id="hb-intro"></div>
+ <p id="qt-observed" class="fine" hidden></p>
  <div id="ad-box">
   <div class="head"><h3 id="ad-regime"></h3><label>Trọng số cho <select id="ad-step"></select></label></div>
   <div id="ad-bars" aria-hidden="true"></div>
@@ -296,6 +297,14 @@ body.sequence-active .controls{padding-bottom:16px}
  <details class="space"><summary>Vì sao có kỳ không dự báo?</summary>
  <p>Trọng số tăng khi mô hình có sai số thấp trong những lần trước gặp cùng trạng thái thị trường. Các ngày gần đây được ưu tiên. Chỉ học từ kết quả đã công bố trước tháng dự báo và có thêm 7 ngày cách ly sau kỳ đích.</p>
  <p>Cần ít nhất 60 ngày gốc, trong đó 10 ngày cùng trạng thái. Xác suất cao nhất phải đạt 55%, vượt lựa chọn tiếp theo ít nhất 15 điểm phần trăm và có 2 trong 3 mô hình đồng thuận. Đây là ngưỡng thử nghiệm, không đảm bảo độ chính xác thực tế.</p></details>
+</section>
+<section id="qt-panel" hidden>
+ <div class="head"><div><h2 id="qt-title"></h2><p id="qt-method" class="sub"></p></div></div>
+ <div id="qt-rows" class="scroll"></div>
+ <p id="qt-status" class="fine"></p>
+ <details class="space"><summary>Đối chiếu trên cùng mẫu và sau phí</summary>
+ <div class="seq-grid" id="qt-results"></div>
+ <p id="qt-detail" class="fine"></p></details>
 </section>
 <section id="hb-track">
  <div class="head"><div><h2>Mô hình dự báo đúng đến đâu?</h2><p class="sub" id="hb-monitor-title"></p></div>
@@ -1203,6 +1212,35 @@ function hbAudit(g,mode){
  const keys=Object.keys(a),names=['Mô hình',...(group?['Sai số tập chọn']:[]),'MAE','Đúng xu hướng','Brier','Hoãn bán','Hoãn mua'];
  html('hb-rank',table(names,keys.map(k=>{const r=a[k];return [hbChoice(k)+(k===pick?' · đã khóa':''),...(group?[dec(100*r.validation,2)+'%']:[]),money(r.mae),pct(r.hit),dec(r.brier,3),dec(r.sell,2),dec(r.buy,2)]}),keys.indexOf(pick)));
 }
+function showQuoteTrial(a,day){
+ const oldDay=new Date(Date.parse(data.origin)-7*86400000).toISOString().slice(0,10);
+ const before=a.history?.find(r=>r[0]===oldDay)?.[1],now=a.history?.find(r=>r[0]===data.origin)?.[1];
+ $('qt-observed').hidden=!(before&&now);
+ if(before&&now)txt('qt-observed','Giá thực tế từ '+short(oldDay)+' đến '+short(data.origin)+' · '+money(before)+' → '+money(now)+' đ/kg · '+(now===before?'Không đổi':(now>before?'Tăng ':'Giảm ')+pct(Math.abs(now/before-1)))+'. Đây là diễn biến đã quan sát.');
+ const pepper=crop==='pepper',audit=data[crop].quoteAudit,trial=a.quoteTrial;
+ $('qt-panel').hidden=!trial||!audit||pepper!==day;
+ if($('qt-panel').hidden)return;
+ txt('qt-title',pepper?'Giá tiêu có thay đổi dù chỉ 500 đồng?':'Robusta · Đối chiếu với trọng số đều');
+ txt('qt-method',pepper?'Thử nghiệm riêng theo giá niêm yết · Chỉ coi là đứng giá khi bằng đúng giá gốc. So với 24 ngày có diễn biến tương đồng.':'Thử nghiệm riêng · LSTM, GRU và XGBoost có trọng số bằng nhau. So giá bình quân từng tuần với giá gốc, biên đi ngang ±0,6%.');
+ const active=Object.entries(trial.rows).filter(([,r])=>r.first>today()).sort();
+ const issued=active.filter(([,r])=>r.sent);
+ $('qt-rows').hidden=!issued.length;
+ html('qt-rows',issued.length?table(['Kỳ so với giá gốc','Hướng thử nghiệm','Tăng',pepper?'Đứng giá':'Đi ngang','Giảm','Đúng cùng hướng trong quá khứ'],issued.map(([k,r])=>{
+  const s=audit.byPeriod[k],label=['down','neutral','up'][r.call+1];
+  return [hbDate(k)+' · '+full(r.first)+(day?'':' – '+full(r.end)),pepper&&r.call===0?'Đứng giá':hbDirection(r.call),...r.prob.map(pct),
+   s[label]?s[label+'_ok']+' / '+s[label]+' lượt':'Chưa có mẫu'];
+ })):'');
+ txt('qt-status',(issued.length?'Có '+issued.length+'/'+active.length+' kỳ qua bộ lọc. ':active.length?'Không kỳ nào vượt ngưỡng. ':'Chưa có kỳ mới để xét. ')+
+  'Xác suất cao nhất cần đạt 55% và hơn lớp kế tiếp ít nhất 15 điểm phần trăm. '+
+  (trial.settled?'Đã đối chiếu đúng '+trial.right+'/'+trial.settled+' lượt tại địa bàn này. ':'Chưa có kết quả thực tế tại địa bàn này. ')+
+  'Số lượt đúng trong quá khứ tính cùng hướng và kỳ ở cả ba vùng. Chỉ theo dõi nghiên cứu. Chưa đủ bằng chứng để dùng vào giao dịch.');
+ html('qt-results',hbBox('Đúng ba lớp',pct(audit.hit),money(audit.sent)+' / '+money(audit.n)+' lượt qua lọc')+
+  hbBox('Mô hình thích nghi',pct(audit.old_same),'Chấm trên đúng các lượt đã chọn')+
+  hbBox('Hoãn bán',dec(audit.sell,2)+' đ/kg','So với bán ngay')+
+  hbBox('Hoãn mua',dec(audit.buy,2)+' đ/kg','So với mua ngay'));
+ txt('qt-detail','Kiểm định hồi cứu năm 2026 trên ba vùng. '+(pepper?'Khi báo tăng hoặc giảm, đúng '+audit.correct+'/'+audit.directional+' lượt. Luôn báo đứng giá trên cùng mẫu đúng '+pct(audit.always_flat)+'. ':'Luôn báo giảm trên cùng mẫu đúng '+pct(audit.always_down)+'. ')+
+  'Tỷ lệ đúng bình quân theo ngày gốc. Mô phỏng sau phí tính cả lượt bỏ qua. Các kỳ có thể chồng lấn.');
+}
 function showHybrid(a){
  const unit=hybridH[0],day=unit==='d',g=data[crop].hybrid;
  const steps=Array.from({length:day?7:4},(_,i)=>unit+(i+1));
@@ -1243,7 +1281,7 @@ function showHybrid(a){
  }
  const v=data[crop].adaptive[unit].all;
  txt('hb-notice','Kiểm định '+(day?'ngày':'tuần')+' · Chỉ phát '+pct(v.kept/v.n)+' số trường hợp, đúng '+pct(v.hit)+' trên mẫu giữ lại. Tỷ lệ đúng khi báo tăng hoặc giảm là '+(v.directional?pct(v.correct/v.directional):'—')+' ('+v.correct+'/'+v.directional+'). Chưa đủ bằng chứng để dùng vào giao dịch.');
- hbTrack(a,unit);hbAudit(g,unit);
+ showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
 }
 function showSequence(a){
  document.body.classList.toggle('sequence-active',view==='sequence'||view==='hybrid');
