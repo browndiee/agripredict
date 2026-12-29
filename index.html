@@ -164,6 +164,28 @@ body.sequence-active .controls{padding-bottom:16px}
 #seq-summary .head,#seq-audit .head{flex-wrap:wrap}#seq-audit select{max-width:100%;margin-top:6px}#seq-audit details,#seq-summary details{font-size:.94rem}
 @media(max-width:800px){.seq-grid,.seq-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.seq-board{grid-template-columns:1fr}.seq-board>div{padding:15px}.seq-flow>div{font-size:.82rem}}
 @media(max-width:405px){.seq-flow span{display:block}.seq-grid>div{padding:8px}.seq-grid strong{font-size:1.06rem}}
+#refit .head{flex-wrap:wrap;gap:12px}
+#refit label{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:.9rem;font-weight:600}
+.rf-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:center;margin-top:17px}
+.rf-dates{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:4px 0 0 51px;gap:4px}
+.rf-dates button{padding:5px 0;font-variant-numeric:tabular-nums;font-size:.9rem;border-color:transparent}
+.rf-dates button[aria-pressed=true]{color:white;background:var(--deep)}
+.rf-dates button:disabled{cursor:default;color:var(--soft);opacity:.65}
+.rf-detail{background:var(--wash);border:1px solid var(--line);border-radius:15px;padding:16px 18px}
+.rf-detail dl{margin-top:10px}.rf-detail dl div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.rf-detail dt{font-size:.94rem}.rf-detail dd{font-weight:650}
+.rf-legend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:.88rem;color:var(--soft)}
+.rf-legend span:before{content:"";display:inline-block;vertical-align:middle;border-top:3px solid var(--green);width:20px;margin-right:6px}
+.rf-legend span:nth-child(2):before{border-top:3px dashed var(--guess)}
+.rf-legend span:nth-child(3):before{border-color:#5654a1}
+#rf-plot svg{width:100%;display:block;overflow:visible}
+#rf-plot rect[data-month]{cursor:pointer}
+#rf-compare{margin-top:23px;border-top:1px solid var(--line);padding-top:20px}
+#rf-compare .seq-grid strong{font-size:1.28rem}
+#rf-status{background:var(--wash);padding:12px 15px;border-radius:10px;max-width:none;font-size:.91rem}
+#rf-now{font-size:.91rem;margin:10px 0;color:var(--deep)}
+@media(max-width:850px){.rf-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:480px){.rf-dates{gap:0;margin-left:44px}.rf-dates button{font-size:.8rem}.rf-legend{font-size:.78rem;gap:5px 10px}.rf-legend span:before{width:14px}.rf-detail{padding:12px}.rf-detail dt,.rf-detail dd{font-size:.87rem}#rf-compare .seq-grid strong{font-size:1.1rem}}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -257,6 +279,7 @@ body.sequence-active .controls{padding-bottom:16px}
  <div><small>Khoảng dự báo P10–P90</small><strong id="seq-range"></strong><span id="seq-recipe"></span></div>
 </div>
 <div id="seq-bars" class="seq-grid"></div>
+<p id="rf-now" hidden></p>
 <p class="fine">Các đoạn là dự báo riêng cho từng phần của tháng. Khoảng P10–P90 mô tả độ bất định của giá bình quân, không phải giá trần và giá sàn.</p>
 </div>
 <p id="seq-alert" class="tile"></p>
@@ -268,7 +291,37 @@ body.sequence-active .controls{padding-bottom:16px}
  <div><span>Tháng 3 + 4</span> → <b>Tháng 5</b></div>
  <div><span>Tháng 4 + 5</span> → <b>Tháng 6</b></div>
 </div>
-<details id="seq-dates"><summary>Đối chiếu từng tháng với giá thực tế</summary><div id="seq-windows" class="scroll"></div></details>
+<details id="seq-dates"><summary>Đối chiếu bản cố định với giá thực tế từng tháng</summary><div id="seq-windows" class="scroll"></div></details>
+</section>
+<section id="refit" hidden>
+<div class="head"><div><h2>Học lại mỗi tháng có dự báo sát hơn?</h2>
+<p class="sub" id="rf-caption"></p></div><span class="flag amber">Kiểm tra trên lịch sử</span></div>
+<div id="rf-months" class="rf-grid">
+ <div>
+  <div class="rf-legend"><span>Thực tế</span><span>Cố định</span><span>Học lại</span></div>
+  <div id="rf-plot"></div>
+  <div id="rf-dates" class="rf-dates" role="group" aria-label="Chọn tháng đối chiếu năm 2026"></div>
+  <p class="fine">Chọn một tháng để xem dữ liệu đã học và sai số. Giá bình quân tính bằng đ/kg. Dấu gạch ngang là tháng thiếu dữ liệu.</p>
+ </div>
+ <div class="rf-detail" aria-live="polite">
+  <h3 id="rf-title"></h3><p class="sub" id="rf-input"></p>
+  <dl id="rf-prices"></dl><p id="rf-note" class="fine"></p>
+ </div>
+</div>
+<div id="rf-compare">
+ <div class="head"><h3>So sánh trên cùng 3 địa bàn</h3>
+  <label>Kỳ dự báo <select id="rf-h"><option value="0">Bình quân tháng sau</option><option value="-1">Gộp 1–7 ngày</option>
+  <option value="1">Ngày thứ 1</option><option value="2">Ngày thứ 2</option><option value="3">Ngày thứ 3</option><option value="4">Ngày thứ 4</option><option value="5">Ngày thứ 5</option><option value="6">Ngày thứ 6</option><option value="7">Ngày thứ 7</option></select></label>
+ </div>
+ <p id="rf-count" class="sub"></p><div id="rf-metrics" class="seq-grid"></div>
+ <p id="rf-interpret" class="sub"></p>
+ <p id="rf-status" class="tile"></p>
+ <details class="space"><summary>Kiểm tra cách chia dữ liệu và hiệu quả sau phí</summary>
+ <p class="sub">Bản cố định học đến hết tháng 11/2025. Bản học lại chỉ bổ sung kết quả đã kết thúc và công bố trước tháng lập dự báo. Hai bản dùng cùng nguồn đã chọn, cùng ngày và địa bàn. Đầu vào có thể trùng giữa hai lượt. Không dùng kết quả của tháng đích để dự báo chính tháng đó.</p>
+ <p class="sub">Kiểm tra lịch sử từ tháng 1 đến hết tháng 11/2026. Thiếu bản tin đầu năm nên chỉ có 8 tháng đích đủ điều kiện trên toàn vùng. Dữ liệu lịch sử có thể đã được hiệu chỉnh. Các số sau phí giả định hoãn khi xác suất có lợi đạt 60% và kỳ vọng sau phí dương.</p>
+ <div class="scroll" id="rf-cost"></div>
+ </details>
+</div>
 </section>
 <section id="seq-audit">
 <div class="head"><div><h2>Kiểm định từng nguồn dữ liệu</h2><p id="seq-test" class="sub"></p></div>
@@ -895,6 +948,91 @@ function sequenceStudy(){
  ]));
  txt('seq-eco',(!row[8]&&!row[9]?'Không có lô đạt điều kiện hoãn ở mức phí mẫu. Số 0 do chốt ngay, không chứng minh được lợi nhuận.':'Ít giao dịch vượt ngưỡng, chưa đủ bằng chứng lợi nhuận ổn định.')+' Mỗi số là bình quân theo ngày gốc.');
 }
+const openRefit=location.hash==='#refit';
+let pickedMonth=Math.max(4,int('month',11,11));
+$('rf-h').value=params.get('ahead')==='-1'?'-1':String(int('ahead',7,0));
+function refitLink(){
+ const u=new URL(location.href);
+ u.searchParams.set('month',pickedMonth);
+ u.searchParams.set('ahead',$('rf-h').value);
+ history.replaceState(null,'',u.search+'#refit');
+}
+function refitStudy(){
+ const h=Number($('rf-h').value),v=data[crop].refit[h];
+ txt('rf-count','Đắk Lắk, Đắk Nông, Gia Lai · '+v.days+(h===0?' tháng đích':' ngày gốc')+' · '+money(v.pairs)+' dự báo ghép cặp. Sai số tuyệt đối trung bình (MAE) càng thấp càng tốt.');
+ const metrics=[['Bản cố định',money(v.fixed_mae),'đ/kg'],['Học lại mỗi tháng',money(v.mae),'đ/kg'],['Giữ nguyên giá',money(v.flat),'đ/kg'],['Mức giảm MAE',seqPercent(1-v.mae/v.fixed_mae),'so với bản cố định']];
+ html('rf-metrics',metrics.map(([title,value,unit])=>'<div><span>'+title+'</span><strong>'+value+'</strong><small>'+unit+'</small></div>').join(''));
+ const gain=v.fixed_mae-v.mae,ci='Khoảng 95% cho mức giảm sai số từ '+dec(v.fixed_mae_lo,2)+' đến '+dec(v.fixed_mae_hi,2)+' đ/kg.';
+ txt('rf-interpret',(Math.abs(gain)<.005?'Hai bản có cùng sai số. ':'Học lại làm sai số '+(gain>0?'giảm ':'tăng ')+dec(Math.abs(gain),2)+' đ/kg. ')+ci+(v.fixed_mae_lo<=0&&v.fixed_mae_hi>=0?' Khoảng này chứa 0 nên chưa thể kết luận học lại tốt hơn.':' Cần kiểm chứng trên bản tin mới.'));
+ txt('rf-status',v.sent?'Dự báo đã lưu trước kỳ đích · '+money(v.done)+'/'+money(v.sent)+' cặp đã có giá đối chiếu. '+(v.done?'Sai số bình quân mỗi cặp của bản học lại là '+money(v.live[0])+' đ/kg, bản cố định '+money(v.live[1])+' đ/kg, giữ giá '+money(v.live[2])+' đ/kg.':'Đang chờ bản tin thực tế. Kết quả này được theo dõi riêng.'):'Kỳ này chưa có cặp dự báo nào được lưu trước ngày đích. Bảng trên chỉ dùng dữ liệu lịch sử.');
+ html('rf-cost',table(['Học lại mỗi tháng','Bên bán','Bên mua'],[
+  ['Số lô hoãn',money(v.sell_lots),money(v.buy_lots)],
+  ['Lợi ích so với chốt ngay (đ/kg)',dec(v.sell,2),dec(v.buy,2)]
+ ]));
+}
+function refitMonth(a){
+ const months=Array.from({length:8},(_,i)=>a.folds.find(f=>Number(f.target.slice(5,7))===i+4));
+ if(!months[pickedMonth-4])pickedMonth=Number(a.folds.at(-1).target.slice(5,7));
+ const f=months[pickedMonth-4], [base,actual,fixed,fresh]=f.prices;
+ txt('rf-title','Tháng '+monthLabel(f.target)+' · '+a.name);
+ txt('rf-input','Đầu vào '+full(f.start)+' – '+full(f.origin)+'. Bản học lại dùng '+f.n+' mốc dự báo cũ, có kết quả công bố đến '+full(f.fit)+'.');
+ const boxes=[['Giá gốc',base],['Bản cố định',fixed],['Học lại',fresh],['Giá thực tế',actual]];
+ html('rf-prices',boxes.map(([name,value])=>'<div><dt>'+name+'</dt><dd>'+money(value)+' đ/kg</dd></div>').join(''));
+ const e=Math.abs(fresh-actual), d=Math.abs(fixed-actual)-e;
+ txt('rf-note','Bản học lại lệch '+money(e)+' đ/kg'+(Math.abs(d)<.5?', bằng bản cố định.':', '+(d>0?'ít hơn ':'nhiều hơn ')+money(Math.abs(d))+' đ/kg so với bản cố định.'));
+ const W=Math.max(310,$('rf-plot').clientWidth||620),H=W<440?196:224,L=W<440?48:55,step=(W-L)/8;
+ const x=i=>L+step*(i+.5),values=a.folds.flatMap(p=>p.prices.slice(1));
+ const unit=Math.max(500,Math.ceil((Math.max(...values)-Math.min(...values))/2000)*500);
+ const min=Math.floor(Math.min(...values)/unit)*unit,max=Math.ceil(Math.max(...values)/unit)*unit;
+ const y=v=>H-13-(H-37)*(v-min)/Math.max(1,max-min);
+ let svg='<svg role="img" aria-label="Giá thực tế, dự báo cố định và học lại từ tháng 4 đến tháng 11 năm 2026" viewBox="0 0 '+W+' '+H+'">';
+ svg+='<rect x="'+(x(pickedMonth-4)-step/2)+'" y="7" width="'+step+'" height="'+(H-8)+'" rx="7" fill="#e9f3e4"/>';
+ for(let p=min;p<=max;p+=unit){
+  svg+='<path d="M'+L+' '+y(p)+'H'+W+'" stroke="#dbe6df"/><text x="'+(L-5)+'" y="'+(y(p)+4)+'" text-anchor="end" font-size="'+(W<440?10:12)+'" fill="#51675f">'+money(p)+'</text>';
+ }
+ for(const [k,color] of [[2,'#b85c16'],[3,'#5654a1'],[1,'#0b6b4f']]){
+  let path='',marks='';
+  months.forEach((row,i)=>{
+   if(!row)return;
+   const px=x(i),py=y(row.prices[k]);
+   path+=(months[i-1]?'L':'M')+px+' '+py;
+   marks+='<circle cx="'+px+'" cy="'+py+'" r="'+(pickedMonth===i+4?4.5:3)+'" fill="'+color+'" stroke="#fff" stroke-width="1.3"/>';
+  });
+  svg+='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(k===1?2.8:2)+'"'+(k===2?' stroke-dasharray="6 4"':'')+'/>'+marks;
+ }
+ months.forEach((row,i)=>{
+  if(row)svg+='<rect data-month="'+(i+4)+'" x="'+(x(i)-step/2)+'" y="0" width="'+step+'" height="'+H+'" fill="transparent"><title>Tháng '+(i+4)+' · Thực tế '+money(row.prices[1])+' đ/kg</title></rect>';
+ });
+ html('rf-plot',svg+'</svg>');
+ const choose=m=>{pickedMonth=m;refitMonth(a);refitLink()};
+ $('rf-plot').onclick=ev=>{const m=ev.target.closest('[data-month]');if(m)choose(+m.dataset.month)};
+ const buttons=$('rf-dates');
+ if(!buttons.children.length){
+  months.forEach((_,i)=>{
+   const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Tháng '+(i+4)+' năm 2026');buttons.append(b);
+  });
+ }
+ months.forEach((row,i)=>{
+  const b=buttons.children[i];b.disabled=!row;b.textContent=row?'T'+(i+4):'—';
+  b.setAttribute('aria-pressed',String(i+4===pickedMonth));b.onclick=()=>choose(i+4);
+ });
+}
+function showRefit(a){
+ $('refit').hidden=!data[crop].refit;
+ $('rf-now').hidden=!data[crop].refit;
+ html('rf-now',(a.window?.refit!=null?'Bản học lại dự báo <b>'+money(a.window.refit)+' đ/kg</b> cho cùng tháng. ':'')+'<a href="#refit">So sánh bản cố định và bản học lại mỗi tháng</a>');
+ if($('refit').hidden)return;
+ const valid=!!a.folds?.length;
+ $('rf-months').hidden=!valid;
+ txt('rf-caption',a.name+' · '+(valid?a.folds.length+' tháng đủ dữ liệu trong năm 2026. Mỗi điểm là giá bình quân của một tháng.':'Chưa đủ giá thực tế để kiểm tra tại địa bàn này.'));
+ if(valid)refitMonth(a);
+ refitStudy();
+}
+$('rf-h').onchange=()=>{refitStudy();refitLink()};
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{
+ const a=data?.[crop]?.areas?.[index];
+ if(view==='sequence'&&a?.folds?.length&&$('rf-plot').clientWidth)refitMonth(a);
+}).observe($('rf-plot'));
 function showSequence(a){
  document.body.classList.toggle('sequence-active',view==='sequence');
  if(view!=='sequence')return;
@@ -912,6 +1050,7 @@ function showSequence(a){
   html('seq-bars',parts.map((p,i)=>'<div><span>Ngày '+['01–07','08–14','15–21','22–'+last][i]+'</span><strong>'+money(p)+' đ/kg</strong><small>'+signedDong(p-base)+'/kg so với gốc</small></div>').join(''));
  }
  const history=a.windowChecks||[];
+ showRefit(a);
  $('seq-dates').hidden=!history.length;
  html('seq-windows',table(['Hai tháng đầu vào','Tháng đích','Dự báo','Thực tế','Sai số tuyệt đối'],history.map(([start,end,target,est,actual])=>[monthLabel(start)+' → '+monthLabel(end),monthLabel(target),money(est),money(actual),money(Math.abs(est-actual))])));
  sequenceStudy();
@@ -981,7 +1120,9 @@ function render(){
   '<p class="fine space">'+name+' T+'+n+', '+s[0]+' ngày thử. '+(s[5]>0?'Xác suất của mô hình tốt hơn tần suất quá khứ ở mức tin cậy 95%.':s[6]<0?'Xác suất của mô hình kém hơn tần suất quá khứ.':'Chưa đủ bằng chứng mô hình đoán hướng giá tốt hơn tần suất quá khứ.')+'</p>');
  if(local)drawErrors(a);
  const q=new URLSearchParams({crop,area:index,day:n,role,fee,contract:contractIndex,view});
+ const refitAnchor=view==='sequence'&&location.hash==='#refit';
  history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':''));
+ if(refitAnchor)refitLink();
 }
 function choose(target){
  const button=target.closest('button'); if(!button)return;
@@ -1012,6 +1153,7 @@ async function start(){
  try{
  const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('unavailable');
  data=await r.json();tidy();$('ln-phase').value=londonNow().state==='open'?'open':'closed';if(!n)n=data.coffee.areas[0].days.findIndex(f=>!weekend(f.date))+1;html('area',data.coffee.areas.map(a=>'<option>'+a.name+'</option>').join(''));for(const k of ['app','controls','figures'])$(k).hidden=false;render()
+ if(openRefit&&view==='sequence'&&data[crop].refit)$('refit').scrollIntoView?.();
  }catch(e){for(const k of ['app','controls','figures'])$(k).hidden=true;txt('lead','');html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
 }
 start();
