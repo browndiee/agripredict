@@ -187,7 +187,25 @@ body.sequence-active .controls{padding-bottom:16px}
 @media(max-width:850px){.rf-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:480px){.rf-dates{gap:0;margin-left:44px}.rf-dates button{font-size:.8rem}.rf-legend{font-size:.78rem;gap:5px 10px}.rf-legend span:before{width:14px}.rf-detail{padding:12px}.rf-detail dt,.rf-detail dd{font-size:.87rem}#rf-compare .seq-grid strong{font-size:1.1rem}}
 #v-hybrid section{scroll-margin-top:12px}
-#v-hybrid #hai-huong,#v-hybrid #kiem-dinh{scroll-margin-top:74px}
+#v-hybrid #hai-huong,#v-hybrid #kiem-dinh,#v-hybrid #tu-chon{scroll-margin-top:74px}
+#tu-chon{--m0:#126b54;--m1:#5277ac;--m2:#c48128;--m3:#965f91}
+#tu-chon .head{flex-wrap:wrap}
+#tu-chon select{padding:8px 10px;min-height:39px;max-width:100%}
+#fu-picks{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 12px}
+#fu-picks button{padding:8px 13px;background:#fff;border:1px solid var(--line);color:var(--deep);border-radius:10px;font-size:.92rem}
+#fu-picks button small{display:block;font-weight:400;font-size:.78rem;margin-top:2px}
+#fu-picks button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.fu-board{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#fu-signal{margin:0 0 12px;font-weight:600;color:var(--deep)}
+.fu-bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.fu-bars b{font-size:.92rem}
+.fu-line{display:flex;border-radius:6px;overflow:hidden;background:var(--wash);height:13px;margin:7px 0}
+.fu-keys{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr;align-items:center;font-size:.9rem;gap:8px;text-align:right;font-variant-numeric:tabular-nums}
+.fu-keys span:nth-child(3n+1){text-align:left}
+.fu-keys i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+#tu-chon details{margin:16px 0 0}
+#tu-chon .scroll{margin-top:10px}
+@media(max-width:560px){.fu-board{padding:12px}.fu-bars{grid-template-columns:1fr;gap:5px}.fu-keys{font-size:.8rem;gap:6px}#fu-picks button{flex:1;padding:8px;min-width:22%}}
 #ts-jump{display:block;margin:12px 0;padding:13px 15px;background:var(--wash);border-radius:10px;color:var(--green);font-weight:650}
 #ts-jump[hidden]{display:none}
 #compare-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:15px 0;padding:13px 16px;background:var(--wash);color:var(--deep);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:.94rem}
@@ -275,7 +293,7 @@ body.sequence-active .controls{padding-bottom:16px}
 <div id="status"></div>
 
 <div id="v-forecast" role="tabpanel" aria-labelledby="t-forecast">
-<a id="compare-link" hidden><b>Kiểm định dự báo tăng, giảm và đi ngang</b><span>So sánh 4 mô hình và hiệu quả sau phí →</span></a>
+<a id="compare-link" hidden><b>Kiểm định dự báo tăng, giảm và đi ngang</b><span id="compare-action">So sánh 4 mô hình và hiệu quả sau phí →</span></a>
 <section id="tonight" hidden><div class="head"><h2>Giá cà phê sáng mai theo London</h2></div>
 <div><div id="ln-known"></div><p class="tile" id="ln-session"></p></div>
 <div id="ln-out" aria-live="polite"></div>
@@ -302,6 +320,39 @@ body.sequence-active .controls{padding-bottom:16px}
 </div>
 
 <div id="v-hybrid" role="tabpanel" aria-labelledby="t-hybrid" hidden>
+<section id="tu-chon" hidden>
+ <div class="head">
+  <div><h2>Tự động kết hợp mô hình</h2><p class="sub" id="fu-title"></p></div>
+  <div class="hb-switch" role="group" aria-label="Kỳ kết hợp"><button id="fu-day">7 ngày</button><button id="fu-week">4 tuần</button></div>
+ </div>
+ <div id="fu-picks" role="group" aria-label="Kỳ cần xem trọng số"></div>
+ <div class="fu-board" aria-live="polite">
+  <p id="fu-signal"></p>
+  <div id="fu-weights"></div>
+  <p class="fine" id="fu-support"></p>
+ </div>
+ <p id="fu-limit" class="hb-note"></p>
+ <div class="head space"><h3>Độ chính xác và lợi ích sau phí</h3>
+  <label>Kiểm định <select id="fu-period"></select></label>
+ </div>
+ <p class="fine" id="fu-sample"></p>
+ <div class="seq-grid" id="fu-results"></div>
+ <p id="fu-summary"></p>
+ <div class="scroll" id="fu-table"></div>
+ <p class="fine">“Hướng khi vượt biên” đo bên tăng hoặc giảm có xác suất cao hơn trên các lượt giá thực tế vượt ±0,6%, trước lọc. “Đúng / báo hướng” đếm các tín hiệu tăng giảm qua lọc. Đi ngang thực tế được tính là sai nếu mô hình đã báo hướng. Brier càng nhỏ càng tốt.</p>
+ <p id="fu-net" class="fine"></p>
+ <details><summary>Chi phí và độ bất định</summary>
+  <p id="fu-range"></p><p id="fu-stress"></p>
+  <p>Chỉ mô phỏng hoãn bán khi báo tăng hoặc hoãn mua khi báo giảm, kỳ vọng dương và xác suất có lợi sau phí từ 60%. Dùng cùng phân phối thay đổi giá đã quan sát trong từng lớp cho cả tám phương án. Vì vậy mô phỏng có thể khác các bảng dùng quy tắc riêng của từng mô hình. Mỗi lượt bỏ qua tính 0. Không cộng dồn các kỳ chồng lấn.</p></details>
+ <details><summary>Các dự báo đã phát tại địa phương</summary><p id="fu-track"></p></details>
+ <details><summary>Cách chọn mô hình theo từng kỳ</summary>
+  <p>Mỗi ngày, hệ thống học riêng theo mặt hàng và kỳ hạn trên ba vùng. Cột vượt biên dùng tất cả các kết quả đủ hạn. Cột hướng chỉ học trên những lần thực tế vượt biên, có hiệu chỉnh thiên lệch riêng của từng mô hình. Trọng số 0 nghĩa là bỏ qua mô hình ở bước đó.</p>
+  <p>Chỉ dùng kết quả đã công bố trước ngày gốc và có kỳ đích kết thúc cách hơn 7 ngày. Cần tối thiểu 35 ngày gốc. Các vùng cùng ngày chia đều trọng số cơ sở. Trọng số thời gian giảm một nửa sau 90 ngày. Mỗi nhóm trọng số cộng thành 100% trước làm tròn.</p>
+  <p>Bộ kết hợp tối thiểu hóa sai số bình phương chung, có điều chỉnh để hạn chế lệch quá xa trọng số đều khi ít dữ liệu. Đối chứng “Chọn một” dựa vào Brier ba lớp quá khứ. “Chọn hai” chọn hai mô hình theo Brier riêng ở mỗi bước, giữ cả các trường hợp bằng điểm. Tổ hợp 60 ngày gồm LSTM, GRU và XGBoost đã hiệu chỉnh.</p>
+  <p>Tập 2026 từng được dùng để nghiên cứu. Cách kết hợp chung được thử sau khi xem kết quả chọn hai. Kết quả hồi cứu cần được đối chiếu thêm với các kỳ phát thật.</p>
+ </details>
+ <p><a href="#kiem-dinh">Xem kiểm định từng mô hình thành phần ↓</a></p>
+</section>
 <section>
  <div class="head"><div><h2 id="hb-title">Xu hướng ngày và tuần</h2><p class="sub" id="hb-method"></p></div>
  <div class="hb-switch" role="group" aria-label="Đơn vị dự báo"><button id="hb-day">7 ngày</button><button id="hb-week">4 tuần</button></div></div>
@@ -1155,6 +1206,7 @@ function sequenceStudy(){
 const openRefit=location.hash==='#refit';
 const openMotion=location.hash==='#hai-huong';
 const openTests=location.hash==='#kiem-dinh';
+const openFusion=location.hash==='#tu-chon';
 let pickedMonth=Math.max(4,int('month',11,11));
 $('rf-h').value=params.get('ahead')==='-1'?'-1':String(int('ahead',7,0));
 function refitLink(){
@@ -1316,6 +1368,75 @@ function hbAudit(g,mode){
  const keys=Object.keys(a),names=['Mô hình',...(group?['Sai số tập chọn']:[]),'MAE','Đúng xu hướng','Brier','Hoãn bán','Hoãn mua'];
  html('hb-rank',table(names,keys.map(k=>{const r=a[k];return [hbChoice(k)+(k===pick?' · đã khóa':''),...(group?[dec(100*r.validation,2)+'%']:[]),money(r.mae),pct(r.hit),dec(r.brier,3),dec(r.sell,2),dec(r.buy,2)]}),keys.indexOf(pick)));
 }
+function fusionPanel(a,unit){
+ const group=data[crop],panel=a.fusion,section=$('tu-chon'),day=unit==='d',menu=$('fu-period');
+ section.hidden=!(panel&&group.fusionAudit);
+ if(section.hidden)return;
+ const steps=Array.from({length:day?7:4},(_,i)=>unit+(i+1)),now=today();
+ const names=['Kết hợp tự động','Chia đều','Chọn một','Chọn hai','Tổ hợp 60 ngày','Theo lịch sử','Hai bước','Cây phân loại'];
+ $('fu-day').setAttribute('aria-pressed',String(day));$('fu-week').setAttribute('aria-pressed',String(!day));
+ txt('fu-title',(crop==='coffee'?'Robusta':'Hồ tiêu')+' · '+a.name+' · '+money(a.base)+' đ/kg ngày '+full(data.origin));
+ if(menu.dataset.unit!==unit){
+  menu.replaceChildren(new Option(day?'Gộp 7 kỳ ngày':'Gộp 4 kỳ tuần',unit),...steps.map(k=>new Option(hbDate(k),k)));
+  menu.dataset.unit=unit;
+ }
+ menu.value=hybridH;
+ const key=steps.includes(hybridH)?hybridH:steps[0];
+ const current=panel.rows[key],w=group.mixWeights[key];
+ html('fu-picks',steps.map(k=>{
+  const s=panel.rows[k],word=!s||s.first<=now?'Đã qua kỳ xét':s.sent?hbDirection(s.call):'Chưa phát';
+  return '<button type="button" data-pick="'+k+'" aria-pressed="'+(key===k)+'">'+hbDate(k)+'<small>'+word+'</small></button>';
+ }).join(''));
+ const fresh=current&&current.first>now;
+ const period=fresh?full(current.first)+(day?'':' – '+full(current.end)):'';
+ txt('fu-signal',!fresh?'Chưa có kỳ mới để xét.':period+' · '+(current.sent?
+  hbDirection(current.call)+' · Tăng '+pct(current.prob[0])+' · Đi ngang '+pct(current.prob[1])+' · Giảm '+pct(current.prob[2]):
+  'Chưa đủ tin cậy để phát dự báo.'));
+ $('fu-weights').hidden=!w;
+ if(w){
+  const line=(label,values)=>'<div><b>'+label+'</b><div class="fu-line" aria-hidden="true">'+values.map((x,i)=>
+    '<i style="width:'+(100*x)+'%;background:var(--m'+i+')"></i>').join('')+'</div></div>';
+  html('fu-weights','<div class="fu-bars">'+line('1 · Có vượt biên ±0,6%?',w[3])+line('2 · Nếu vượt, giá tăng hay giảm?',w[4])+'</div>'+
+   '<div class="fu-keys"><span>Mô hình</span><span>Vượt biên</span><span>Hướng</span>'+names.slice(4).map((n,i)=>
+   '<span><i style="background:var(--m'+i+')"></i>'+n+'</span><b>'+pct(w[3][i])+'</b><b>'+pct(w[4][i])+'</b>').join('')+'</div>');
+  txt('fu-support',hbDate(key)+' · '+money(w[0])+' ngày gốc đã có kết quả. Đích học cuối '+full(w[1])+', công bố muộn nhất '+full(w[2])+'.');
+ }else{html('fu-weights','');txt('fu-support','Chưa có trọng số cho kỳ này.')}
+ const live=steps.map(k=>panel.rows[k]).filter(s=>s&&s.first>now);
+ txt('fu-limit','Chỉ theo dõi thử nghiệm. '+(live.length?live.filter(r=>r.sent).length+'/'+live.length+' kỳ qua ngưỡng. ':'')+
+  'Cần xác suất cao nhất từ 55% và hơn lớp tiếp theo ít nhất 15 điểm phần trăm. Chưa phát không có nghĩa là đi ngang.');
+ const k=menu.value,audit=group.fusionAudit[k],stats=audit.rows,s=stats[0],ref=group.motionAudit[k];
+ const [sent,up,upOK,down,downOK,flat,flatOK,dates]=audit.counts;
+ const [sales,buys,slo,shi,blo,bhi,sh,bh,ss,bs]=audit.fees;
+ const ratio=(x,y)=>y?x+' / '+y:'Chưa phát';
+ txt('fu-sample','Hồi cứu 20/04–28/12/2026 · '+money(ref.new_n)+' lượt tại Đắk Lắk, Đắk Nông và Gia Lai. '+money(sent)+' lượt qua lọc. '+money(ref.new_n-sent)+' lượt giữ lại.');
+ html('fu-results',hbBox('Đúng khi báo tăng',ratio(upOK,up),ref.new_up_true+' lượt thực tế tăng')+
+   hbBox('Đúng khi báo giảm',ratio(downOK,down),ref.new_down_true+' lượt thực tế giảm')+
+   hbBox('Đúng khi báo đi ngang',ratio(flatOK,flat),money(ref.new_n-ref.new_up_true-ref.new_down_true)+' lượt trong biên')+
+   hbBox('Đúng hướng khi vượt biên',pct(s[1]),'Trước lọc · '+dates+' ngày gốc có biến động'));
+ const change=(x,y)=>Math.abs(x-y)<.00005?'ngang bằng':(x>y?'cao hơn ':'thấp hơn ')+dec(100*Math.abs(x-y),2)+' điểm phần trăm so với';
+ txt('fu-summary','Khi giá vượt biên, tỷ lệ nhận diện đúng hướng của bộ kết hợp '+change(s[1],stats[1][1])+' cách chia đều và '+change(s[1],stats[4][1])+
+  ' tổ hợp 60 ngày. '+(s[3]?'Trong các lượt đã báo tăng hoặc giảm, đúng '+pct(s[4]/s[3])+'.':'Chưa phát tín hiệu tăng hoặc giảm ở nhóm này.'));
+ html('fu-table',table(['Phương án','Hướng khi vượt biên','Đúng 3 lớp','Brier','Đúng / báo hướng','Hoãn bán','Hoãn mua'],
+  stats.map((r,i)=>[names[i],pct(r[1]),pct(r[0]),dec(r[2],4),r[3]?r[4]+' / '+r[3]:'—',dec(r[5],2),dec(r[6],2)]),0));
+ txt('fu-net','Lợi ích sau phí so với chốt ngay, đ/kg trên mọi cơ hội. Bộ kết hợp hoãn bán '+sales+' lượt và hoãn mua '+buys+' lượt. Nếu không hoãn, lợi ích được ghi bằng 0.');
+ const ci=(v,f=1)=>dec(v[0]*f,2)+' đến '+dec(v[1]*f,2);
+ txt('fu-range','Khoảng 95% cho chênh lệch đúng hướng khi vượt biên so với chia đều là '+ci(audit.bounds,100)+' điểm phần trăm, so với tổ hợp 60 ngày là '+ci(audit.base,100)+
+  ' điểm phần trăm. Ước lượng theo khối ngày gốc. Khoảng chứa 0 chưa cho thấy khác biệt ổn định.'+
+  (sales?' Lợi ích hoãn bán từ '+ci([slo,shi])+' đ/kg.':'')+(buys?' Lợi ích hoãn mua từ '+ci([blo,bhi])+' đ/kg.':''));
+ txt('fu-stress','Phí bán / mua trong 7 ngày là '+(crop==='coffee'?'600 / 850':'1.200 / 600')+' đ/kg, điều chỉnh theo thời gian. Ở nửa phí, lợi ích hoãn bán / mua là '+
+  dec(sh,2)+' / '+dec(bh,2)+' đ/kg. Ở mức phí gấp 1,5 lần, tương ứng '+dec(ss,2)+' / '+dec(bs,2)+' đ/kg.');
+ const track=panel.tracking[unit];
+ txt('fu-track',a.name+' · '+(day?'Tất cả kỳ ngày':'Tất cả kỳ tuần')+' · '+(track.n?
+  track.n+' lượt đã có giá. Đúng '+track.right+'/'+track.sent+' dự báo đã phát. Trong đó '+track.correct+' lần đúng trên '+track.directed+' tín hiệu tăng giảm. Brier '+dec(track.brier,4)+'. Lợi ích hoãn bán / mua '+dec(track.sell,2)+' / '+dec(track.buy,2)+' đ/kg.':
+  'Chưa có dự báo phát thật đã đến hạn và đủ giá để đối chiếu.'));
+}
+$('fu-day').onclick=()=>$('hb-day').click();
+$('fu-week').onclick=()=>$('hb-week').click();
+$('fu-period').onchange=()=>{hybridH=$('fu-period').value;render()};
+$('fu-picks').onclick=e=>{
+ const b=e.target.closest('button[data-pick]');if(!b)return;
+ hybridH=b.dataset.pick;render();$('fu-picks').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+};
 function testPanel(a,unit){
  const g=data[crop],day=unit==='d',menu=$('ts-period'),section=$('kiem-dinh');
  section.hidden=$('ts-jump').hidden=!(a.twostage&&a.branching&&g.twostageAudit&&g.branchingAudit);
@@ -1562,7 +1683,7 @@ function showHybrid(a){
  }
  const v=data[crop].adaptive[unit].all;
  txt('hb-notice','Kiểm định '+(day?'ngày':'tuần')+' · Chỉ phát '+pct(v.kept/v.n)+' số trường hợp, đúng '+pct(v.hit)+' trên mẫu giữ lại. Tỷ lệ đúng khi báo tăng hoặc giảm là '+(v.directional?pct(v.correct/v.directional):'—')+' ('+v.correct+'/'+v.directional+'). Chưa đủ bằng chứng để dùng vào giao dịch.');
- testPanel(a,unit);motionPanel(a,unit);probabilityPanel();showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
+ fusionPanel(a,unit);testPanel(a,unit);motionPanel(a,unit);probabilityPanel();showQuoteTrial(a,day);hbTrack(a,unit);hbAudit(g,unit);
 }
 function showSequence(a){
  document.body.classList.toggle('sequence-active',view==='sequence'||view==='hybrid');
@@ -1655,13 +1776,15 @@ function render(){
  $('compare-link').hidden=!(a.twostage&&a.branching);
  if(!$('compare-link').hidden){
   const query=new URLSearchParams(q);query.set('view','hybrid');query.set('horizon',hybridH[0]);
-  $('compare-link').href='?'+query+'#kiem-dinh';
+  txt('compare-action',a.fusion?'Xem trọng số tự động và hiệu quả sau phí →':'So sánh 4 mô hình và hiệu quả sau phí →');
+  $('compare-link').href='?'+query+(a.fusion?'#tu-chon':'#kiem-dinh');
  }
  if(view==='hybrid'){q.set('horizon',hybridH);q.set('lookback',$('hb-period').value)}
  const refitAnchor=view==='sequence'&&location.hash==='#refit';
  const motionAnchor=view==='hybrid'&&location.hash==='#hai-huong'&&!$('hai-huong').hidden;
  const testAnchor=view==='hybrid'&&location.hash==='#kiem-dinh'&&!$('kiem-dinh').hidden;
- history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':''));
+ const fusionAnchor=view==='hybrid'&&location.hash==='#tu-chon'&&!$('tu-chon').hidden;
+ history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':''));
  if(refitAnchor)refitLink();
 }
 function choose(target){
@@ -1696,6 +1819,7 @@ async function start(){
  if(openRefit&&view==='sequence'&&data[crop].refit)$('refit').scrollIntoView?.();
  if(openMotion&&view==='hybrid'&&!$('hai-huong').hidden)$('hai-huong').scrollIntoView?.();
  if(openTests&&view==='hybrid'&&!$('kiem-dinh').hidden)$('kiem-dinh').scrollIntoView?.();
+ if(openFusion&&view==='hybrid'&&!$('tu-chon').hidden)$('tu-chon').scrollIntoView?.();
  }catch(e){for(const k of ['app','controls','figures'])$(k).hidden=true;txt('lead','');html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
 }
 start();
