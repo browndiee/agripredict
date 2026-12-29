@@ -190,11 +190,12 @@ body.sequence-active .controls{padding-bottom:16px}
 #v-hybrid #hai-huong,#v-hybrid #kiem-dinh,#v-hybrid #tu-chon{scroll-margin-top:74px}
 #tu-chon{--m0:#126b54;--m1:#5277ac;--m2:#c48128;--m3:#965f91}
 #tu-chon .head{flex-wrap:wrap}
-#tu-chon select{padding:8px 10px;min-height:39px;max-width:100%}
+#tu-chon select{padding:8px 38px 8px 10px;min-height:39px;max-width:100%}
 #fu-picks{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 12px}
 #fu-picks button{padding:8px 13px;background:#fff;border:1px solid var(--line);color:var(--deep);border-radius:10px;font-size:.92rem}
 #fu-picks button small{display:block;font-weight:400;font-size:.78rem;margin-top:2px}
 #fu-picks button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+#fu-picks button[aria-pressed=true] small{color:#d6f5dc}
 .fu-board{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 #fu-signal{margin:0 0 12px;font-weight:600;color:var(--deep)}
 .fu-bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
@@ -269,21 +270,101 @@ body.sequence-active .controls{padding-bottom:16px}
 #ad-audit{margin:14px 0}
 @media(max-width:590px){.hb-item.ad-skip{grid-template-columns:1fr 1.5fr}.ad-skip>div:first-child{grid-row:span 2}.ad-skip .flag{padding:2px 8px}.ad-skip>div:last-child{font-size:.83rem}#ad-box{padding:12px}.ad-key{font-size:.81rem;gap:5px 10px}.ad-key i{margin-right:3px}.tabs #coffee{padding-inline:8px}}
 @media(max-width:395px){.tabs svg{display:none}.tabs button{font-size:.87rem;padding-inline:9px}}
+
+/* The artwork and the data share a layout, never a scale or a direction. */
+.top,#blend-outlook{--aurora:#267c70;--evening:#273864;
+ background:radial-gradient(ellipse 39% 54% at 79% 45%,var(--aurora),transparent),radial-gradient(ellipse 62% 90% at 100% 10%,var(--evening),transparent),linear-gradient(128deg,#09251f,#0b3e36 62%,#0a2931)}
+body[data-crop=pepper] :is(.top,#blend-outlook){--aurora:#206e74;--evening:#503860}
+.hills{opacity:.47}
+#outlook.has-art,#blend-outlook.has-art{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:16px;align-items:center}
+#outlook .answer,.forecast-title{min-width:0}
+body.sequence-active #outlook{display:none}
+.forecast-title .kicker{margin-bottom:5px}
+#quick-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:6px;max-width:540px}
+#quick-days button{padding:6px 0;background:#ffffff09;border:1px solid #ffffff36;color:#d5e9e0;font-size:.9rem;font-weight:550;min-height:41px}
+#quick-days button:hover{background:#ffffff20}
+#quick-days [aria-pressed=true]{color:#0a362d;background:var(--lime);border-color:var(--lime);box-shadow:0 4px 20px #bff1751f;font-weight:750}
+#primary-odds>div{border:1px solid color-mix(in srgb,currentColor 32%,transparent);background:linear-gradient(120deg,color-mix(in srgb,currentColor 15%,transparent),#ffffff06)}
+#primary-odds .rise{color:#71f2bd}#primary-odds .same{color:#a7d9ff}#primary-odds .fall{color:#ffab95}
+#primary-odds em{box-shadow:0 0 10px currentColor}
+#fx-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;background:#061e2e4d;border-color:#fff4;border-radius:24px;color:#f6fff8;padding:8px 13px;font-size:.86rem;white-space:nowrap}
+#fx-toggle i{width:31px;border-radius:14px;background:#a2b8b4;padding:3px;display:flex}
+#fx-toggle i:after{content:"";width:12px;height:12px;border-radius:50%;background:#12392b}
+#fx-toggle[aria-checked=true] i{background:var(--lime);justify-content:end;box-shadow:0 0 16px #c3ff8652}
+#harvest{width:100%;position:relative;align-self:center;justify-self:center;isolation:isolate;aspect-ratio:460/380}
+#crop-art{width:100%;height:auto;display:block;pointer-events:none}
+#spin{position:absolute;right:1%;bottom:4%;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;border-color:#d8fff65e;color:#eefff7;background:#051e2f5e;padding:0}
+#spin:hover,#fx-toggle:hover{border-color:var(--lime);color:var(--lime)}
+#blend-outlook{color:#f2faf8;--m0:#66dfae;--m1:#80c6ff;--m2:#ffbe6d;--m3:#e8a1e7;border:0;overflow:hidden;padding:22px}
+#blend-outlook #fu-signal{color:#f0ffca;font-size:1.07rem}
+#blend-outlook .fine{color:#cfe3df}#blend-outlook .fu-keys{row-gap:8px}
+#blend-outlook #harvest{max-width:380px}
+
+@media(max-width:950px){
+ #outlook.has-art,#blend-outlook.has-art{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px}
+ #blend-outlook{padding:16px}
+}
+@media(max-width:800px){
+ .controls{gap:9px}.controls label{flex:1;min-width:0;width:auto;justify-content:start}
+ .controls select{min-width:0;padding-left:10px;max-width:155px;flex:1}
+ #fx-toggle{font-size:.8rem;gap:6px;padding:7px 10px}
+ #outlook.has-art{grid-template-columns:minmax(0,1fr) 42%}
+ #outlook.has-art .answer{display:contents}
+ #outlook.has-art .answer>:not(.forecast-title){grid-column:1/-1}
+ #outlook #harvest{grid-column:2;grid-row:1;max-width:240px}
+ #outlook-date{font-size:clamp(1.3rem,5.8vw,2rem)}
+ #outlook #spin{right:-6px;bottom:-6px;background:#08292bbf;width:36px;min-height:36px;height:36px}
+ #outlook #spin svg{width:18px}
+ .top{background:radial-gradient(ellipse 60% 20% at 86% 235px,var(--aurora),transparent),linear-gradient(205deg,var(--evening),#0b3431 27%,#0a352c)}
+ #blend-outlook.has-art{display:flex;flex-direction:column-reverse;align-items:stretch}
+ #blend-outlook #harvest{width:min(62%,230px)}
+ #quick-days{max-width:none;margin-top:2px}
+ #quick-days button{font-size:.82rem}
+}
+@media(max-width:490px){
+ .controls label{font-size:0;gap:0}
+ .controls select{max-width:100%;font-size:.9rem}
+ #quick-days{gap:3px}
+ #quick-days button{font-size:clamp(.68rem,3.2vw,.83rem);border-radius:8px}
+ .forecast-title .kicker{font-size:.88rem}
+ #harvest{min-height:112px;display:grid;align-items:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.fx-on :is(#quick-days,.tabs,#fu-picks,.week) button{transition:transform .22s ease,box-shadow .22s,background-color .25s}
+ body.fx-on :is(#quick-days,.tabs,#fu-picks,.week) button:hover{transform:translateY(-2px)}
+ body.fx-on .fx-reveal #primary-odds>div,body.fx-on .fx-reveal #fu-signal{animation:lift .48s cubic-bezier(.2,.7,.2,1) backwards}
+ body.fx-on .fx-reveal #primary-odds>div:nth-child(2){animation-delay:55ms}
+ body.fx-on .fx-reveal #primary-odds>div:nth-child(3){animation-delay:110ms}
+ body.fx-on .fx-reveal #primary-odds em,body.fx-on .fx-reveal .fu-line{animation:fill-bar .82s cubic-bezier(.18,.72,.26,1) both;transform-origin:left}
+ @keyframes lift{from{transform:perspective(500px) translateY(6px) rotateX(-17deg);opacity:.66}}
+ @keyframes fill-bar{from{transform:scaleX(0)}}
+}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
 <header class="masthead"><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#d3ee95" d="M4 24C2 12 14 5 35 4c1 17-6 30-23 28 3-6 10-13 16-19C17 18 13 22 8 29z"/><path d="M4 36Q14 20 28 13" stroke="#f7fbe9" stroke-width="3" stroke-linecap="round"/></svg><div>Agri<span>Predict</span></div></div>
 <div class="actions"><time id="stamp"></time><a id="digest" href="ban-tin.html" aria-label="Bản tin email Đắk Lắk, dự báo 7 ngày"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Bản tin email</a><button id="share" aria-label="Sao chép link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 15l6-6M10 6l2-2a5.6 5.6 0 0 1 8 8l-2 2m-4 4-2 2a5.6 5.6 0 0 1-8-8l2-2"/></svg>Sao chép link</button></div></header>
 <div id="controls" class="controls" hidden><div class="tabs" role="group" aria-label="Nông sản"><button id="coffee"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.2" ry="11.1" transform="rotate(37 12 12)"/><path d="M18 3 Q10 6 12 12T6 21" class="crease" stroke-width="1.6" fill="none"/></svg>Cà phê Robusta</button><button id="pepper"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="11" r="4"/><circle cx="12" cy="17" r="4.5"/><circle cx="18" cy="10" r="4"/><path d="M12 8C11 4 12 1 21 1Q20 6 12 8M12 9Q5 9 4 2Q11 2 12 9"/></svg>Hồ tiêu</button></div>
-<label>Địa bàn <select id="area"></select></label></div>
-<div class="answer" aria-live="polite"><p id="title" class="kicker"></p><h1 id="outlook-date">Giá cà phê và hồ tiêu Tây Nguyên</h1>
+<label>Địa bàn <select id="area"></select></label>
+<button id="fx-toggle" type="button" role="switch" aria-checked="false" hidden>Hiệu ứng 3D<i aria-hidden="true"></i></button></div>
+<div id="outlook">
+<div class="answer">
+<div class="forecast-title" aria-live="polite"><p id="title" class="kicker"></p><h1 id="outlook-date">Giá cà phê và hồ tiêu Tây Nguyên</h1></div>
+<div id="quick-days" role="group" aria-label="Chọn ngày dự báo" hidden></div>
 <div id="odds-panel" hidden>
- <div id="primary-odds"></div>
+ <div id="primary-odds" aria-live="polite"></div>
  <div class="odds-actions"><span id="odds-confidence"></span><button id="send-odds" type="button">Chia sẻ dự báo</button></div>
  <p id="conditional-prices"></p>
  <textarea id="copy-odds" readonly hidden aria-label="Nội dung dự báo để sao chép"></textarea>
 </div>
 <p id="verdict"></p><p id="lead"></p><p id="byline">Đang tải kết quả nghiên cứu…</p><button id="to-tonight" hidden>Xem giá dự đoán sáng mai theo London</button></div>
+<div id="harvest" hidden>
+ <canvas id="crop-art" width="460" height="380" aria-hidden="true"></canvas>
+ <button type="button" id="spin" aria-label="Xoay mô hình 3D" title="Xoay mô hình 3D">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 6 6v7l6 3 6-3V6zM6 6l6 3 6-3M12 9v7M3 12c-4 4 1 8 9 8s13-4 9-8M10 17l3 3-3 3"/></svg>
+ </button>
+</div>
+</div>
 <div id="figures" class="figures" hidden><div id="base"></div><div id="target"></div><div id="weekly"></div></div>
 </div></div>
 <div id="app" hidden>
@@ -326,10 +407,12 @@ body.sequence-active .controls{padding-bottom:16px}
   <div class="hb-switch" role="group" aria-label="Kỳ kết hợp"><button id="fu-day">7 ngày</button><button id="fu-week">4 tuần</button></div>
  </div>
  <div id="fu-picks" role="group" aria-label="Kỳ cần xem trọng số"></div>
- <div class="fu-board" aria-live="polite">
+ <div class="fu-board" id="blend-outlook">
+  <div aria-live="polite">
   <p id="fu-signal"></p>
   <div id="fu-weights"></div>
   <p class="fine" id="fu-support"></p>
+  </div>
  </div>
  <p id="fu-limit" class="hb-note"></p>
  <div class="head space"><h3>Độ chính xác và lợi ích sau phí</h3>
@@ -1709,6 +1792,265 @@ function showSequence(a){
  sequenceStudy();
 }
 $('seq-mode').onchange=$('seq-signal').onchange=sequenceStudy;
+
+/* A small depth-buffered 3D renderer. Sample each surface only once. Re-light
+   and project its vertices on every frame, including on devices without WebGL. */
+function cropMesh(coffee){
+ const {sin,cos,PI,abs,sqrt,exp,max,min,hypot}=Math,vertices=[],faces=[];
+ function surface(cols,rows,position,yaw,pitch,roll,point){
+  const offset=vertices.length/9,cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch),cz=cos(roll),sz=sin(roll);
+  function rotate(x,y,z){
+   const a=cy*x+sy*z,b=cy*z-sy*x,c=cx*y-sx*b;
+   return [cz*a-sz*c,sz*a+cz*c,sx*y+cx*b];
+  }
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+   const [x,y,z,r,g,b]=point(2*i/cols-1,j/rows);
+   const p=rotate(x,y,z);
+   vertices.push(p[0]+position[0],p[1]+position[1],p[2]+position[2],0,0,0,r,g,b);
+   if(i&&j){
+    const k=offset+j*(cols+1)+i;
+    faces.push(k-cols-2,k-cols-1,k,k-cols-2,k,k-1);
+   }
+  }
+  // Central differences keep the two sides of the coffee crease distinct.
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+   const k=(offset+j*(cols+1)+i)*9;
+   const l=k-(i?9:0),r=k+(i<cols?9:0),d=k-(j?9*(cols+1):0),u=k+(j<rows?9*(cols+1):0);
+   const a=vertices[r]-vertices[l],b=vertices[r+1]-vertices[l+1],c=vertices[r+2]-vertices[l+2];
+   const e=vertices[u]-vertices[d],f=vertices[u+1]-vertices[d+1],g=vertices[u+2]-vertices[d+2];
+   const x=b*g-c*f,y=c*e-a*g,z=a*f-b*e,n=hypot(x,y,z)||1;
+   vertices[k+3]=x/n;vertices[k+4]=y/n;vertices[k+5]=z/n;
+  }
+ }
+ function bean(p,s,yaw,roll){
+  surface(s>70?136:72,s>70?84:44,p,yaw,.12,roll,(u,v)=>{
+   const a=PI*u*(.33+.67*abs(u)),h=(v-.5)*(PI-.002),w=cos(h),y=sin(h);
+   const x=sin(a),z=cos(a),crease=z>0?abs(x):1;
+   const grain=sin(a*14+sin(y*6))*sin(y*23+a*4)+.55*sin(47*a-y*6)*cos(37*y);
+   const shape=w*(1+.009*grain+.024*sin(a*3+2*y));
+   const cut=exp(-crease*9),edge=exp(-((crease-.068)**2)*560);
+   const tone=(1+.095*grain+.08*sin(y*4+x*7))*(1-.84*cut+.28*edge);
+   return [s*.705*shape*(x+.12*sin(4.5*y+.3)*max(0,z)),s*y,
+    s*.52*shape*(z-(.53*cut+.13*exp(-crease*3))),169*tone,80*tone,35*tone];
+  });
+ }
+ function leaf(p,s,yaw,roll){
+  surface(38,60,p,yaw,-.13,roll,(x,v)=>{
+   const mid=abs(x),width=sin(PI*v)**.84,vein=cos(PI*16*(v-.12*mid));
+   const tone=(.87+.035*vein+.24*mid+.32*v)*(1-.42*mid*mid);
+   const ribs=(1-mid)*max(0,vein)**6;
+   return [x*width*.32*s,s*v,s*width*(.2-mid*.17+.004*vein+.055*sin(x*4+v*7)),
+    tone*69+(mid<.04?95:34*ribs),tone*162+(mid<.04?52:28*ribs),tone*52];
+  });
+ }
+ if(coffee){
+  leaf([-39,28,-36],143,.14,.94);
+  leaf([20,-23,-30],141,-.22,-1.98);
+  bean([88,58,-16],52,.32,-.85);
+  bean([-108,-59,-20],40,-.36,.7);
+  bean([-10,1,25],106,-.19,-.5);
+ }else{
+  leaf([8,93,-19],164,.16,1.74);
+  leaf([8,93,-22],141,-.35,-1.23);
+  const skin=[[86,156,37],[177,191,43],[200,47,25],[67,55,59],[52,45,51]];
+  function berry(p,s,color,seed){
+   const [r,g,b]=skin[color];
+   surface(32,21,p,seed,-.27,seed*3,(u,v)=>{
+    const a=u*PI,h=(v-.5)*(PI-.002),w=cos(h),y=sin(h);
+    const ridge=w*(sin(11*a+sin(y*8)+seed)*cos(17*y)+.67*sin(17*a-y*9)*cos(a*5+20*y));
+    const dry=color>=3,tone=1+ridge*(dry ? .3 : .06),radius=s*(1+ridge*(dry ? .076 : .021));
+    return [radius*w*sin(a),radius*y,radius*w*cos(a),tone*r,tone*g,tone*b];
+   });
+  }
+  surface(12,32,[0,0,0],0,0,0,(u,v)=>[12+21*sin(v*5-3)+4*cos(u*PI),270*v-129,-4-4*sin(u*PI),126,164,56]);
+  for(let i=0;i<28;i++){
+   const a=i*2.4,rad=28-.022*i*i;
+   berry([12+21*sin((215-i*7.9)/54-3)+rad*sin(a),86-i*7.9,rad*cos(a)],21-i*.17,
+    i<9?(i%4?0:1):i<18?(i%3?2:0):3+i%2,i);
+  }
+  berry([-96,-32,14],32,4,.96);berry([101,-54,18],25,3,1.6);
+ }
+ return {vertices:new Float32Array(vertices),faces:new Uint16Array(faces)};
+}
+
+function cropRenderer(canvas){
+ const {sin,cos,PI,min,max,ceil,floor}=Math,ctx=canvas.getContext('2d');
+ const layer=document.createElement('canvas'),off=layer.getContext('2d');
+ if(!ctx||!off)return null;
+ let pixels,depth,points,model,kind;
+ function project(yaw,pitch,zoom,lift){
+  const {vertices:v}=model,cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch);
+  const scale=canvas.width/460;
+  for(let i=0,k=0;i<v.length;i+=9,k+=6){
+   const x=v[i]*cy+v[i+2]*sy,z=v[i+2]*cy-v[i]*sy,y=v[i+1]*cx-z*sx;
+   const d=z*cx+v[i+1]*sx,mag=zoom*680/(680-d);
+   points[k]=(230+x*mag)*scale;points[k+1]=(183-y*mag-lift)*scale;points[k+2]=d;
+   const nx=v[i+3]*cy+v[i+5]*sy,rz=v[i+5]*cy-v[i+3]*sy,ny=v[i+4]*cx-rz*sx,nz=rz*cx+v[i+4]*sx;
+   const key=max(0,-.5*nx+.72*ny+.48*nz),lit=.27+.88*key+.11*ny+.13*nz;
+   const edge=max(0,1-Math.abs(nz)),rim=edge*edge;
+   const gloss=max(0,-.35*nx+.44*ny+.827*nz),g4=gloss*gloss*gloss*gloss,g8=g4*g4;
+   const shine=33*g8+68*g8*g8*g8*g8;
+   // Warm overhead light, cool reflected light from the right.
+   points[k+3]=lit*v[i+6]+shine+rim*(88-65*nx);
+   points[k+4]=lit*v[i+7]+shine*.88+rim*113;
+   points[k+5]=lit*v[i+8]+shine*.71+rim*(104+66*nx)+max(0,-ny)*14;
+  }
+ }
+ function paint(){
+  const {faces}=model,v=points,rgba=pixels.data,w=canvas.width,h=canvas.height;
+  depth.fill(-Infinity);rgba.fill(0);
+  for(let i=0;i<faces.length;i+=3){
+   const a=faces[i]*6,b=faces[i+1]*6,c=faces[i+2]*6;
+   const x=v[a],y=v[a+1],bx=v[b]-x,by=v[b+1]-y,cx=v[c]-x,cy=v[c+1]-y,det=bx*cy-by*cx;
+   if(Math.abs(det)<.00001)continue;
+   const x0=max(0,ceil(x+min(0,bx,cx))),x1=min(w-1,floor(x+max(0,bx,cx)));
+   const y0=max(0,ceil(y+min(0,by,cy))),y1=min(h-1,floor(y+max(0,by,cy)));
+   for(let py=y0;py<=y1;py++)for(let px=x0;px<=x1;px++){
+    const u=((px-x)*cy-(py-y)*cx)/det,t=((py-y)*bx-(px-x)*by)/det,s=1-u-t;
+    if(s<-.00001||u<-.00001||t<-.00001)continue;
+    const z=v[a+2]*s+v[b+2]*u+v[c+2]*t,p=py*w+px;
+    if(z<=depth[p])continue;
+    depth[p]=z;
+    for(let j=0;j<3;j++)rgba[4*p+j]=v[a+3+j]*s+v[b+3+j]*u+v[c+3+j]*t;
+    rgba[4*p+3]=255;
+   }
+  }
+  off.putImageData(pixels,0,0);
+ }
+ function halo(x,y,size,color){
+  const grad=ctx.createRadialGradient(x,y,0,x,y,size);
+  grad.addColorStop(0,color);grad.addColorStop(1,color.slice(0,7)+'00');
+  ctx.fillStyle=grad;ctx.fillRect(x-size,y-size,2*size,2*size);
+ }
+ function orbit(front,t,color,tilt,radius,phase){
+  ctx.save();ctx.translate(230,187);ctx.rotate(tilt);
+  const start=front?0:PI;
+  const light=ctx.createLinearGradient(-radius,0,radius,0);
+  light.addColorStop(0,color+'dc');light.addColorStop(.5,color+(front?'42':'88'));light.addColorStop(1,color+'af');
+  ctx.strokeStyle=light;ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.ellipse(0,0,radius,87,0,start,start+PI);ctx.stroke();
+  const a=phase+2*PI*t;
+  if((sin(a)>0)===front){
+   const x=radius*cos(a),y=87*sin(a);
+   halo(x,y,20,color+'99');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,3,0,2*PI);ctx.fill();
+  }
+  ctx.restore();
+ }
+ return function frame(coffee,progress,angle){
+  if(kind!==coffee){
+   kind=coffee;model=cropMesh(coffee);points=new Float32Array(model.vertices.length/9*6);
+  }
+  const width=Math.min(782,Math.ceil(canvas.clientWidth*Math.min(2,Math.max(1.35,window.devicePixelRatio||1))));
+  if(!width)return;
+  if(!pixels||canvas.width!==width){
+   layer.width=canvas.width=width;layer.height=canvas.height=Math.round(width*380/460);
+   pixels=off.createImageData(width,canvas.height);depth=new Float32Array(width*canvas.height);
+  }
+  const t=1-(1-progress)**3,bounce=sin(PI*progress),accent=coffee?'#ffbd54':'#ff799a';
+  const scale=canvas.width/460;
+  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,460,381);
+  halo(230,180,177,'#1bfaaf36');halo(156,142,130,accent+'40');halo(314,228,139,'#6884ff76');
+  ctx.save();ctx.translate(230,340);ctx.scale(1,.14);halo(0,0,142,'#051222a6');ctx.restore();
+  ctx.save();ctx.translate(230,185);
+  ctx.strokeStyle='#d9ffdf46';ctx.lineWidth=1;ctx.setLineDash([1.2,6.1]);ctx.lineDashOffset=180*t;
+  ctx.beginPath();ctx.arc(0,0,158,0,2*PI);ctx.stroke();ctx.restore();
+  for(let i=0;i<62;i++){
+   const a=i*2.4+t*(i%3+1)*.47,radius=124+(i*29%79)+10*bounce;
+   const x=230+cos(a)*radius,y=184+sin(a)*radius*.84,r=1.1+sin(i+t*9)*.72;
+   const c=['#6bffe5',accent,'#bfb5ff'][i%3];
+   if(i%6===0)halo(x,y,10,c+'88');
+   ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fill();
+   if(i%11===0){ctx.fillRect(x-5,y-.5,10,1);ctx.fillRect(x-.5,y-5,1,10)}
+  }
+  const rings=front=>{
+   orbit(front,t,'#6affee',-.37,208,2.62);
+   orbit(front,t,accent,.55,187,5.94);
+  };
+  rings(false);
+  project(angle*(1-t)+.14*sin(2*PI*progress),-.24*bounce,1+.04*bounce,12*bounce);
+  paint();ctx.drawImage(layer,0,0,460,380);
+  rings(true);
+ };
+}
+
+function harvestMotion(){
+ const art=$('harvest'),canvas=$('crop-art'),toggle=$('fx-toggle'),spin=$('spin');
+ if(!window.CanvasRenderingContext2D||!window.requestAnimationFrame)return ()=>{};
+ const frame=cropRenderer(canvas);
+ if(!frame)return ()=>{};
+ const preference=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ let enabled=true,visible=true,host,key='',pending=0,playing=false,failed=false,enter=0;
+ try{enabled=localStorage.getItem('agri-motion')!=='off'}catch{}
+ function stop(){cancelAnimationFrame(pending);pending=0;playing=false}
+ function controls(){
+  const active=enabled&&!preference?.matches;
+  document.body.classList.toggle('fx-on',active);
+  toggle.hidden=!host||!!preference?.matches;
+  toggle.setAttribute('aria-checked',String(active));spin.hidden=!active;
+  return active;
+ }
+ function draw(t,angle){
+  try{frame(crop==='coffee',t,angle)}
+  catch{
+   failed=true;stop();art.hidden=toggle.hidden=true;host?.classList.remove('has-art');
+   document.body.classList.remove('fx-on');
+  }
+ }
+ function play(angle){
+  stop();
+  if(failed||!host||document.hidden)return;
+  if(!visible){if(angle)enter=angle;return}
+  enter=0;
+  if(!controls()||!angle){draw(1,0);return}
+  let first,last=-Infinity;
+  const step=time=>{
+   first??=time;
+   const t=Math.min(1,(time-first)/1750);
+   if(time-last>=32||t===1){draw(t,angle);last=time}
+   if(t<1&&!failed)pending=requestAnimationFrame(step);
+   else playing=false;
+  };
+  playing=true;pending=requestAnimationFrame(step);
+ }
+ toggle.onclick=()=>{
+  enabled=!enabled;
+  try{localStorage.setItem('agri-motion',enabled?'on':'off')}catch{}
+  controls();play(-1.25);
+ };
+ spin.onclick=()=>play(-2*Math.PI);
+ preference?.addEventListener?.('change',()=>{controls();play(0)});
+ document.addEventListener('visibilitychange',()=>play(0));
+ if(window.IntersectionObserver)new IntersectionObserver(entries=>{
+  const now=entries[entries.length-1].isIntersecting;
+  if(visible!==now){visible=now;play(enter)}
+ }).observe(art);
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(!playing)play(0)}).observe(art);
+ return ()=>{
+  if(failed)return;
+  const next=view==='hybrid'?(!$('tu-chon').hidden?$('blend-outlook'):null):view==='sequence'?null:$('outlook');
+  const nextKey=[crop,index,view==='hybrid'?hybridH:n].join('/');
+  const changed=next!==host||key!==nextKey;
+  if(next!==host){
+   stop();host?.classList.remove('has-art','fx-reveal');host=next;
+   art.hidden=!host;
+   if(host){host.appendChild(art);host.classList.add('has-art')}
+  }
+  controls();
+  if(host){
+   host.classList.toggle('fx-reveal',changed);
+   if(changed)play(key&&key.startsWith(crop+'/') ? -.86 : -2.35);
+  }
+  key=nextKey;
+ };
+}
+let updateArt=()=>{};
+try{updateArt=harvestMotion()}catch{/* Unsupported canvas. Keep the numeric forecast available. */}
+$('quick-days').onclick=e=>{
+ const b=e.target.closest('[data-quick]');
+ if(!b)return;
+ n=+b.dataset.quick;render();
+ $('quick-days').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
 function render(){
  showView();
  const name=crop==='coffee'?'Cà phê Robusta':'Hồ tiêu', group=data[crop],a=group.areas[index], f=a.days[n-1], w=a.weeks[0], local=a.base!=null;
@@ -1720,6 +2062,9 @@ function render(){
  $('area').selectedIndex=index;
  for(const k of ['coffee','pepper']) $(k).setAttribute('aria-pressed',k===crop);
  txt('title','Giá '+name.toLowerCase()+' '+region);
+ document.body.dataset.crop=crop;
+ $('quick-days').hidden=false;
+ html('quick-days',a.days.map((d,i)=>'<button type="button" data-quick="'+(i+1)+'" aria-label="Dự báo ngày '+full(d.date)+'" aria-pressed="'+(n===i+1)+'">'+short(d.date)+'</button>').join(''));
  showChances(a,f,name,stale);
  renderDeal();
  showSequence(a);
@@ -1787,6 +2132,7 @@ function render(){
  const fusionAnchor=view==='hybrid'&&location.hash==='#tu-chon'&&!$('tu-chon').hidden;
  history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':''));
  if(refitAnchor)refitLink();
+ updateArt();
 }
 function choose(target){
  const button=target.closest('button'); if(!button)return;
