@@ -677,7 +677,7 @@ body.binary #byline{font-size:.89rem;color:#d5e6df}
 body.binary #outlook #primary-odds>div{max-width:700px}
 body.binary #odds-panel{margin-bottom:16px}
 body.binary #odds-confidence{line-height:1.5;color:#dbe9e4;font-size:.91rem}
-#old-price{color:#c5ded6;font-size:.86rem;margin:5px 0 0;max-width:66ch}
+#old-price{color:#e3f5cf;font-size:.95rem;line-height:1.4;font-weight:600;margin:6px 0 0;max-width:66ch}
 body.binary #outlook{padding-bottom:18px}
 #huong{padding:17px 0 19px}
 #bi-week{margin:12px 0;gap:7px}
@@ -758,7 +758,7 @@ body.binary #outlook{padding-bottom:18px}
 <div id="odds-panel" hidden>
  <div id="primary-odds" aria-live="polite"></div>
  <div class="odds-actions"><span id="odds-confidence"></span><button id="send-odds" type="button">Chia sẻ dự báo</button></div>
- <p id="conditional-prices"></p><p id="old-price" hidden></p>
+ <p id="old-price" hidden></p><p id="conditional-prices"></p>
  <textarea id="copy-odds" readonly hidden aria-label="Nội dung dự báo để sao chép"></textarea>
 </div>
 <p id="verdict"></p><p id="lead"></p><p id="byline">Đang tải kết quả nghiên cứu…</p>
@@ -812,8 +812,8 @@ body.binary #outlook{padding-bottom:18px}
   <p id="point-method"></p>
   <div class="scroll" id="point-grid"></div>
   <p class="short-note" id="point-mark"></p>
-  <p class="short-note">Giá thử nghiệm làm tròn đến 100 đ/kg. Sai số là chênh lệch tuyệt đối trung bình so với giá thực tế. Mỗi kỳ được học riêng. Dòng chọn theo năm 2025 dùng cả ba vùng, các cột kết quả dùng dữ liệu 2026 đến 29/12 tại địa bàn đang xem.</p>
-  <p class="short-note">Các mô hình này dự đoán trực tiếp mức giá. Dự báo chính của Robusta nêu mức giá nếu thị trường đi theo hướng đã chọn. Hai cách tính có thể khác nhau.</p>
+  <p class="short-note">Dòng tô màu chấm cách tự chọn qua từng tháng. Năm dòng đối chiếu bên dưới chấm từ đầu 2026 đến 29/12/2026. Đúng hướng tính cả đứng giá. Sai số là chênh lệch tuyệt đối trung bình theo đ/kg. Đây là kết quả chạy lại trên dữ liệu đã xem.</p>
+  <p class="short-note">Mỗi kỳ so sánh 9 cách dự báo trên tối đa 18 tháng, xét cả sai số giá và khả năng nhận ra tăng, đứng giá, giảm. Mức sai số khi chọn chỉ được vượt phương án giữ giá gốc tối đa 3%. Giá trực tiếp có thể khác kịch bản theo hướng của Robusta.</p>
  </details>
  <a id="to-review" href="?view=accuracy#doi-chieu">So sánh dự báo với giá thực tế <span aria-hidden="true">→</span></a>
 </section>
@@ -1886,7 +1886,8 @@ function priceDetail(q,local){
   return stat('Đã công bố · '+short(q.d),money(q.v)+' đ/kg')+
    (q.was==null?'':stat('So với phiên trước',change?sign(change)+money(change)+' đ/kg':'Không đổi',change>0?'up':change<0?'down':'flat'));
  }
- const when='T+'+q.k+' · '+short(q.d);
+ const direct=data.auto?.[crop]?.[q.k-1]?.areas?.[index];
+ const when='T+'+q.k+' · '+short(q.d)+(direct?' · Dự báo trực tiếp '+money(direct.price):'');
  if(q.bi)return stat(when,arrow(q.bi.call)+' '+word(q.bi.call),q.bi.call>0?'up':'down')+
   (q.projection!=null?stat('Theo hướng',money(q.projection)+' đ/kg · '+pricePct(q.base,q.projection),q.bi.call>0?'up':'down'):
   stat(q.bi.proxy?'Liên vùng':'Độ mạnh',q.bi.proxy?q.bi.votes+'/3 vùng':band(q.bi.rank)));
@@ -3441,18 +3442,37 @@ $('show-research').onclick=()=>{
  simpleView();render();
 };
 
+const autoNames=['Giữ giá gốc','Ridge','XGBoost','LightGBM','Trung bình 3 mô hình','Hai bước','Kết hợp','Đồng thuận','Chênh lệch vùng'];
 function pointStudy(a){
  const trial=data.point?.[crop]?.[n-1],current=trial?.areas?.[index],box=$('point-study');
+ const run=data.auto?.[crop]?.[n-1], picked=run?.areas?.[index];
  box.hidden=!current||!a.base;
  if(!box.hidden){
-  const names=['Giữ giá gốc','Ridge','XGBoost','LightGBM','Trung bình 3 mô hình'];
+  const names=autoNames.slice(0,5);
   const k=trial.winner;
   txt('point-title','So sánh mô hình dự báo giá · T+'+n+' · '+short(a.days[n-1].date));
-  txt('point-method',a.name+' · '+(k?'Năm 2025, '+names[k]+' có sai số thấp nhất khi gộp ba địa bàn.':'Trong năm 2025, chưa có mô hình nào giảm được sai số so với giữ giá gốc ở kỳ này.'));
-  html('point-grid',table(['Mô hình','Giá thử · đ/kg','Sai số · đ/kg','Đúng hướng','Đúng tăng','Đúng giảm'],names.map((name,i)=>[
+  const rows=names.map((name,i)=>[
     name,money(current.prices[i]),money(current.mae[i]),current.hits[i]+'/'+current.n,
-    current.upHit[i]+'/'+current.up,current.downHit[i]+'/'+current.down]),k));
-  txt('point-mark','Đúng hướng gồm tăng, đứng giá và giảm. Có '+(current.n-current.up-current.down)+' lần đứng giá trên '+current.n+' lần chấm. Dòng tô màu là cách chọn từ năm 2025, chưa thay dự báo chính.');
+    current.upHit[i]+'/'+current.up,current.downHit[i]+'/'+current.down]);
+  if(picked){
+   const method=autoNames[run.winner], [now,prior,base]=picked.metrics;
+   const [issued,settled,hits,err]=picked.live;
+   const desc='Dự báo trực tiếp · '+money(picked.price)+' đ/kg ('+pricePct(a.base,picked.price)+') · '+method;
+   const warning=run.winner===0?' Chưa có cách điều chỉnh đủ tốt.':
+    picked.price===a.base?' Mức ước tính bằng giá gốc.':'';
+   $('old-price').hidden=false;
+   txt('old-price',desc+(crop==='coffee'?' · Mô hình cũ '+money(a.days[n-1].price)+' đ/kg.':'.')+warning);
+   message=desc+'\n'+message;
+   rows.unshift(['Tự chọn từng tháng',money(picked.price),money(now[0]),now[1]+'/'+picked.n,now[2]+'/'+picked.up,now[3]+'/'+picked.down]);
+   txt('point-method',a.name+' · T+'+n+' chọn '+method+' trên '+run.days+' ngày gốc của 3 địa bàn, chỉ dùng kết quả đã biết đến '+full(run.last)+'. Sai số trên mẫu học '+money(run.train)+', khi kiểm tra cuốn chiếu '+money(run.validation)+', giữ giá gốc '+money(run.baseline)+' đ/kg.'+warning);
+   const recall=' Khi giá thay đổi, nhận ra đúng '+(now[2]+now[3])+'/'+(picked.up+picked.down)+' lần.'+((picked.up+picked.down)&&!now[2]&&!now[3]?' Mọi lần đúng đều là phiên đứng giá.':'');
+   txt('point-mark','Từ đầu 2026 đến '+full(data.origin)+', cách tự chọn đúng '+pct(now[1]/picked.n)+' so với '+pct(prior[1]/picked.n)+' của cách chọn cố định năm 2025 ('+names[k]+'). Sai số tương ứng '+money(now[0])+' và '+money(prior[0])+' đ/kg.'+recall+' '+(now[0]>base[0]?'Giữ giá gốc có sai số thấp hơn. ':'')+
+    (issued?'Đã ghi đúng ngày gốc '+issued+' dự báo mới. '+(settled?'Đã chấm '+settled+', đúng '+hits+', lệch bình quân '+money(err)+' đ/kg.':'Đang chờ giá thực tế.'):'Chưa có dự báo mới ghi đúng ngày gốc để chấm riêng.'));
+  }else{
+   txt('point-method',a.name+' · Cách chọn năm 2025 · '+names[k]);
+   txt('point-mark','Đúng hướng gồm tăng, đứng giá và giảm.');
+  }
+  html('point-grid',table(['Mô hình','Giá · đ/kg','Sai số · đ/kg','Đúng hướng','Đúng tăng','Đúng giảm'],rows,picked?0:k));
  }
  const item=data.study?.rows?.[index]?.[n-1],allowed=crop==='coffee'&&!!item;
  $('v4-check').hidden=!allowed;
@@ -3491,7 +3511,7 @@ function binaryUI(a,f,stale){
  const basis=s.proxy?'Theo vùng ngày '+reference:'So với '+money(a.base)+' đ/kg ngày '+reference;
  const warning=(stale?' Dữ liệu chưa mới.':'')+(f.prob?.[3]<5||weekend(f.date)?' Ít báo giá cùng thứ.':'')+
   (s.issued>=f.date?' Bản tính cùng ngày hoặc muộn hơn, không chấm như dự báo trước.':'');
- txt('outlook-date','Dự báo '+when);
+ txt('outlook-date','Kịch bản Robusta '+when);
  $('odds-panel').hidden=false;
  const signedPrice=s.estimate??f.scenarios?.[s.call>0?1:0];
  const relative=pricePct(a.base,signedPrice), value=signedPrice!=null?money(signedPrice)+' đ/kg · '+priceMove(a.base,signedPrice):s.proxy?'Tham chiếu vùng · '+money(f.price)+' đ/kg':'Thiếu mẫu cùng chiều';
