@@ -8,4 +8,6 @@ Dòng dự báo trực tiếp dùng cách chọn riêng cho từng mặt hàng v
 
 Bảng mở rộng dưới biểu đồ cho biết sai số và số lần nhận đúng từng chiều của Ridge, XGBoost, LightGBM và trung bình ba mô hình. Có cả mốc giữ nguyên giá để đối chiếu. Kết quả năm 2026 là hồi cứu. V4 vẫn được kiểm định riêng, chưa công bố tín hiệu của những phiên đang chờ chấm.
 
+Ở T+1 của hồ tiêu, mức giá nếu tăng hoặc giảm dùng trung vị thay đổi cùng chiều trong 365 ngày trước tháng dự báo. Mở bảng so sánh để đọc đánh giá riêng trên 169 lần giá thay đổi. Mức giá theo một kịch bản chưa xác nhận rằng kịch bản đó sẽ xảy ra.
+
 Số liệu phục vụ nghiên cứu, không bảo đảm dự báo đúng hoặc giao dịch có lãi. Bản tin email giữ nội dung giá đã công bố.

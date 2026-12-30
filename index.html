@@ -2423,7 +2423,8 @@ function showChances(a,f,name,stale){
  const notice='So với '+money(a.base)+' đ/kg ngày '+short(data.origin)+'. '+(stale?'Dùng bản tin gần nhất. ':'')+evidence;
  txt('odds-confidence',notice);
  const moves=f.scenarios?'Nếu tăng, mức tham khảo là '+relativePrice(f.scenarios[1],a.base)+'. Nếu giảm, mức tham khảo là '+relativePrice(f.scenarios[0],a.base)+'.':'';
- txt('conditional-prices',moves);
+ const source=crop==='pepper'&&n===1&&data.pepperDay&&f.scenarios?' Mức tăng và giảm lấy theo trung vị 365 ngày trước tháng dự báo.':'';
+ txt('conditional-prices',moves+source);
  message=['AgriPredict · '+name+' · '+a.name,full(f.date)+' so với '+full(data.origin)+' ('+money(a.base)+' đ/kg)',
           chances.map((v,i)=>labels[i]+' '+pct(v)).join(' · '),moves,evidence,'Các mức giá là kịch bản theo lịch sử. Không phải lệnh mua bán.'].filter(Boolean).join('\n');
 }
@@ -3458,11 +3459,12 @@ function pointStudy(a){
    const method=autoNames[run.winner], [now,prior,base]=picked.metrics;
    const [issued,settled,hits,err]=picked.live;
    const desc='Dự báo trực tiếp · '+money(picked.price)+' đ/kg ('+pricePct(a.base,picked.price)+') · '+method;
-   const warning=run.winner===0?' Chưa có cách điều chỉnh đủ tốt.':
+   const conflict=crop==='coffee'&&binaryRows(index)?.[n-1]?.call*(picked.price-a.base)<0;
+   const warning=conflict?' Hai mô hình trái chiều, chưa rõ xu hướng.':run.winner===0?' Chưa có cách điều chỉnh đủ tốt.':
     picked.price===a.base?' Mức ước tính bằng giá gốc.':'';
    $('old-price').hidden=false;
    txt('old-price',desc+(crop==='coffee'?' · Mô hình cũ '+money(a.days[n-1].price)+' đ/kg.':'.')+warning);
-   message=desc+'\n'+message;
+   message=desc+'.'+warning+'\n'+message;
    rows.unshift(['Tự chọn từng tháng',money(picked.price),money(now[0]),now[1]+'/'+picked.n,now[2]+'/'+picked.up,now[3]+'/'+picked.down]);
    txt('point-method',a.name+' · T+'+n+' chọn '+method+' trên '+run.days+' ngày gốc của 3 địa bàn, chỉ dùng kết quả đã biết đến '+full(run.last)+'. Sai số trên mẫu học '+money(run.train)+', khi kiểm tra cuốn chiếu '+money(run.validation)+', giữ giá gốc '+money(run.baseline)+' đ/kg.'+warning);
    const recall=' Khi giá thay đổi, nhận ra đúng '+(now[2]+now[3])+'/'+(picked.up+picked.down)+' lần.'+((picked.up+picked.down)&&!now[2]&&!now[3]?' Mọi lần đúng đều là phiên đứng giá.':'');
@@ -3471,6 +3473,17 @@ function pointStudy(a){
   }else{
    txt('point-method',a.name+' · Cách chọn năm 2025 · '+names[k]);
    txt('point-mark','Đúng hướng gồm tăng, đứng giá và giảm.');
+  }
+  if(crop==='pepper'&&n===1&&data.pepperDay?.areas?.[index]){
+   const day=data.pepperDay, test=day.areas[index], h=test.history, g=day.total;
+   const [issued,settled,changed,hits]=test.live;
+   const active=g.counts[0]+g.counts[1], sum=v=>v[0]+v[1];
+   const risk=test.up>.5?'tăng':test.up<.5?'giảm':'chưa rõ chiều';
+   const fresh=today()===data.origin&&data.fresh&&!data.backup;
+   const conditional=Math.max(test.up,1-test.up);
+   const context=fresh&&a.days[0].prob?.[3]>=5?' Thử nghiệm hai bước ước tính khả năng đổi giá '+pct(test.change)+'. Nếu giá đổi, '+(conditional<.6?'chưa rõ chiều tăng hay giảm.':'mô hình nghiêng về '+risk+' ('+pct(conditional)+').'):' Chưa dùng tín hiệu thử nghiệm để kết luận chiều giá cho ngày này.';
+   txt('point-mark',$('point-mark').textContent+' Đối chiếu riêng T+1 đến '+full(day.end)+' ở 3 tỉnh có '+active+' lượt đổi giá trong '+day.missDays+' ngày. Nếu giá đổi, mô hình cũ và mới nhận đúng '+sum(g.now)+'/'+active+' lượt. Nhận đúng tăng từ '+g.old[0]+' xuống '+g.now[0]+'/'+g.counts[0]+', đúng giảm từ '+g.old[1]+' lên '+g.now[1]+'/'+g.counts[1]+'. Tại '+a.name+', mô hình mới đúng '+sum(h.now)+'/'+sum(h.counts)+' lượt có biến động. Khi chấm riêng kịch bản ứng với chiều thực tế, sai số tại đây từ '+dec(h.scenario[0],1)+' xuống '+dec(h.scenario[1],1)+' đ/kg. Sai số giá trực tiếp vẫn là '+dec(h.mae[1],1)+' đ/kg.'+context+
+    (issued?' Đã ghi '+issued+' lần thử mới, chấm được '+settled+', đúng chiều '+hits+'/'+changed+' lượt đổi giá.':''));
   }
   html('point-grid',table(['Mô hình','Giá · đ/kg','Sai số · đ/kg','Đúng hướng','Đúng tăng','Đúng giảm'],rows,picked?0:k));
  }
@@ -3515,13 +3528,15 @@ function binaryUI(a,f,stale){
  $('odds-panel').hidden=false;
  const signedPrice=s.estimate??f.scenarios?.[s.call>0?1:0];
  const relative=pricePct(a.base,signedPrice), value=signedPrice!=null?money(signedPrice)+' đ/kg · '+priceMove(a.base,signedPrice):s.proxy?'Tham chiếu vùng · '+money(f.price)+' đ/kg':'Thiếu mẫu cùng chiều';
- const forecastText=label+(signedPrice!=null?' '+relative:'');
+ const forecastText=(s.proxy?'':'NẾU ')+label+(signedPrice!=null?' '+relative:'');
  html('primary-odds','<div class="'+(s.call>0?'rise':'fall')+'"><div><b>'+arrow(s.call)+' '+forecastText+'</b><strong class="amount">'+value+'</strong></div><span>'+strength+'</span></div>');
  const oldText=s.proxy?'Chưa có giá tại chỗ để tính phần trăm.':'Mô hình giá cũ · '+money(f.price)+' đ/kg ('+pricePct(a.base,f.price)+'). Mức trên là kịch bản theo hướng đã chọn.';
  txt('old-price',oldText);
- txt('odds-confidence',basis+'.'+(s.proxy?' '+notice:'')+warning);
+ const pastCalls=s.call>0?s.calls:s.n-s.calls, pastHits=s.call>0?s.upHit:s.correct-s.upHit;
+ const history=s.proxy?' '+notice:pastCalls?' Khi báo '+label.toLowerCase()+', đúng '+pastHits+'/'+pastCalls+' lần khi chạy lại lịch sử.':'';
+ txt('odds-confidence',basis+'.'+history+warning);
  txt('verdict',label);txt('lead','');txt('conditional-prices','');
- txt('byline',s.proxy?'':s.sparse?'* Ít báo giá đúng thứ này.':'Phần trăm thể hiện mức thay đổi so với giá gốc.');
+ txt('byline',s.proxy?'':s.sparse?'* Ít báo giá đúng thứ này.':'Phần trăm là mức thay đổi trong kịch bản. Chiều giá thực tế còn chưa chắc chắn.');
  message=['AgriPredict · Robusta · '+a.name,when+' · '+forecastText,value,basis,oldText,strength+'. '+notice+warning,'Chỉ tham khảo, không phải lệnh giao dịch.'].join('\n');
  const predicted=s.call>0?s.calls:s.n-s.calls, hits=s.call>0?s.upHit:s.correct-s.upHit;
  html('target',s.proxy?'<div class="label">Địa bàn cùng hướng</div><div class="value">'+s.votes+'/3</div><div class="muted">Ước tính liên vùng</div>':
