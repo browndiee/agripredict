@@ -1,40 +1,7 @@
-AgriPredict DL20261230 | Cà phê và hồ tiêu Đắk Lắk | Dự báo 7 ngày
-Cập nhật 2026-12-30T00:32:35+07:00
-30/12/2026 – 05/01/2027
-Giá gốc ngày 29/12/2026 · Cập nhật lúc 00:32 ngày 30/12/2026 (giờ Việt Nam)
-Mỗi dòng so với giá gốc, không so với hôm trước. Giá tính bằng đ/kg.
-Chưa có đủ báo giá mới cho ngày lập bản tin. Chỉ dùng để đối chiếu, tạm ẩn tỷ lệ giao dịch.
+AgriPredict · Đắk Lắk · Giá ngày 29/12/2026
 
 Cà phê Robusta · 74.600 đ/kg
-Ngày | Hướng | Giá theo hướng | Thay đổi | Giá cũ
-30/12 | TĂNG | 75.300 | +0,94% | 74.600
-31/12 | TĂNG | 75.500 | +1,21% | 74.600
-01/01 | GIẢM | 73.700 | -1,21% | 74.600
-02/01 * | GIẢM | 73.600 | -1,34% | 74.600
-03/01 * | TĂNG | 75.700 | +1,47% | 74.600
-04/01 | TĂNG | 75.800 | +1,61% | 74.600
-05/01 | TĂNG | 75.900 | +1,74% | 74.600
-Mỗi ngày chỉ có một hướng so với giá gốc. Giá theo hướng là trung vị lịch sử của các phiên cùng chiều. Phần trăm chỉ mức thay đổi so với giá gốc. Giá cũ là mức dự báo của mô hình giá ban đầu. Kỳ đã đến hạn khi lập bản tin không được chấm như dự báo trước.
-
-Người mua · Đối chiếu giá chào với đơn hàng đã cam kết. Chưa có cơ sở mua thêm để đón giá lên.
-Người bán · Kiểm tra giá thu mua sau phí và nhu cầu tiền mặt. Chưa có cơ sở giữ hàng chỉ để chờ giá lên.
-https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=7&view=forecast
-
 Hồ tiêu · 133.500 đ/kg
-Ngày | Tăng | Đứng giá | Giảm | Khoảng giá
-30/12 | 25,8% | 55,3% | 18,9% | 132.500–134.500
-31/12 | 33,6% | 38,3% | 28,1% | 131.500–135.500
-01/01 | 35,5% | 32,0% | 32,5% | 131.500–135.500
-02/01 * | 39,0% | 24,7% | 36,3% | —
-03/01 * | 42,2% | 22,4% | 35,4% | —
-04/01 | 41,2% | 21,2% | 37,6% | 131.500–135.500
-05/01 | 41,7% | 18,1% | 40,2% | 130.500–136.500
-Mô phỏng riêng cho lô 1 tấn đến 05/01 theo giá gốc. Khoảng P10–P90 là 130.654–136.251 đ/kg. Chờ bán có lợi trong 14/61 kịch bản, trung bình -1.170 đ/kg sau phí 1200 đ/kg. Chờ mua có lợi trong 24/61 kịch bản, trung bình -630 đ/kg sau phí 600 đ/kg. Kết quả thử nghiệm, chưa chứng minh được lợi ích ổn định.
 
-Người mua · Đối chiếu giá chào với đơn hàng đã cam kết. Chưa có cơ sở mua thêm để đón giá lên.
-Người bán · Kiểm tra giá thu mua sau phí và nhu cầu tiền mặt. Chưa có cơ sở giữ hàng chỉ để chờ giá lên.
-https://browndiee.github.io/agripredict/?crop=pepper&area=0&day=7&view=business&role=1&fee=1
-
-Dấu * chỉ ngày có dưới 5 mẫu cùng thứ. Dấu — cho biết chưa có khoảng giá đủ tin cậy. Tỷ lệ chia lô chỉ hiện ở kỳ gần nhất vượt kiểm định chi phí và rủi ro theo mức phí chuẩn.
-Bản tin phục vụ nghiên cứu. Hãy kiểm tra giá chào thực tế trước khi giao dịch.
-https://browndiee.github.io/agripredict/ban-tin.html
+Chỉ hiển thị giá đã công bố. Đang kiểm định độ chính xác của mô hình. Chưa phát tín hiệu giao dịch.
+https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=7&view=accuracy#kiem-tra-huong
