@@ -590,6 +590,30 @@ body.sequence-active #outlook{display:none}
 #dung-chieu summary{cursor:pointer;color:var(--green);padding:11px 0;font-weight:650}
 #dung-chieu details+details{border-top:1px solid var(--line)}
 @media(max-width:880px){#dung-chieu .head{align-items:stretch;flex-direction:column;gap:12px}#sel-crop{min-height:44px;width:100%}.focus-rates>div{min-width:0}#dung-chieu .focus-rates span{display:block}}
+#to-models{display:block;width:fit-content;font-weight:680;text-underline-offset:4px;color:var(--green);padding:10px 0}
+#mo-hinh{scroll-margin-top:16px;font-variant-numeric:tabular-nums}
+#mo-hinh .head{align-items:center}
+#mo-hinh p{line-height:1.52;margin:7px 0 12px}
+.mr-box{display:grid;grid-template-columns:1.13fr 1fr;gap:22px;margin:12px 0 18px}
+.mr-main{background:var(--deep);color:white;border-radius:20px;padding:21px 24px}
+#mo-hinh .mr-main p{font-size:.88rem;color:#d7e6df;margin:4px 0 16px}
+.mr-pair{display:flex;justify-content:space-between;gap:12px;font-size:.96rem;align-items:baseline}
+.mr-track{height:9px;background:#ffffff29;border-radius:9px;overflow:hidden;margin:7px 0 18px}
+.mr-track:last-child{margin-bottom:0}
+.mr-track i{display:block;height:100%;border-radius:inherit;background:#a6d7e4}
+.mr-track:nth-child(4) i{background:var(--lime)}
+.mr-track:last-child i{background:#ffbc83}
+.mr-note{padding:20px 22px;background:var(--wash);border-radius:20px}
+.mr-note h3{font-size:1.15rem;margin:0;line-height:1.35}
+#mo-hinh summary{cursor:pointer;color:var(--green);font-weight:650;padding:11px 0}
+#mo-hinh details+details{border-top:1px solid var(--line)}
+.mr-controls{display:flex;align-items:center;gap:12px;margin:7px 0 12px}
+#mr-ranking .mr-pair{padding:10px 6px;border-bottom:1px solid var(--line)}
+#mr-ranking b{white-space:nowrap}
+#mr-ranking .mr-pair:first-child{background:var(--wash);color:var(--green)}
+@media(max-width:800px){.mr-box{grid-template-columns:minmax(0,1fr);gap:12px}.mr-main,.mr-note{padding:17px}
+ #mo-hinh .head,.mr-controls{align-items:stretch;flex-direction:column;gap:6px}
+ #mr-crop,#mr-sort{width:100%;min-height:44px}.mr-pair{font-size:.87rem;gap:6px}}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -612,8 +636,8 @@ body.sequence-active #outlook{display:none}
 <div class="outlook-links"><a href="#bieu-do" id="to-chart" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 4 6-9"/></svg>Xem biểu đồ</a><button id="to-tonight" hidden>Xem giá dự đoán sáng mai theo London</button></div></div>
 <div id="harvest" hidden>
  <canvas id="crop-art" width="460" height="380" aria-hidden="true"></canvas>
- <button type="button" id="spin" aria-label="Xoay mô hình 3D" title="Xoay mô hình 3D">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 6 6v7l6 3 6-3V6zM6 6l6 3 6-3M12 9v7M3 12c-4 4 1 8 9 8s13-4 9-8M10 17l3 3-3 3"/></svg>
+ <button type="button" id="spin" aria-label="Tạm dừng xoay 3D" title="Tạm dừng xoay 3D">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
  </button>
 </div>
 </div>
@@ -959,6 +983,7 @@ body.sequence-active #outlook{display:none}
    <option value="7">Trước 7 ngày · T+7</option>
   </select>
  </div>
+ <a id="to-models" href="#mo-hinh" hidden>So sánh 13 phương pháp dự báo 7 ngày ↓</a>
  <a id="to-selective" href="#dung-chieu" hidden>Đúng chiều tăng giảm và hiệu quả sau phí ↓</a>
  <a id="to-focus" href="#tin-hieu" hidden>Kiểm tra tín hiệu khó ở lần thử trước ↓</a>
  <a id="to-walk" href="#cuon-chieu" hidden>Vì sao đúng 40% ở Đắk Lắk ngày 22–29/12/2026? Xem kiểm định 6 tháng ↓</a>
@@ -996,6 +1021,27 @@ body.sequence-active #outlook{display:none}
   <p class="fine">Chênh lệch = thực tế trừ dự báo. Cột cam phía trên vạch ngang cho biết giá thực tế cao hơn dự báo, cột tím phía dưới cho biết giá thấp hơn. Sai số % lấy độ lệch tuyệt đối chia cho giá thực tế. Lệch TB là trung bình độ lệch tuyệt đối, tính bằng đ/kg.</p>
   <p class="fine">Mỗi ngày chỉ tính một lần. Mặc định dùng kỳ ngắn nhất đã lưu trước ngày đích. Tuần tính từ thứ Hai đến Chủ nhật. Hướng thực tế so với giá gốc của bản dự báo. Ngày không chấm được hướng vẫn tính sai số giá. Khoảng trống trên biểu đồ là ngày chưa có cặp giá đối chiếu.</p>
  </div>
+</section>
+<section id="mo-hinh" aria-labelledby="mr-title" hidden>
+ <div class="head"><div><h2 id="mr-title">So sánh mô hình dự báo 7 ngày</h2><p class="sub" id="mr-dates"></p></div>
+  <select id="mr-crop" aria-label="Mặt hàng dự báo 7 ngày"><option value="coffee">Cà phê Robusta</option><option value="pepper">Hồ tiêu</option></select>
+ </div>
+ <div class="mr-box">
+  <div class="mr-main"><b>Sai số tuyệt đối trung bình · đ/kg</b><p>Thanh ngắn hơn là tốt hơn</p><div id="mr-bars"></div></div>
+  <div class="mr-note"><h3 id="mr-heading"></h3><p id="mr-result"></p>
+   <p class="fine">Mỗi cặp dự báo và giá thực tế có trọng số như nhau. Kết quả của nhóm mô hình 7 ngày được đánh giá riêng với bảng xác suất từng ngày.</p>
+  </div>
+ </div>
+ <details id="mr-all"><summary>Xem đủ 13 phương pháp</summary>
+  <div class="mr-controls"><label for="mr-sort">Xếp theo</label><select id="mr-sort"><option>Sai số tuyệt đối · MAE</option><option>Sai số bình phương · RMSE</option><option>Sai số phần trăm · MAPE</option><option>Đúng hướng giá</option></select></div>
+  <div id="mr-ranking" aria-live="polite"></div>
+  <p class="fine">MAE là sai số tuyệt đối trung bình. RMSE là căn bậc hai của trung bình bình phương sai số, phạt nặng hơn khi dự báo lệch nhiều. MAPE chia sai số tuyệt đối cho giá thực tế rồi lấy trung bình. Cả ba càng thấp càng tốt.</p>
+  <p class="fine">Đúng hướng so sánh tăng, đứng hoặc giảm của giá dự báo với giá thực tế so với cùng giá gốc. Tính cả ngày đứng giá. Tỷ lệ đúng của phương án giữ nguyên chính là tỷ lệ giá đứng sau 7 ngày.</p>
+ </details>
+ <details><summary>Dữ liệu và kiểm tra hệ thống</summary>
+  <p id="mr-count"></p><p id="mr-deep"></p>
+  <p>Phương án mới dùng những giai đoạn riêng để chọn thị trường, học trọng số và hiệu chỉnh khoảng giá. Kiểm định trên 25% cuối chuỗi, học lại theo từng khối thời gian và chỉ dùng kết quả đã công bố trước khối đó. Đây là đánh giá hồi cứu trên dữ liệu từng được phân tích. Chưa dùng kết quả này để tự thay mô hình tư vấn.</p>
+ </details>
 </section>
 <section id="dung-chieu" hidden aria-labelledby="sel-title">
  <div class="head">
@@ -1178,7 +1224,7 @@ const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, t
 const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
 let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,0), data, timer;
 const VIEWS=['forecast','hybrid','business','sequence','accuracy','london','trade','guide'];
-const reviewHashes=['#doi-chieu','#cuon-chieu','#tin-hieu','#dung-chieu'];
+const reviewHashes=['#doi-chieu','#cuon-chieu','#tin-hieu','#dung-chieu','#mo-hinh'];
 let view=location.hash==='#london'?'london':reviewHashes.includes(location.hash)?'accuracy':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
 const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
 const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
@@ -1248,6 +1294,7 @@ $('review-weeks').onclick=e=>{
  if(innerWidth<=900)$('doi-chieu').scrollIntoView?.({behavior:'instant'});
 };
 function showReview(name,area,query){
+ showModelReview();
  showSelective();
  showFocus();
  showRolling(name);
@@ -1395,6 +1442,29 @@ function drawReview(rows){
  plot.onpointermove=e=>{if(drag?.id===e.pointerId)inspect(point(e),false)};
  plot.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;inspect(point(e),false);shareReview()}};
  plot.onpointercancel=()=>{if(drag)inspect(drag.start,false);drag=null};
+}
+function showModelReview(){
+ const study=data.review7,s=study?.[crop];
+ $('mo-hinh').hidden=$('to-models').hidden=!s;
+ if(!s)return;
+ const labels=['Giữ nguyên giá','ARIMA (1,0,0)','Giá nội địa','Nội địa và tỷ giá','Tất cả thị trường','Ridge','Random Forest','LightGBM','XGBoost','Trung bình đơn giản','Kết hợp hiện tại','Stacking','Kết hợp tách giai đoạn'];
+ const score=s.scores,mae=i=>score[i][0],ids=[0,10,12],limit=Math.max(1,...ids.map(mae));
+ $('mr-crop').value=crop;
+ $('mr-crop').onchange=()=>{$($('mr-crop').value).click();$('mo-hinh').scrollIntoView?.({behavior:'instant'})};
+ txt('mr-dates',money(s.n)+' cặp · ngày gốc '+full(s.start)+' – '+full(s.end)+' · Đắk Lắk, Đắk Nông và Gia Lai');
+ html('mr-bars',ids.map(i=>'<div class="mr-pair"><span>'+labels[i]+'</span><b>'+money(mae(i))+'</b></div><div class="mr-track"><i style="width:'+100*mae(i)/limit+'%"></i></div>').join(''));
+ const diff=mae(10)-mae(0),change=mae(12)-mae(10);
+ txt('mr-heading',diff>0?'Giữ nguyên giá có sai số thấp hơn':'Mô hình kết hợp hiện tại có sai số thấp hơn');
+ txt('mr-result','So với giữ nguyên giá, mô hình kết hợp hiện tại lệch '+(diff>0?'nhiều hơn ':'ít hơn ')+money(Math.abs(diff))+' đ/kg. Tách giai đoạn học làm sai số '+(change>0?'tăng ':'giảm ')+money(Math.abs(change))+' đ/kg so với mô hình kết hợp hiện tại.');
+ txt('mr-count','Bản kiểm tra với giá đến '+full(study.origin)+' gồm cả hai mặt hàng. Đã đối chiếu '+money(study.pairs)+' cặp xác suất lịch sử, '+money(study.lots)+' lô mô phỏng và '+study.outlook+' dự báo từ 1 đến 7 ngày. Có '+study.settled+' dự báo giá và '+study.graded+' dự báo xác suất đã phát hành có giá thực tế để chấm.');
+ txt('mr-deep','Đã kiểm tra tổng trọng số LSTM, GRU, XGBoost trên '+study.adaptive+' dòng, phân phối của '+study.sequence+' dự báo chuỗi và '+study.hybrid+' dự báo kết hợp. Các phép kiểm tra tính toán này chưa xác nhận độ chính xác tương lai.');
+ function rank(){
+  const k=$('mr-sort').selectedIndex;
+  const sorted=labels.map((label,i)=>[label,score[i][k]]).sort((a,b)=>(k===3?-1:1)*(a[1]-b[1]));
+  html('mr-ranking',sorted.map(([label,v],i)=>'<div class="mr-pair"><span>'+(i+1)+'. '+label+'</span><b>'+(k<2?dec(v,1)+' đ/kg':dec(v,2)+'%')+'</b></div>').join(''));
+ }
+ $('mr-sort').onchange=rank;
+ rank();
 }
 function showSelective(){
  const s=data.selective?.[crop],coffee=crop==='coffee';
@@ -2937,7 +3007,7 @@ function cropRenderer(canvas){
   }
   ctx.restore();
  }
- return function frame(coffee,progress,angle){
+ return function frame(coffee,t){
   if(kind!==coffee){
    kind=coffee;model=cropMesh(coffee);points=new Float32Array(model.vertices.length/9*6);
   }
@@ -2947,17 +3017,17 @@ function cropRenderer(canvas){
    layer.width=canvas.width=width;layer.height=canvas.height=Math.round(width*380/460);
    pixels=off.createImageData(width,canvas.height);depth=new Float32Array(width*canvas.height);
   }
-  const t=1-(1-progress)**3,bounce=sin(PI*progress),accent=coffee?'#ffbd54':'#ff799a';
+  const angle=2*PI*t,bounce=sin(2*angle),accent=coffee?'#ffbd54':'#ff799a';
   const scale=canvas.width/460;
   ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,460,381);
   halo(230,180,177,'#1bfaaf36');halo(156,142,130,accent+'40');halo(314,228,139,'#6884ff76');
   ctx.save();ctx.translate(230,340);ctx.scale(1,.14);halo(0,0,142,'#051222a6');ctx.restore();
   ctx.save();ctx.translate(230,185);
-  ctx.strokeStyle='#d9ffdf46';ctx.lineWidth=1;ctx.setLineDash([1.2,6.1]);ctx.lineDashOffset=180*t;
+  ctx.strokeStyle='#d9ffdf46';ctx.lineWidth=1;ctx.setLineDash([1.2,6.1]);ctx.lineDashOffset=7.3*12*t;
   ctx.beginPath();ctx.arc(0,0,158,0,2*PI);ctx.stroke();ctx.restore();
   for(let i=0;i<62;i++){
-   const a=i*2.4+t*(i%3+1)*.47,radius=124+(i*29%79)+10*bounce;
-   const x=230+cos(a)*radius,y=184+sin(a)*radius*.84,r=1.1+sin(i+t*9)*.72;
+   const a=i*2.4+angle+.13*sin(i+angle),radius=124+(i*29%79)+5*bounce;
+   const x=230+cos(a)*radius,y=184+sin(a)*radius*.84,r=1.1+sin(i+angle*3)*.72;
    const c=['#6bffe5',accent,'#bfb5ff'][i%3];
    if(i%6===0)halo(x,y,10,c+'88');
    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fill();
@@ -2968,7 +3038,7 @@ function cropRenderer(canvas){
    orbit(front,t,accent,.55,187,5.94);
   };
   rings(false);
-  project(angle*(1-t)+.14*sin(2*PI*progress),-.24*bounce,1+.04*bounce,12*bounce);
+  project(angle,-.12*sin(angle),1+.012*bounce,5*bounce);
   paint();ctx.drawImage(layer,0,0,460,380);
   rings(true);
  };
@@ -2980,59 +3050,65 @@ function harvestMotion(){
  const frame=cropRenderer(canvas);
  if(!frame)return ()=>{};
  const preference=window.matchMedia?.('(prefers-reduced-motion: reduce)');
- let enabled=true,visible=true,host,key='',pending=0,playing=false,failed=false,enter=0;
+ const period=24000;
+ let enabled=true,visible=true,host,key='',pending=0,paused=false,failed=false,phase=0,last=null;
  try{enabled=localStorage.getItem('agri-motion')!=='off'}catch{}
- function stop(){cancelAnimationFrame(pending);pending=0;playing=false}
+ function stop(){cancelAnimationFrame(pending);pending=0;last=null}
  function controls(){
   const active=enabled&&!preference?.matches;
   document.body.classList.toggle('fx-on',active);
   priceMotion.sync();
   toggle.hidden=!host||!!preference?.matches;
   toggle.setAttribute('aria-checked',String(active));spin.hidden=!active;
+  spin.title=paused?'Tiếp tục xoay 3D':'Tạm dừng xoay 3D';
+  spin.setAttribute('aria-label',spin.title);
+  spin.querySelector('path').setAttribute('d',paused?'M7 4v16l13-8z':'M6 5h4v14H6zM14 5h4v14h-4z');
   return active;
  }
- function draw(t,angle){
-  try{frame(crop==='coffee',t,angle)}
+ function draw(t){
+  try{frame(crop==='coffee',t)}
   catch{
    failed=true;stop();art.hidden=toggle.hidden=true;host?.classList.remove('has-art');
    document.body.classList.remove('fx-on');
   }
  }
- function play(angle){
+ function step(time){
+  pending=0;
+  if(failed||!host||!visible||document.hidden||paused||!enabled||preference?.matches){last=null;return}
+  if(last===null||time-last>=1000/25){
+   if(last!==null)phase=(phase+(time-last)/period)%1;
+   last=time;
+   draw(phase);
+  }
+  if(!failed)pending=requestAnimationFrame(step);
+ }
+ function sync(){
   stop();
-  if(failed||!host||document.hidden)return;
-  if(!visible){if(angle)enter=angle;return}
-  enter=0;
-  if(!controls()||!angle){draw(1,0);return}
-  let first,last=-Infinity;
-  const step=time=>{
-   first??=time;
-   const t=Math.min(1,(time-first)/1750);
-   if(time-last>=32||t===1){draw(t,angle);last=time}
-   if(t<1&&!failed)pending=requestAnimationFrame(step);
-   else playing=false;
-  };
-  playing=true;pending=requestAnimationFrame(step);
+  if(failed||!host||!visible||document.hidden)return;
+  if(!enabled||preference?.matches)draw(0);
+  else if(paused)draw(phase);
+  else pending=requestAnimationFrame(step);
  }
  toggle.onclick=()=>{
   enabled=!enabled;
   try{localStorage.setItem('agri-motion',enabled?'on':'off')}catch{}
-  controls();play(-1.25);
+  paused=false;controls();sync();
  };
- spin.onclick=()=>play(-2*Math.PI);
- preference?.addEventListener?.('change',()=>{controls();play(0)});
- document.addEventListener('visibilitychange',()=>play(0));
+ spin.onclick=()=>{paused=!paused;controls();sync()};
+ preference?.addEventListener?.('change',()=>{controls();sync()});
+ document.addEventListener('visibilitychange',sync);
  if(window.IntersectionObserver)new IntersectionObserver(entries=>{
   const now=entries[entries.length-1].isIntersecting;
-  if(visible!==now){visible=now;play(enter)}
+  if(visible!==now){visible=now;sync()}
  }).observe(art);
- if(window.ResizeObserver)new ResizeObserver(()=>{if(!playing)play(0)}).observe(art);
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(!pending)sync()}).observe(art);
  return ()=>{
   if(failed)return;
   const next=view==='hybrid'?(!$('tu-chon').hidden?$('blend-outlook'):null):view==='sequence'?null:$('outlook');
   const nextKey=[crop,index,view==='hybrid'?hybridH:n].join('/');
   const changed=next!==host||key!==nextKey;
-  if(next!==host){
+  const moved=next!==host;
+  if(moved){
    stop();host?.classList.remove('has-art','fx-reveal');host=next;
    art.hidden=!host;
    if(host){host.appendChild(art);host.classList.add('has-art')}
@@ -3040,7 +3116,7 @@ function harvestMotion(){
   controls();
   if(host){
    host.classList.toggle('fx-reveal',changed);
-   if(changed)play(key&&key.startsWith(crop+'/') ? -.86 : -2.35);
+   if(moved||!key.startsWith(crop+'/'))sync();
   }
   key=nextKey;
  };
@@ -3111,7 +3187,8 @@ function render(){
  const eligible=!!lot&&lot[6]&&lot[7]&&!low&&!stale;
  html('advice',!lot?'<p class="tile">Thiếu dữ liệu để mô phỏng chia lô.</p>':
  '<div class="space"><span class="flag '+(eligible?'':'amber')+'">'+(eligible?'Đạt sàng lọc':stale?'Chỉ đối chiếu lịch sử':'Chưa đủ căn cứ giao dịch')+'</span></div>'+
- line('Chi phí chờ',money(lot[0])+' đ/kg')+
+ line(role?'Phí giữ hàng nếu mua ngay':'Phí giữ hàng nếu chờ bán',money(lot[0])+' đ/kg')+
+ (role?'<p class="fine">Trong mô phỏng chia lô này, mua ngay phát sinh phí lưu kho. Chờ mua tránh được phí đó. Bảng kiểm định chờ giao dịch dùng giả định khác, tính phí cho phần hoãn mua.</p>':'')+
  (eligible?line('Tỷ lệ '+mode+' ngày '+orig,pct(lot[1]))+line('Tỷ lệ '+mode+' ngày '+target,pct(1-lot[1])):'<p class="sub space">'+(f.missingLondon?'Tạm ẩn tỷ lệ vì chưa ghép được bản tin với phiên London.':'Tạm ẩn tỷ lệ vì chưa đủ dữ liệu mới hoặc chưa vượt các kiểm định sau chi phí và rủi ro.')+'</p>')+
  line('So với '+mode+' ngay',delta(lot[2])+' đ/kg')+
  '<p class="tile">Thử lại trên '+lot[5]+' lô trước đây, làm theo mô hình '+(lot[2]>0?'lợi hơn ':lot[2]<0?'thiệt hơn ':'bằng ')+mode+' ngay'+(lot[2]?' '+money(Math.abs(lot[2]))+' đ/kg sau chi phí, tức khoảng '+perTon(lot[2]):'')+'.'+(lot[3]!=null&&lot[4]!=null?lot[3]<=0&&lot[4]>=0?' Kết quả có thể từ '+money(lot[3])+' đến '+sign(lot[4])+money(lot[4])+' đ/kg, gồm cả mức 0, nên chưa chắc có lợi.':' Kết quả có thể từ '+sign(lot[3])+money(lot[3])+' đến '+sign(lot[4])+money(lot[4])+' đ/kg.':'')+'</p><p class="fine space">Mô phỏng nghiên cứu, chưa tính phí tách lô.</p>');
