@@ -614,6 +614,42 @@ body.sequence-active #outlook{display:none}
 @media(max-width:800px){.mr-box{grid-template-columns:minmax(0,1fr);gap:12px}.mr-main,.mr-note{padding:17px}
  #mo-hinh .head,.mr-controls{align-items:stretch;flex-direction:column;gap:6px}
  #mr-crop,#mr-sort{width:100%;min-height:44px}.mr-pair{font-size:.87rem;gap:6px}}
+body.binary #primary-odds{display:block}
+body.binary #primary-odds>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px}
+body.binary #primary-odds b{font-size:clamp(1.95rem,4vw,3rem);font-weight:800}
+body.binary #primary-odds span{border:1px solid currentColor;border-radius:20px;padding:4px 11px;font-size:.87rem}
+body.binary :is(#verdict,#lead,#conditional-prices,#chances,#focus-note,#calls,#method,#compare-link,#to-tonight){display:none!important}
+body.binary #quick-days small{display:block;font-size:1.1em;line-height:1.08}
+#huong,#kiem-tra-huong{scroll-margin-top:14px}
+body.binary #quick-days small{color:inherit;opacity:1;font-weight:800}
+body.binary #quick-days [aria-pressed=false] .k-rise{color:#91efba}
+body.binary #quick-days [aria-pressed=false] .k-fall{color:#ffbca4}
+#bi-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:15px 0}
+#bi-week button{padding:10px 2px;background:#f2f6f4;border:1px solid transparent;color:#34564e;border-radius:12px;min-width:0;font-weight:650}
+#bi-week button[aria-pressed=true]{background:#e9f5ed;box-shadow:inset 0 0 0 2px #1e6851}
+#bi-week svg{width:100%;height:114px;display:block;overflow:visible}
+#bi-week text{font-family:inherit;font-weight:700}
+#bi-week b,#bi-week small{display:block}
+.bi-up{color:#00664a}.bi-down{color:#a13e2d}
+#bi-trace{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#bi-trace a{font-weight:700;color:#116248}
+#bi-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:18px 0}
+#bi-flow li{background:#eff6f2;padding:14px;border-radius:12px;position:relative;font-size:.91rem;line-height:1.5}
+#bi-flow li:not(:last-child):after{content:'→';position:absolute;left:100%;top:42%;width:22px;text-align:center;color:#33675e}
+#bi-flow strong{display:block;margin-bottom:6px;color:#0b5341}
+#bi-flow li:last-child{background:#113e35;color:#e6f6ec}
+#bi-flow li:last-child strong{color:#cefa9f}
+#bi-results{margin:16px 0}#bi-check p{margin:9px 0}
+body.binary .week button .state{line-height:1.25}
+@media(max-width:670px){
+ #bi-week{gap:3px}#bi-week button{padding:7px 0;font-size:clamp(.64rem,2.8vw,.86rem);border-radius:8px}
+ #bi-week svg{height:100px}#bi-week small{font-size:.9em}
+ #bi-flow{grid-template-columns:1fr;gap:18px}
+ #bi-flow li{padding:10px 14px}#bi-flow strong{margin:0}
+ #bi-flow li:not(:last-child):after{content:'↓';top:100%;left:48%;line-height:18px}
+ body.binary #primary-odds>div{padding:10px 12px}
+ body.binary #primary-odds span{font-size:.75rem;padding:4px 8px}
+}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -650,8 +686,14 @@ body.sequence-active #outlook{display:none}
 <div id="status"></div>
 
 <div id="v-forecast" role="tabpanel" aria-labelledby="t-forecast">
+<section id="huong" hidden aria-labelledby="bi-heading">
+ <div class="head"><h2 id="bi-heading">Xu hướng Robusta · 7 ngày</h2><p class="sub" id="bi-base"></p></div>
+ <div id="bi-week" role="group" aria-label="Chọn ngày để xem hướng dự báo"></div>
+ <div id="bi-trace"><b id="bi-point"></b><a id="bi-open">Xem kết quả kiểm định →</a></div>
+ <p class="fine">Mũi tên chỉ hướng so với cùng giá gốc. Độ dài cột cho biết điểm phân loại cách ranh giới bao xa so với các lần kiểm tra trước. Cột dài không đảm bảo dự báo đúng và không biểu thị mức thay đổi giá.</p>
+</section>
 <a id="compare-link" hidden><b>Kiểm định dự báo tăng, giảm và đi ngang</b><span id="compare-action">So sánh 4 mô hình và hiệu quả sau phí →</span></a>
-<section id="tonight" hidden><div class="head"><h2>Giá cà phê sáng mai theo London</h2></div>
+<section id="tonight" hidden><p class="fine">Kịch bản riêng để thử tác động của London. Nhập tay không thay đổi hướng Robusta đã phát hành.</p><div class="head"><h2>Kịch bản riêng theo London</h2></div>
 <div><div id="ln-known"></div><p class="tile" id="ln-session"></p></div>
 <div id="ln-out" aria-live="polite"></div>
 <details id="ln-manual"><summary>Biết mức đổi của London tối nay? Nhập để tính sát hơn</summary><div class="ask">
@@ -694,6 +736,7 @@ body.sequence-active #outlook{display:none}
 </div>
 
 <div id="v-hybrid" role="tabpanel" aria-labelledby="t-hybrid" hidden>
+<div class="tile" id="lab-only" hidden>Những mô hình bên dưới chỉ để đối chiếu. Hướng Robusta chính thức hiển thị ở mục Dự báo.</div>
 <section id="tu-chon" hidden>
  <div class="head">
   <div><h2>Tự động kết hợp mô hình</h2><p class="sub" id="fu-title"></p></div>
@@ -972,6 +1015,22 @@ body.sequence-active #outlook{display:none}
 </details>
 </section></div>
 <div id="v-accuracy" role="tabpanel" aria-labelledby="t-accuracy" hidden>
+<section id="kiem-tra-huong" hidden aria-labelledby="bi-head">
+ <h2 id="bi-head">Kiểm định hướng Robusta</h2>
+ <p class="sub" id="bi-area"></p>
+ <ol id="bi-flow" aria-label="Sơ đồ học và kiểm định">
+  <li><strong>01 · Dữ liệu đã có</strong>Giá ba địa bàn, tỷ giá, Robusta London và Arabica. Chỉ ghép phiên London đã công bố.</li>
+  <li><strong>02 · Học từng kỳ</strong>Hồi quy logistic và mô hình cây học từ những lần đổi giá. Học lại mỗi tháng với kết quả đã biết trước tháng đó.</li>
+  <li><strong>03 · Chọn một hướng</strong>SVM học ranh giới trên các dự đoán cuốn chiếu 2024–2025. Điểm dương chọn tăng, âm chọn giảm.</li>
+  <li><strong>04 · Kiểm tra từ 2026</strong>Đối chiếu đúng ngày T+1 đến T+7. Ghi riêng phiên đứng giá và tính sai khi chấm toàn bộ.</li>
+ </ol>
+ <div id="bi-check"></div>
+ <div id="bi-results" class="scroll"></div>
+ <p class="fine">Cột cũ chọn xác suất cao hơn giữa tăng và giảm của mô hình ba lớp. So hai mô hình trên cùng những phiên có giá thật và phân biệt được hai hướng ở bản cũ. Các kỳ có thể chồng lấn. Kết quả hồi cứu đã được xem trong khi phát triển nên cần theo dõi thêm các bản phát hành mới.</p>
+ <h3 class="space">Đối chiếu ngày 29/12/2026 · Đắk Lắk</h3>
+ <div id="bi-errors" class="scroll"></div>
+ <p class="fine">Bản gốc chọn hướng từ xác suất đã lưu. Cột chạy lại là kết quả mô phỏng, không thay thế lịch sử đã phát hành. Cùng một ngày đích có thể khác hướng do giá gốc khác nhau.</p>
+</section>
 <section id="doi-chieu" aria-labelledby="review-title">
  <div class="head">
   <div><h2 id="review-title">Dự báo và giá thực tế từng ngày</h2><p class="sub" id="review-place"></p></div>
@@ -1183,7 +1242,7 @@ body.sequence-active #outlook{display:none}
 <div class="legend"><span><i class="bar"></i>Dự báo của trang</span><span><i class="bar base"></i>Giữ nguyên giá</span><span><i class="target"></i>Mốc 80%</span></div><div id="ac-plot"></div>
 <div class="ac-foot" id="ac-foot"></div><details><summary>Xem bảng số liệu</summary><div class="scroll" id="ac-table"></div><p class="fine" id="ac-note"></p></details><div id="ac-years"></div></section>
 <section id="checks"><div class="head"><div><h2>Dự báo so với giá thực tế</h2><p class="sub" id="ck-sub"></p></div><select id="ck-h" aria-label="Lọc theo kỳ dự báo"></select></div><div id="ck-body"></div></section>
-<section id="direction-audit" hidden><h2>Kiểm định hướng giá</h2><p class="sub">Phân tích hồi cứu của bảng chính có dùng lịch sử để chọn mô hình. Kết quả kiểm tra tách riêng theo thời gian nằm trong mục Lô hàng.</p>
+<section id="direction-audit" hidden><h2>Đối chứng cũ · hướng giá ba lớp</h2><p class="sub">Phân tích hồi cứu của mô hình ba lớp có dùng lịch sử để chọn mô hình. Kết quả kiểm tra tách riêng theo thời gian nằm trong mục Lô hàng.</p>
 <p class="sub" id="direction-dates"></p><div class="scroll" id="direction-results"></div>
 <p class="tile" id="point-note"></p><p class="fine space" id="direction-note"></p></section>
 <section><h2>Mô hình học máy khi thử lại</h2><div id="validation"></div></section>
@@ -1206,9 +1265,9 @@ body.sequence-active #outlook{display:none}
 
 <div id="v-guide" role="tabpanel" aria-labelledby="t-guide" hidden>
 <section><h2>Về nghiên cứu AgriPredict</h2><p class="space">Ứng dụng các mô hình học máy kết hợp trong dự báo biến động giá cà phê, hồ tiêu nhằm hỗ trợ ra quyết định kinh doanh tại Việt Nam.</p>
-<div class="tile"><h3>Giá đang là 75.000, khoảng giá là 73.000 đến 76.000. Vậy sẽ tăng hay giảm?</h3><p>Chỉ nhìn khoảng giá thì không biết được. Khoảng này nói giá có thể xuống tới đâu và lên tới đâu. Phía dưới rộng hơn chỉ có nghĩa là nếu giảm thì có thể giảm sâu hơn, không có nghĩa là dễ giảm hơn.</p><p>Hướng giá là câu trả lời riêng, nằm ở dòng chữ lớn đầu trang. Trang chỉ nêu tăng hoặc giảm khi có tín hiệu từng đoán đúng trong kiểm định. Những lúc còn lại, trang nói thẳng là chưa biết.</p></div>
+<div class="tile"><h3>Giá đang là 75.000, khoảng giá là 73.000 đến 76.000. Vậy sẽ tăng hay giảm?</h3><p>Chỉ nhìn khoảng giá thì không biết được. Khoảng này nói giá có thể xuống tới đâu và lên tới đâu. Phía dưới rộng hơn chỉ có nghĩa là nếu giảm thì có thể giảm sâu hơn, không có nghĩa là dễ giảm hơn.</p><p>Hướng giá là câu trả lời riêng, nằm ở dòng chữ lớn đầu trang. Robusta luôn có một hướng duy nhất cho mỗi kỳ. Tín hiệu yếu, vừa, mạnh tương ứng ba khoảng dưới 33, từ 33 đến 66 và từ 67 trong thang thứ hạng 0–100 của khoảng cách đến ranh giới phân loại. Đây không phải xác suất. Khi điểm bằng 0, ưu tiên hướng của hồi quy, rồi biến động gần nhất và cuối cùng là hướng thường gặp trong tập học. Các mô hình khác nằm trong các mục nghiên cứu.</p></div>
 <dl class="terms"><div><dt>Giá gần nhất</dt><dd>Giá thu mua trong bản tin mới nhất của Sở Công Thương Đắk Lắk. Đây là mốc để so sánh, không phải dự báo.</dd></div>
-<div><dt>Chưa biết giá sẽ tăng hay giảm</dt><dd>Không có tín hiệu nào đủ tin cậy cho hướng giá. Giá vẫn có thể thay đổi, câu này không có nghĩa là giá sẽ đứng yên.</dd></div>
+<div><dt>Tín hiệu London riêng hoặc hồ tiêu chưa rõ hướng</dt><dd>Không có tín hiệu nào đủ tin cậy cho hướng giá. Giá vẫn có thể thay đổi, câu này không có nghĩa là giá sẽ đứng yên.</dd></div>
 <div><dt>Nghiêng về tăng hoặc giảm</dt><dd>Chỉ dùng cho cà phê, ở bản tin ngay ngày hôm sau, khi giá London đã đổi mà bản tin chưa kịp phản ánh. Mức tính ra phải khác giá gần nhất trên 0,6%.</dd></div>
 <div><dt>T+1 đến T+7</dt><dd>Số ngày tính từ ngày giá gần nhất, kể cả cuối tuần. T+4 là 4 ngày sau.</dd></div>
 <div><dt>Khoảng giá có thể xảy ra</dt><dd>Được đặt để chứa khoảng 8 trong 10 lần giá thật. Khoảng càng rộng thì càng khó đoán. Khoảng giá không cho biết hướng.</dd></div>
@@ -1224,7 +1283,7 @@ const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, t
 const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
 let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,0), data, timer;
 const VIEWS=['forecast','hybrid','business','sequence','accuracy','london','trade','guide'];
-const reviewHashes=['#doi-chieu','#cuon-chieu','#tin-hieu','#dung-chieu','#mo-hinh'];
+const reviewHashes=['#kiem-tra-huong','#doi-chieu','#cuon-chieu','#tin-hieu','#dung-chieu','#mo-hinh'];
 let view=location.hash==='#london'?'london':reviewHashes.includes(location.hash)?'accuracy':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
 const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
 const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
@@ -1708,6 +1767,8 @@ function priceDetail(q,local){
    (q.was==null?'':stat('So với phiên trước',change?sign(change)+money(change)+' đ/kg':'Không đổi',change>0?'up':change<0?'down':'flat'));
  }
  const when='T+'+q.k+' · '+short(q.d);
+ if(q.bi)return stat(when,arrow(q.bi.call)+' '+word(q.bi.call),q.bi.call>0?'up':'down')+
+  stat(q.bi.proxy?'Liên vùng':'Độ mạnh',q.bi.proxy?q.bi.votes+'/3 vùng':band(q.bi.rank));
  if(!local)return stat('Ước tính liên vùng · '+when,money(q.v)+' đ/kg','estimate');
  const text=q.r?q.r.map(money).join(' – '):weekend(q.d)?'Ngày nghỉ':'Chưa có khoảng';
  const mark=q.c?stat('Nghiêng về '+way(q.c),money(q.v),'call '+(q.c>0?'up':'down')):'';
@@ -1719,12 +1780,12 @@ function draw(){
  const history=a.history.filter(([d])=>Date.parse(d)>start-(period||14)*day);
  const prev=(focus?history.slice(-1):history).map(([d,v],i,list)=>({d,v,was:list[i-1]?.[1]}));
  const future=a.days.map((f,i)=>({
-  d:f.date,k:i+1,v:f.price,c:call(a,f),pair:local?f.scenarios:null,
+  d:f.date,k:i+1,v:f.price,c:binaryRows(index)?0:call(a,f),bi:binaryRows(index)?.[i],pair:local&&!binaryRows(index)?f.scenarios:null,
   r:local&&f.test?.[0]!=null?[f.test[0],f.test[1]]:null
  }));
  const all=[...prev,...future],pick=future[n-1],branches=future.some(q=>q.pair);
  $('period').hidden=!local;
- txt('chart-heading',focus?'Giá 7 ngày tới':'Giá đã qua và 7 ngày tới');
+ txt('chart-heading',binaryRows(index)?'Giá tham chiếu và khoảng dao động':focus?'Giá 7 ngày tới':'Giá đã qua và 7 ngày tới');
  txt('chart-place',(crop==='coffee'?'Cà phê Robusta':'Hồ tiêu')+' · '+a.name+' · đ/kg');
  const key=(color,title)=>'<span><i class="'+color+'"></i>'+title+'</span>';
  html('trace-key',!local?key('future estimate','Ước tính liên vùng'):
@@ -3129,6 +3190,85 @@ $('quick-days').onclick=e=>{
  n=+b.dataset.quick;render();
  $('quick-days').querySelector('[aria-pressed=true]').focus({preventScroll:true});
 };
+const word=k=>k>0?'TĂNG':'GIẢM', arrow=k=>k>0?'↗':'↘', band=r=>r<33?'Yếu':r<67?'Vừa':'Mạnh';
+function binaryRows(i){
+ if(crop!=='coffee'||!data.binary)return null;
+ const rows=data.binary.rows;
+ if(rows[i])return rows[i];
+ return rows[0].map((r,h)=>{
+  const a=rows.map(g=>g[h]), call=Math.sign(a.reduce((s,v)=>s+v.call,0));
+  return {call,proxy:true,rank:Math.round(a.filter(v=>v.call===call).reduce((s,v)=>s+v.rank,0)/3),
+    votes:a.filter(v=>v.call===call).length,issued:r.issued};
+ });
+}
+function binaryUI(a,f,stale){
+ const rows=binaryRows(index),enabled=!!rows;
+ $('to-chart').href=enabled?'#huong':'#bieu-do';
+ document.body.classList.toggle('binary',enabled);
+ $('lab-only').hidden=!enabled;
+ if(enabled&&$('tonight').parentElement!==$('v-london'))$('v-london').prepend($('tonight'));
+ $('huong').hidden=!enabled;
+ $('kiem-tra-huong').hidden=!enabled;
+ $('t-hybrid').textContent=enabled?'Mô hình thử nghiệm':'Xu hướng ngày & tuần';
+ $('t-sequence').textContent=enabled?'Nghiên cứu chuỗi':'Chuỗi 2 tháng';
+ $('t-trade').textContent=enabled?'Chi phí & lô hàng':'Theo tuần và mua bán';
+ if(!rows)return;
+ const s=rows[n-1], label=word(s.call), when='T+'+n+' · '+full(f.date), reference=full(data.origin);
+ const strength=s.proxy?'Liên vùng · '+s.votes+'/3 vùng':'Tín hiệu '+band(s.rank).toLowerCase();
+ const notice=s.proxy?'Theo đa số Đắk Lắk, Đắk Nông và Gia Lai. Chưa có kiểm định tại chỗ.':
+  'Đúng '+s.correct+'/'+s.n+' phiên khi kiểm tra lại ('+pct(s.correct/s.n)+').';
+ const basis=s.proxy?'Theo vùng ngày '+reference:'So với '+money(a.base)+' đ/kg ngày '+reference;
+ const warning=(stale?' Dữ liệu chưa mới.':'')+(f.prob?.[3]<5||weekend(f.date)?' Ít báo giá cùng thứ.':'')+
+  (s.issued>=f.date?' Bản tính cùng ngày hoặc muộn hơn, không chấm như dự báo trước.':'');
+ txt('outlook-date','Xu hướng '+when);
+ $('odds-panel').hidden=false;
+ html('primary-odds','<div class="'+(s.call>0?'rise':'fall')+'"><b>'+arrow(s.call)+' '+label+'</b><span>'+strength+'</span></div>');
+ txt('odds-confidence',basis+'. '+notice+warning);
+ txt('verdict',label);
+ txt('lead','');txt('conditional-prices','');
+ txt('byline','Điểm phân loại không phải xác suất hay lệnh giao dịch.');
+ message=['AgriPredict · Robusta · '+a.name,when+' · '+label,basis,strength+'. '+notice+warning,'Chỉ tham khảo, không phải lệnh giao dịch.'].join('\n');
+ const predicted=s.call>0?s.calls:s.n-s.calls, hits=s.call>0?s.upHit:s.correct-s.upHit;
+ html('target',s.proxy?'<div class="label">Địa bàn cùng hướng</div><div class="value">'+s.votes+'/3</div><div class="muted">Ước tính liên vùng</div>':
+  '<div class="label">Khi mô hình báo '+label+' · T+'+n+'</div><div class="value">'+hits+'/'+predicted+'</div><div class="muted">Số lần đúng trên số lần báo hướng này trong kiểm định.</div>');
+ txt('bi-base',a.name+' · '+basis);
+ html('bi-week',rows.map((r,j)=>{
+  const positive=r.call>0,color=positive?'#087758':'#b14232',height=44*r.rank/100,y=positive?55-height:59;
+  return '<button type="button" data-bi="'+(j+1)+'" aria-pressed="'+(n===j+1)+'" aria-label="'+full(a.days[j].date)+' '+word(r.call)+'">'+short(a.days[j].date)+
+   '<svg viewBox="0 0 34 114" aria-hidden="true"><path d="M0 57H34" stroke="#a8bcb3" stroke-dasharray="3 2"/><rect x="10" y="'+y+'" width="14" height="'+height+'" rx="4" fill="'+color+'" opacity=".8"/><path d="M10 0 L17 -6 L24 0" transform="translate(0 '+(positive?y-2:y+height+2)+') scale(1 '+(positive?1:-1)+')" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/></svg>'+
+   '<b class="'+(positive?'bi-up':'bi-down')+'">'+word(r.call)+'</b><small>'+(r.proxy?r.votes+'/3':band(r.rank))+'</small></button>';
+ }).join(''));
+ txt('bi-point',when+' · '+label+' · '+strength);
+ $('bi-open').href='?crop=coffee&area='+index+'&day='+n+'&view=accuracy#kiem-tra-huong';
+ html('comparisons',table(['Địa bàn','Hướng','Tín hiệu','Đúng khi thử lại'],data.coffee.areas.map((v,i)=>{
+  const row=binaryRows(i)[n-1];return ['<button data-region="'+i+'">'+v.name+'</button>',arrow(row.call)+' '+word(row.call),
+  row.proxy?'Liên vùng':band(row.rank),row.proxy?'Chưa kiểm định':pct(row.correct/row.n)];
+ }),index));
+ html('read','<div><h3>'+label+' · '+when+'</h3><p>'+notice+warning+'</p></div><div><h3>Cách hiểu</h3><p>Hướng so với ngày gốc, không so với hôm trước. Mức độ tín hiệu cho biết điểm phân loại cách ranh giới bao xa.</p></div><div><h3>Rủi ro</h3><p>Đối chiếu giá chào và phí thực tế. Khoảng giá trên biểu đồ chỉ là mức tham chiếu.</p></div>');
+ txt('bi-area',a.name+' · '+when+' · '+(s.proxy?'Tham chiếu liên vùng':'Nhãn dùng để học đến '+full(s.last)));
+ if(s.proxy){
+  txt('bi-check','Không gán kết quả kiểm định của vùng khác cho '+a.name+'.');
+  html('bi-results','');
+ }else{
+  const m=s.n-s.flat, down=m-s.up;
+  const balanced=(s.upHit/s.up+(s.correct-s.upHit)/down)/2;
+  html('bi-check','<p><b>T+'+n+' · Đúng '+s.correct+'/'+s.n+' ('+pct(s.correct/s.n)+')</b> trên toàn bộ phiên, gồm '+s.flat+' lần đứng giá. Chỉ tính khi có biến động, đúng '+s.correct+'/'+m+' ('+pct(s.correct/m)+').</p>'+
+   '<p>Nhận ra '+s.upHit+'/'+s.up+' lần tăng và '+(s.correct-s.upHit)+'/'+down+' lần giảm. Mô hình đã chọn tăng '+s.calls+' lần, giảm '+(s.n-s.calls)+' lần. Nếu luôn báo giảm, đúng '+down+'/'+s.n+' lần. Tỷ lệ đúng cân bằng giữa hai hướng là '+pct(balanced)+'.</p>'+
+   '<p class="tile">Theo dõi sau phát hành · '+(s.live[0]?'Đúng '+s.live[1]+'/'+s.live[0]+' lần, có '+s.live[2]+' ngày đứng giá.':'Chưa có dự báo phát trước ngày đích đã đến hạn và có giá thực.')+'</p>'+
+   '<p><b>Thử sau phí · '+s.lots+' lô không chồng lấn</b> · Chênh lệch bình quân so với giao dịch ngay, đ/kg. Nông dân '+delta(s.net[0])+', đại lý '+delta(s.net[1])+', doanh nghiệp xuất khẩu '+delta(s.net[2])+'.</p>'+
+   '<p class="fine">Giả sử chờ bán khi báo tăng, chờ mua khi báo giảm. Phí trì hoãn một tuần lần lượt 600, 850 và 1.050 đ/kg, quy đổi theo số ngày. Không dùng tín hiệu này để tự động đặt lệnh.</p>');
+  html('bi-results',table(['Kỳ','Cặp chung','Cũ','Mới','Đúng khi giá đổi'],rows.map((r,j)=>['T+'+(j+1),r.paired[0],pct(r.paired[1]/r.paired[0]),pct(r.paired[2]/r.paired[0]),pct(r.correct/(r.n-r.flat))]),n-1));
+ }
+ html('bi-errors',data.binary.errors.length?table(['Ngày gốc','Giá gốc','Thực tế','Bản gốc','Chạy lại'],data.binary.errors.map(([date,base,actual,k,u,d,replay])=>{
+  const tag=v=>word(v)+(v===Math.sign(actual-base)?' · Đúng':' · Sai');
+  return [short(date),money(base),money(actual)+' · '+word(actual-base),tag(k),tag(replay)];
+ })):'Chưa có bản đối chiếu.');
+}
+$('bi-week').onclick=e=>{
+ const b=e.target.closest('[data-bi]');if(!b)return;
+ n=+b.dataset.bi;render();$('bi-week').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
+
 function render(){
  showView();
  const name=crop==='coffee'?'Cà phê Robusta':'Hồ tiêu', group=data[crop],a=group.areas[index], f=a.days[n-1], w=a.weeks[0], local=a.base!=null;
@@ -3143,7 +3283,7 @@ function render(){
  txt('title','Giá '+name.toLowerCase()+' '+region);
  document.body.dataset.crop=crop;
  $('quick-days').hidden=false;
- html('quick-days',a.days.map((d,i)=>'<button type="button" data-quick="'+(i+1)+'" aria-label="Dự báo ngày '+full(d.date)+'" aria-pressed="'+(n===i+1)+'">'+short(d.date)+'</button>').join(''));
+ html('quick-days',a.days.map((d,i)=>'<button type="button" data-quick="'+(i+1)+'" aria-label="Dự báo ngày '+full(d.date)+'" aria-pressed="'+(n===i+1)+'">'+short(d.date)+(binaryRows(index)?'<small class="'+(binaryRows(index)[i].call>0?'k-rise':'k-fall')+'">'+arrow(binaryRows(index)[i].call)+'</small>':'')+'</button>').join(''));
  showChances(a,f,name,stale);
  renderDeal();
  showSequence(a);
@@ -3161,6 +3301,10 @@ function render(){
  const past=a.history.slice(-6), start=past[0], moved=past.length===6?a.base-start[1]:null;
  html('weekly',moved==null?'<div class="label">Đã qua · 5 phiên gần nhất</div><div class="value">Chưa đủ giá</div>':'<div class="label">Đã qua · 5 phiên gần nhất</div><div class="value">'+(moved?(moved>0?'Đã tăng ':'Đã giảm ')+money(Math.abs(moved)):'Không đổi')+'</div><div class="muted">Từ '+money(start[1])+' ngày '+short(start[0])+'. Đây không phải dự báo cho những ngày tới.</div>');
  html('days',a.days.map((d,i)=>{
+  if(binaryRows(index)){
+   const row=binaryRows(index)[i];
+   return '<button data-day="'+(i+1)+'" aria-pressed="'+(i+1===n)+'"><span class="mini-day">'+short(d.date)+' '+arrow(row.call)+'</span><span class="day">'+short(d.date)+'</span><b>'+word(row.call)+'</b><span class="state">'+(row.proxy?'Liên vùng':band(row.rank))+'</span></button>';
+  }
   const s=span(d), shut=local&&!s&&weekend(d.date), k=call(a,d), main=!local?money(d.price):s?s.replace(' – ',' –<br> '):shut?'Nghỉ':'Chưa có khoảng';
   const note=!local?'Ước tính':k?(k>0?'▲':'▼')+' Nghiêng về '+way(k):shut?'Không có bản tin':d.prob?'↑ '+pct(oddsOf(d.prob)[0])+' · ↓ '+pct(oddsOf(d.prob)[2]):'Chưa rõ hướng';
   const mini='<span class="mini-day"><small>T+'+(i+1)+'</small>'+short(d.date)+'</span>';
@@ -3199,6 +3343,7 @@ function render(){
   line('Đúng ba lớp trên toàn bộ mẫu thử, kể cả giai đoạn phát triển',pct(s[1]))+line('Đoán theo tần suất quá khứ',pct(s[2]))+
   '<p class="fine space">'+name+' T+'+n+', '+s[0]+' ngày thử. '+(s[5]>0?'Xác suất của mô hình tốt hơn tần suất quá khứ ở mức tin cậy 95%.':s[6]<0?'Xác suất của mô hình kém hơn tần suất quá khứ.':'Chưa đủ bằng chứng mô hình đoán hướng giá tốt hơn tần suất quá khứ.')+'</p>');
  if(local)drawErrors(a);
+ binaryUI(a,f,stale||old);
  const q=new URLSearchParams({crop,area:index,day:n,role,fee,contract:contractIndex,view});
  if(view==='forecast'&&local&&$('period').value!=='14')q.set('period',$('period').value);
  $('to-review').href='?'+new URLSearchParams({crop,area:index,view:'accuracy'})+'#doi-chieu';
@@ -3214,10 +3359,10 @@ function render(){
  const motionAnchor=view==='hybrid'&&location.hash==='#hai-huong'&&!$('hai-huong').hidden;
  const testAnchor=view==='hybrid'&&location.hash==='#kiem-dinh'&&!$('kiem-dinh').hidden;
  const fusionAnchor=view==='hybrid'&&location.hash==='#tu-chon'&&!$('tu-chon').hidden;
- const chartAnchor=view==='forecast'&&location.hash==='#bieu-do';
+ const chartAnchor=view==='forecast'&&(location.hash==='#bieu-do'||(binaryRows(index)&&location.hash==='#huong'));
  $('to-chart').hidden=false;
  const reviewAnchor=view==='accuracy'&&reviewHashes.includes(location.hash);
- history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':chartAnchor?'#bieu-do':reviewAnchor?location.hash:''));
+ history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':chartAnchor?location.hash:reviewAnchor?location.hash:''));
  if(refitAnchor)refitLink();
  updateArt();
 }
@@ -3257,11 +3402,12 @@ function tidy(){
 async function start(){
  try{
  const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('unavailable');
- data=await r.json();tidy();$('ln-phase').value=londonNow().state==='open'?'open':'closed';if(!n)n=data.coffee.areas[0].days.findIndex(f=>!weekend(f.date))+1;html('area',data.coffee.areas.map(a=>'<option>'+a.name+'</option>').join(''));for(const k of ['app','controls','figures'])$(k).hidden=false;render()
+ data=await r.json();tidy();$('ln-phase').value=londonNow().state==='open'?'open':'closed';if(!n)n=binaryRows(index)?7:data.coffee.areas[0].days.findIndex(f=>!weekend(f.date))+1;html('area',data.coffee.areas.map(a=>'<option>'+a.name+'</option>').join(''));for(const k of ['app','controls','figures'])$(k).hidden=false;render()
  if(openRefit&&view==='sequence'&&data[crop].refit)$('refit').scrollIntoView?.();
  if(openMotion&&view==='hybrid'&&!$('hai-huong').hidden)$('hai-huong').scrollIntoView?.();
  if(openTests&&view==='hybrid'&&!$('kiem-dinh').hidden)$('kiem-dinh').scrollIntoView?.();
  if(openFusion&&view==='hybrid'&&!$('tu-chon').hidden)$('tu-chon').scrollIntoView?.();
+ if(view==='forecast'&&location.hash==='#huong'&&binaryRows(index))$('huong').scrollIntoView?.({behavior:'instant'});
  if(view==='forecast'&&location.hash==='#bieu-do')$('bieu-do').scrollIntoView?.({behavior:'instant'});
  if(view==='accuracy'&&reviewHashes.includes(location.hash)){
   $('views').scrollLeft=$('t-accuracy').offsetLeft-$('views').clientWidth/2+$('t-accuracy').offsetWidth/2;
