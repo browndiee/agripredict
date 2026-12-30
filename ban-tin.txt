@@ -3,5 +3,5 @@ AgriPredict · Đắk Lắk · Giá ngày 29/12/2026
 Cà phê Robusta · 74.600 đ/kg
 Hồ tiêu · 133.500 đ/kg
 
-Chỉ hiển thị giá đã công bố. Đang kiểm định độ chính xác của mô hình. Chưa phát tín hiệu giao dịch.
-https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=7&view=accuracy#kiem-tra-huong
+Bản tin gồm giá đã công bố. Xem dự báo 7 ngày và kết quả kiểm định trên website.
+https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=7&view=forecast
