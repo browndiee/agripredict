@@ -533,6 +533,45 @@ body.sequence-active #outlook{display:none}
  .walk-caption b{font-size:1rem}
  .walk-stat b{font-size:.89rem}
 }
+#to-focus{display:block;width:fit-content;padding:5px 0;color:var(--green);font-weight:670;text-underline-offset:4px}
+#focus-note{margin:16px 0;padding:16px 20px;border-left:4px solid var(--green);background:var(--wash);border-radius:0 15px 15px 0}
+#focus-note a{color:var(--green);font-weight:660;text-underline-offset:4px}
+#focus-note p,#tin-hieu p{line-height:1.5;margin:6px 0 12px}
+#tin-hieu{scroll-margin-top:16px;font-variant-numeric:tabular-nums}
+#tin-hieu .head{align-items:center}
+#tin-hieu .sub{margin-bottom:0}
+.focus-grid{display:grid;grid-template-columns:1.06fr 1fr;gap:22px;margin-top:16px}
+.focus-read,.focus-econ{min-width:0;padding:22px 24px;border-radius:20px;border:1px solid var(--line)}
+.focus-read{background:var(--deep);color:white;border-color:var(--deep)}
+.focus-kicker{font-size:.81rem;font-weight:650;text-transform:uppercase;color:var(--lime);letter-spacing:.045em;line-height:1.5}
+.focus-rates{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 8px}
+.focus-rates strong{display:block;font-size:clamp(1.5rem,3vw,2.35rem);font-weight:680;line-height:1.3;letter-spacing:-.03em;color:#fff}
+.focus-rates>div:last-child strong{color:var(--lime)}
+.focus-rates span{font-size:.9rem;color:#d0e4de}
+.focus-rates>span{font-size:1.35rem}
+#focus-sample,#focus-legend,#focus-ci{color:#d6e8df;font-size:.9rem}
+.focus-strip{display:flex;background:#ffffff2b;height:11px;border-radius:12px;overflow:hidden;margin:20px 0 10px}
+#focus-ok{background:var(--lime)}#focus-bad{background:#ffa890}
+#tin-hieu #focus-diagnosis{border-top:1px solid #ffffff30;margin:16px 0 10px;padding-top:15px}
+#tin-hieu #focus-ci,#tin-hieu #focus-range,#tin-hieu #focus-live{margin-bottom:0}
+#tin-hieu h3{font-size:1.2rem;margin:0}
+.focus-choices{display:flex;gap:8px;flex-wrap:wrap}
+.focus-choices select{min-width:0;min-height:44px;flex:auto;font-size:.9rem}
+.focus-money{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;border-top:1px solid var(--line);padding:9px 0;line-height:1.35}
+.focus-money b{white-space:nowrap}
+.focus-money .gain{color:var(--green)}.focus-money .loss{color:#a63926}
+.focus-main{background:var(--wash);border-radius:10px;border:0;font-weight:650;margin:0 -9px;padding:12px 9px}
+#tin-hieu summary{padding:10px 0;color:var(--green);font-weight:650;cursor:pointer}
+@media(max-width:880px){
+ .focus-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .focus-read,.focus-econ{padding:18px}
+ .focus-rates strong{font-size:clamp(1.35rem,7.4vw,2.1rem)}
+ #tin-hieu .head{align-items:stretch;flex-direction:column;gap:12px}
+ #focus-crop{min-height:44px;width:100%}
+ .focus-rates{gap:5px}
+ .focus-money{font-size:.93rem}
+ .focus-rates span{font-size:.83rem}
+}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -595,6 +634,10 @@ body.sequence-active #outlook{display:none}
  <p class="tile" id="plot-note"></p>
  <a id="to-review" href="?view=accuracy#doi-chieu">So sánh dự báo với giá thực tế <span aria-hidden="true">→</span></a>
 </section>
+<aside id="focus-note" hidden aria-live="polite">
+ <b id="focus-hint"></b><p id="focus-signal"></p>
+ <a id="focus-more" href="?view=accuracy#tin-hieu">Xem kết quả kiểm định và chi phí →</a>
+</aside>
 <section id="chances"><div class="head"><h2>Xác suất tăng, đứng giá và giảm</h2><p class="sub" id="cropTitle"></p></div>
 <p class="sub">Mỗi dòng so với giá gốc. Chọn ngày để xem chi tiết. Hai cột cuối là mức giá giả định nếu giá đi theo chiều đó.</p>
 <div class="scroll" id="forecasts"></div><p class="fine" id="fine"></p></section>
@@ -898,6 +941,7 @@ body.sequence-active #outlook{display:none}
    <option value="7">Trước 7 ngày · T+7</option>
   </select>
  </div>
+ <a id="to-focus" href="#tin-hieu" hidden>Kiểm tra tín hiệu khó và hiệu quả sau phí ↓</a>
  <a id="to-walk" href="#cuon-chieu" hidden>Vì sao đúng 40% ở Đắk Lắk ngày 22–29/12/2026? Xem kiểm định 6 tháng ↓</a>
  <p id="review-empty" class="tile" hidden></p>
  <div id="review-content" hidden>
@@ -933,6 +977,47 @@ body.sequence-active #outlook{display:none}
   <p class="fine">Chênh lệch = thực tế trừ dự báo. Cột cam phía trên vạch ngang cho biết giá thực tế cao hơn dự báo, cột tím phía dưới cho biết giá thấp hơn. Sai số % lấy độ lệch tuyệt đối chia cho giá thực tế. Lệch TB là trung bình độ lệch tuyệt đối, tính bằng đ/kg.</p>
   <p class="fine">Mỗi ngày chỉ tính một lần. Mặc định dùng kỳ ngắn nhất đã lưu trước ngày đích. Tuần tính từ thứ Hai đến Chủ nhật. Hướng thực tế so với giá gốc của bản dự báo. Ngày không chấm được hướng vẫn tính sai số giá. Khoảng trống trên biểu đồ là ngày chưa có cặp giá đối chiếu.</p>
  </div>
+</section>
+<section id="tin-hieu" aria-labelledby="focus-title" hidden>
+ <div class="head">
+  <div><h2 id="focus-title">Kiểm tra tín hiệu khó</h2><p id="focus-dates" class="sub"></p></div>
+  <select id="focus-crop" aria-label="Chọn mặt hàng kiểm định"><option value="coffee">Cà phê Robusta</option><option value="pepper">Hồ tiêu</option></select>
+ </div>
+ <div class="focus-grid">
+  <div class="focus-read">
+   <div class="focus-kicker">Đúng xu hướng · kiểm định hồi cứu</div>
+   <div class="focus-rates"><div><span>Mô hình gốc</span><strong id="focus-old"></strong></div><span aria-hidden="true">→</span><div><span>Thử nghiệm</span><strong id="focus-new"></strong></div></div>
+   <p id="focus-sample"></p>
+   <div class="focus-strip" aria-hidden="true"><i id="focus-ok"></i><i id="focus-bad"></i></div>
+   <p id="focus-legend"></p>
+   <p id="focus-diagnosis"></p>
+   <p id="focus-ci"></p>
+  </div>
+  <div class="focus-econ">
+   <h3>Chờ hay chốt ngay?</h3>
+   <p class="fine">Mô phỏng lợi ích bình quân sau phí so với chốt ngay, tính bằng đ/kg.</p>
+   <div class="focus-choices">
+    <select id="focus-role" aria-label="Vai trò khi mô phỏng"><option>Nông dân bán</option><option>Đại lý mua</option><option>Nhà xuất khẩu mua</option></select>
+    <select id="focus-fee" aria-label="Mức phí khi mô phỏng"><option>50% phí</option><option selected>Phí chuẩn</option><option>150% phí</option></select>
+   </div>
+   <div aria-live="polite">
+    <p class="fine" id="focus-cost"></p>
+    <div class="focus-money"><span>Chốt ngay</span><b>0</b></div>
+    <div class="focus-money"><span>Luôn chờ</span><b id="focus-always"></b></div>
+    <div class="focus-money"><span>Theo xác suất gốc</span><b id="focus-incumbent"></b></div>
+    <div class="focus-money focus-main"><span>Thử nghiệm có lọc</span><b id="focus-net"></b></div>
+    <p id="focus-action"></p><p id="focus-range" class="fine"></p>
+   </div>
+  </div>
+ </div>
+ <div class="walk-forward"><b>Đối chiếu sau khi phát hành</b><p id="focus-live"></p></div>
+ <details><summary>Hai bước dự báo, cách chấm và giả định chi phí</summary>
+  <p id="focus-model"></p><p id="focus-alert"></p>
+  <p>Hai bước ước tính khả năng giá đổi rồi mới xét chiều tăng hay giảm nếu giá đổi. Để chấm đủ mẫu, chọn hướng có xác suất cao nhất trong ba hướng. Phần có lọc giữ các dự báo có chênh lệch từ 5 điểm phần trăm giữa hai xác suất cao nhất. Điểm Brier càng thấp càng tốt.</p>
+  <p>Chọn mô hình trên kết quả đã công bố trước 01/07/2026. Mỗi tháng chỉ học các giá đích đã có trước đầu tháng. Đối chiếu đúng ngày đích, không điền ngày thiếu. Mỗi cặp địa bàn, ngày gốc và kỳ có trọng số như nhau. Các khoảng 95% lấy mẫu lại theo khối 10 ngày gốc, 3.000 lần.</p>
+  <p>Chi phí giả định tăng theo số ngày chờ. Mỗi chiến lược chỉ chờ khi lợi ích kỳ vọng vượt phí. Bản thử nghiệm có thêm bộ lọc 5 điểm phần trăm. Nếu không chờ thì chốt ngay. Mỗi địa bàn và kỳ được mô phỏng riêng bằng các lô không chồng thời gian. Lấy trung bình trên tất cả lô, kể cả khi chốt ngay. Chưa tính chi phí khác hay ràng buộc hợp đồng.</p>
+  <p>Kết quả hồi cứu được dùng để nghiên cứu. Dự báo chính và tư vấn vẫn giữ nguyên cho đến khi có thêm bằng chứng từ các lần phát hành mới.</p>
+ </details>
 </section>
 <section id="cuon-chieu" aria-labelledby="walk-title" hidden>
  <div class="head">
@@ -1024,7 +1109,7 @@ const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, t
 const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
 let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,0), data, timer;
 const VIEWS=['forecast','hybrid','business','sequence','accuracy','london','trade','guide'];
-const reviewHashes=['#doi-chieu','#cuon-chieu'];
+const reviewHashes=['#doi-chieu','#cuon-chieu','#tin-hieu'];
 let view=location.hash==='#london'?'london':reviewHashes.includes(location.hash)?'accuracy':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
 const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
 const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
@@ -1094,6 +1179,7 @@ $('review-weeks').onclick=e=>{
  if(innerWidth<=900)$('doi-chieu').scrollIntoView?.({behavior:'instant'});
 };
 function showReview(name,area,query){
+ showFocus();
  showRolling(name);
  const h=+$('review-h').value,all=dailyPairs(area,h,reviewState.byPrice);
  $('by-price').setAttribute('aria-pressed',reviewState.byPrice);
@@ -1239,6 +1325,86 @@ function drawReview(rows){
  plot.onpointermove=e=>{if(drag?.id===e.pointerId)inspect(point(e),false)};
  plot.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;inspect(point(e),false);shareReview()}};
  plot.onpointercancel=()=>{if(drag)inspect(drag.start,false);drag=null};
+}
+function showFocusNote(area,stale){
+ const s=data.focus?.[crop], coffee=crop==='coffee';
+ $('focus-note').hidden=!s;
+ if(!s)return;
+ const h=coffee?n:1, d=area.days[h-1], p=d.prob?.slice(0,3);
+ const entry=s.now.find(row=>row[0]===index&&row[1]===h);
+ const gap=v=>{const a=v.slice().sort((a,b)=>b-a);return +(a[0]-a[1]).toFixed(12)};
+ txt('focus-hint',coffee?'Robusta · độ tách biệt giữa các hướng T+'+h:'Hồ tiêu · khả năng đổi giá sau 1 ngày');
+ let message;
+ if(!p||area.base==null)message='Địa bàn này thiếu giá trực tiếp để kiểm tra. Kiểm định dưới đây gộp ba địa bàn có báo giá.';
+ else if(stale)message='Giá gốc ngày '+full(data.origin)+'. Đang chờ bản tin mới để đánh giá tín hiệu. Kết quả kiểm định vẫn có thể xem bên dưới.';
+ else if(coffee){
+  const diff=gap(p);
+  message='Hai xác suất dẫn đầu cách nhau '+dec(100*diff,2)+' điểm phần trăm. ';
+  if(diff>=.05)message+='Ngoài nhóm xác suất sát nhau.';
+  else if(!entry)message+='Chưa có dự báo thử nghiệm để xác nhận hướng.';
+  else {
+   const q=entry.slice(2,5), best=q.indexOf(Math.max(...q));
+   message+=gap(q)<.05?'Thử nghiệm cũng chưa phân biệt rõ hướng.':
+    'Thử nghiệm nghiêng về '+['giảm','đứng giá','tăng'][best]+' ('+pct(q[best])+'). Chỉ dùng để đối chiếu.';
+  }
+ }else{
+  const risk=entry?entry[5]+entry[7]:p[0]+p[2];
+  const up=risk>0?(entry?entry[7]:p[0])/risk:.5;
+  message=(entry?'Thăm dò':'Mô hình gốc')+' ước tính khả năng đổi giá '+pct(risk)+', đứng giá '+pct(1-risk)+'. ';
+  if(!entry)message+='Chưa có cảnh báo thử nghiệm mới.';
+  else if(risk<.5)message+='Chưa đạt ngưỡng cảnh báo biến động.';
+  else message+=Math.max(up,1-up)<.6?'Có khả năng đổi giá, chưa rõ chiều.':'Nếu giá đổi, thử nghiệm nghiêng về '+(up>.5?'tăng':'giảm')+'. Chỉ dùng để đối chiếu.';
+ }
+ txt('focus-signal',message);
+ $('focus-more').href='?'+new URLSearchParams({crop,area:index,day:h,view:'accuracy'})+'#tin-hieu';
+}
+function showFocus(){
+ const study=data.focus, s=study?.[crop];
+ $('tin-hieu').hidden=$('to-focus').hidden=!s;
+ if(!s)return;
+ const coffee=crop==='coffee', a=s.base, b=s.trial, total=s.pairs;
+ const rate=x=>dec(x*100,2)+'%', pp=x=>sign(x)+dec(100*x,2);
+ txt('focus-title',coffee?'Robusta khi xác suất sát nhau':'Hồ tiêu · dự báo trước một ngày');
+ txt('focus-dates',full(study.start)+' – '+full(study.end)+' · Đắk Lắk, Đắk Nông và Gia Lai');
+ $('focus-crop').value=crop;
+ $('focus-crop').onchange=()=>{
+  const key=$('focus-crop').value;
+  $(key).click();
+  $('tin-hieu').scrollIntoView?.({behavior:'instant'});
+ };
+ txt('focus-old',rate(a.correct/total));txt('focus-new',rate(b.correct/total));
+ txt('focus-sample',s.days+' ngày gốc · '+total+' cặp '+(coffee?'T+1 đến T+7 có hai xác suất cao nhất cách nhau dưới 5 điểm phần trăm.':'T+1, gồm '+s.moves+' lần đổi giá và '+(total-s.moves)+' lần đứng giá.'));
+ const good=coffee?b.hits:b.right, bad=coffee?b.calls-b.hits:b.alarms-b.right;
+ $('focus-ok').style.width=100*good/total+'%';$('focus-bad').style.width=100*bad/total+'%';
+ txt('focus-legend',coffee?'Sau lọc · '+good+' đúng · '+bad+' sai · '+(total-b.calls)+' chưa rõ hướng':
+  'Thử nghiệm · '+good+' đúng chiều · '+bad+' báo tăng hoặc giảm nhưng sai · '+(total-b.alarms)+' dự báo đứng giá');
+ txt('focus-diagnosis',coffee?
+  'Trên cùng '+total+' cặp, số lần đúng tăng từ '+a.correct+' lên '+b.correct+'. Nếu chỉ nêu hướng khi hai xác suất dẫn đầu cách nhau ít nhất 5 điểm phần trăm, thử nghiệm đúng '+b.hits+'/'+b.calls+' lần ('+rate(b.hits/b.calls)+').':
+  'Mô hình gốc luôn chọn đứng giá. Trong '+b.alarms+' lần báo đổi giá, thử nghiệm đúng chiều '+b.right+' lần, ngược chiều '+(b.detected-b.right)+' lần và báo nhầm '+(b.alarms-b.detected)+' lần khi giá đứng. Vẫn bỏ sót '+(s.moves-b.detected)+'/'+s.moves+' biến động.');
+ txt('focus-ci','Khoảng 95% cho thay đổi tỷ lệ đúng trên toàn nhóm từ '+pp(s.hitCI[0])+' đến '+pp(s.hitCI[1])+' điểm phần trăm. Chưa đủ bằng chứng để thay mô hình chính.');
+ txt('focus-model',(coffee?'Thử nghiệm dùng ExtraTrees.':'Thử nghiệm dùng mô hình tăng cường độ dốc. Điểm trung bình theo ba lớp tăng từ '+rate(a.balanced)+' lên '+rate(b.balanced)+'.')+' Brier từ '+dec(a.brier,4)+' thành '+dec(b.brier,4)+'.');
+ $('focus-alert').hidden=coffee;
+ if(!coffee){
+  const [sent,detected,calls,yes]=s.alert;
+  txt('focus-alert','Thăm dò thêm sau khi xem kết quả. Một cách báo riêng gộp xác suất tăng và giảm. Với ngưỡng 50%, phát hiện '+detected+' biến động trong '+sent+' cảnh báo. Khi yêu cầu xác suất một chiều đạt 60% nếu giá đổi, đúng '+yes+'/'+calls+' lần. Cảnh báo này được theo dõi riêng, chưa dùng trong mô phỏng phí.');
+ }
+ const [sent,done,oldHits,hits]=s.live;
+ txt('focus-live',!sent?'Chờ bản tin mới đủ điều kiện. Chỉ lưu dự báo lần đầu, tách riêng khỏi kết quả hồi cứu.':
+  'Đã lưu '+sent+' cặp. '+(done?'Đã đối chiếu '+done+' cặp. Mô hình gốc đúng '+rate(oldHits/done)+', thử nghiệm đúng '+rate(hits/done)+'.':'Chưa có giá đúng ngày đích để chấm.'));
+ function economics(){
+  const role=$('focus-role').selectedIndex, fee=$('focus-fee').selectedIndex;
+  const [always,baseN,baseWin,base,wait,win,net,raw,lo,hi]=s.costs[role][fee];
+  const cost=(coffee?[600,850,1050]:[1200,600,950])[role]*[.5,1,1.5][fee];
+  const v=x=>sign(x)+dec(x,2);
+  txt('focus-cost',s.lots+' lô · '+money(cost)+' đ/kg cho 7 ngày, tính theo số ngày chờ.');
+  for(const [key,value] of [['always',always],['incumbent',base],['net',net]]){
+   const el=$('focus-'+key);el.textContent=v(value);el.className=value>0?'gain':value<0?'loss':'';
+  }
+  txt('focus-action','Thử nghiệm chờ '+(role?'mua ':'bán ')+wait+' lô, có lợi ở '+win+' lô. '+(baseN?'Mô hình gốc chờ '+baseN+' lô, có lợi ở '+baseWin+' lô.':'Mô hình gốc chốt ngay tất cả các lô.'));
+  txt('focus-range','Bỏ bộ lọc, thử nghiệm đạt '+v(raw)+' đ/kg. Với bộ lọc, khoảng 95% cho chênh lệch so với mô hình gốc từ '+v(lo)+' đến '+v(hi)+' đ/kg.');
+ }
+ $('focus-role').onchange=$('focus-fee').onchange=economics;
+ economics();
 }
 function showRolling(name){
  const study=data.rolling, s=study?.[crop];
@@ -1856,6 +2022,13 @@ function probabilityText(a,f){
  const p=oddsOf(f.prob);
  if(!p)return 'Chưa đủ dữ liệu tính xác suất tại '+a.name+'.';
  if(f.prob[3]<5)return 'Ngày này ít có bản tin để đối chiếu.';
+ if(crop==='pepper'&&f===a.days[0]){
+  const move=p[0]+p[2];
+  return 'Xác suất đổi giá '+pct(move)+' (tăng hoặc giảm), đứng giá '+pct(p[1])+'.'+
+   (move>0&&Math.max(p[0],p[2])/move<.6?' Chưa phân biệt rõ chiều tăng và giảm.':'');
+ }
+ const sorted=f.prob.slice(0,3).sort((a,b)=>b-a);
+ if(crop==='coffee'&&+(sorted[0]-sorted[1]).toFixed(12)<.05)return 'Xác suất sát nhau, hai hướng dẫn đầu chỉ cách nhau '+dec(100*(sorted[0]-sorted[1]),2)+' điểm phần trăm. Chưa rõ hướng.';
  const diff=100*(p[0]-p[2]);
  if(p[1]>p[0]&&p[1]>p[2])return 'Đứng giá có xác suất cao nhất, ở mức '+pct(p[1])+'.';
  if(Math.abs(diff)<.05)return 'Xác suất tăng và giảm bằng nhau sau khi làm tròn.';
@@ -2776,6 +2949,7 @@ function render(){
  const name=crop==='coffee'?'Cà phê Robusta':'Hồ tiêu', group=data[crop],a=group.areas[index], f=a.days[n-1], w=a.weeks[0], local=a.base!=null;
  showLondon(a);
  const old=data.origin<expected(), stale=!data.fresh||today()!==data.origin||data.backup, off=weekend(f.date);
+ showFocusNote(a,stale||old);
  const role=$('role').selectedIndex, fee=$('fees').selectedIndex, mode=role===0?'bán':'mua';
  const region=a.name, target=short(f.date), orig=short(data.origin);
  const change=local?f.price-a.base:null;
