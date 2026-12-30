@@ -572,6 +572,24 @@ body.sequence-active #outlook{display:none}
  .focus-money{font-size:.93rem}
  .focus-rates span{font-size:.83rem}
 }
+#to-selective{display:block;padding:6px 0;color:var(--green);text-underline-offset:4px;font-weight:670;width:fit-content}
+#dung-chieu{scroll-margin-top:16px;font-variant-numeric:tabular-nums}
+#dung-chieu .head{align-items:center}
+#dung-chieu p{line-height:1.52;margin:7px 0 11px}
+#dung-chieu .sub,#dung-chieu #sel-live,#dung-chieu #sel-diff,#dung-chieu #sel-quality{margin-bottom:0}
+#dung-chieu h3{font-size:1.12rem;margin:0}
+#dung-chieu .focus-read h3{color:white;border-top:1px solid #ffffff36;margin-top:15px;padding-top:15px}
+#sel-count,#sel-quality{color:#d5e5df;font-size:.9rem}
+#sel-bar{display:flex;height:12px;border-radius:12px;margin:13px 0 10px;background:#ffffff24;overflow:hidden}
+#sel-labels{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:.88rem}
+#sel-labels span{display:flex;align-items:center;gap:6px}
+#sel-labels span:before{display:inline-block;content:"";width:9px;height:9px;border-radius:50%}
+#sel-bar i:first-child,#sel-labels span:first-child:before{background:var(--lime)}
+#sel-bar i:nth-child(2),#sel-labels span:nth-child(2):before{background:#ff9e86}
+#sel-bar i:last-child,#sel-labels span:last-child:before{background:#a0c5de}
+#dung-chieu summary{cursor:pointer;color:var(--green);padding:11px 0;font-weight:650}
+#dung-chieu details+details{border-top:1px solid var(--line)}
+@media(max-width:880px){#dung-chieu .head{align-items:stretch;flex-direction:column;gap:12px}#sel-crop{min-height:44px;width:100%}.focus-rates>div{min-width:0}#dung-chieu .focus-rates span{display:block}}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -636,7 +654,7 @@ body.sequence-active #outlook{display:none}
 </section>
 <aside id="focus-note" hidden aria-live="polite">
  <b id="focus-hint"></b><p id="focus-signal"></p>
- <a id="focus-more" href="?view=accuracy#tin-hieu">Xem kết quả kiểm định và chi phí →</a>
+ <a id="focus-more" href="?view=accuracy#dung-chieu">Xem tỷ lệ đúng chiều và hiệu quả sau phí →</a>
 </aside>
 <section id="chances"><div class="head"><h2>Xác suất tăng, đứng giá và giảm</h2><p class="sub" id="cropTitle"></p></div>
 <p class="sub">Mỗi dòng so với giá gốc. Chọn ngày để xem chi tiết. Hai cột cuối là mức giá giả định nếu giá đi theo chiều đó.</p>
@@ -941,7 +959,8 @@ body.sequence-active #outlook{display:none}
    <option value="7">Trước 7 ngày · T+7</option>
   </select>
  </div>
- <a id="to-focus" href="#tin-hieu" hidden>Kiểm tra tín hiệu khó và hiệu quả sau phí ↓</a>
+ <a id="to-selective" href="#dung-chieu" hidden>Đúng chiều tăng giảm và hiệu quả sau phí ↓</a>
+ <a id="to-focus" href="#tin-hieu" hidden>Kiểm tra tín hiệu khó ở lần thử trước ↓</a>
  <a id="to-walk" href="#cuon-chieu" hidden>Vì sao đúng 40% ở Đắk Lắk ngày 22–29/12/2026? Xem kiểm định 6 tháng ↓</a>
  <p id="review-empty" class="tile" hidden></p>
  <div id="review-content" hidden>
@@ -977,6 +996,56 @@ body.sequence-active #outlook{display:none}
   <p class="fine">Chênh lệch = thực tế trừ dự báo. Cột cam phía trên vạch ngang cho biết giá thực tế cao hơn dự báo, cột tím phía dưới cho biết giá thấp hơn. Sai số % lấy độ lệch tuyệt đối chia cho giá thực tế. Lệch TB là trung bình độ lệch tuyệt đối, tính bằng đ/kg.</p>
   <p class="fine">Mỗi ngày chỉ tính một lần. Mặc định dùng kỳ ngắn nhất đã lưu trước ngày đích. Tuần tính từ thứ Hai đến Chủ nhật. Hướng thực tế so với giá gốc của bản dự báo. Ngày không chấm được hướng vẫn tính sai số giá. Khoảng trống trên biểu đồ là ngày chưa có cặp giá đối chiếu.</p>
  </div>
+</section>
+<section id="dung-chieu" hidden aria-labelledby="sel-title">
+ <div class="head">
+  <div><h2 id="sel-title">Đúng chiều tăng giảm</h2><p id="sel-scope" class="sub"></p></div>
+  <select id="sel-crop" aria-label="Mặt hàng cần đối chiếu"><option value="coffee">Cà phê Robusta</option><option value="pepper">Hồ tiêu</option></select>
+ </div>
+ <div class="focus-grid">
+  <div class="focus-read">
+   <div class="focus-kicker">Khi giá thực sự thay đổi</div>
+   <div class="focus-rates">
+    <div><span>Thử nghiệm trước</span><strong id="sel-prev"></strong></div><span aria-hidden="true">→</span>
+    <div><span>Học lại mỗi tháng</span><strong id="sel-hit"></strong></div>
+   </div>
+   <p id="sel-count"></p>
+   <h3>Trong các lần nêu hướng</h3>
+   <div id="sel-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div id="sel-labels"></div>
+   <p id="sel-coverage"></p>
+   <p id="sel-quality"></p>
+  </div>
+  <div class="focus-econ">
+   <h3>Hiệu quả sau phí</h3>
+   <p class="fine">Bình quân mỗi lô so với chốt ngay · đ/kg</p>
+   <div class="focus-choices">
+    <select id="sel-role" aria-label="Vai trò trong kiểm định"><option>Nông dân bán</option><option>Đại lý mua</option><option>Nhà xuất khẩu mua</option></select>
+    <select id="sel-fee" aria-label="Phí chờ giao dịch"><option>50% phí</option><option selected>Phí chuẩn</option><option>150% phí</option></select>
+   </div>
+   <div aria-live="polite">
+    <p class="fine" id="sel-cost"></p>
+    <div class="focus-money"><span>Chốt ngay</span><b>0</b></div>
+    <div class="focus-money"><span>Luôn chờ toàn bộ</span><b id="sel-wait"></b></div>
+    <div class="focus-money"><span>Thử nghiệm trước</span><b id="sel-base"></b></div>
+    <div class="focus-money"><span>Quy tắc cố định</span><b id="sel-frozen"></b></div>
+    <div class="focus-money focus-main"><span>Điều chỉnh từng tháng</span><b id="sel-month"></b></div>
+    <p id="sel-lots"></p><p class="fine" id="sel-diff"></p>
+   </div>
+  </div>
+ </div>
+ <div class="walk-forward"><b>Đối chiếu dự báo mới</b><p id="sel-live"></p></div>
+ <details><summary>Đọc tỷ lệ đúng và độ tin cậy</summary>
+  <p id="sel-locked"></p><p id="sel-ci"></p>
+  <p>Khi chấm chiều trên các ngày giá đổi, so xác suất tăng với xác suất giảm ở tất cả các cặp có biến động, kể cả khi hệ thống chưa nêu hướng. Với bộ lọc, chỉ nêu hướng khi xác suất đổi giá từ 40% và xác suất một chiều nếu giá đổi từ 55%. Khi đó, ngày đứng giá cũng tính là sai.</p>
+  <p>Brier đo sai số bình phương của xác suất tăng khi giá đổi. Độ lệch hiệu chỉnh so sánh mức tự tin với tỷ lệ đúng theo bốn nhóm, chia ở 55%, 60% và 70%. Cả hai càng thấp càng tốt.</p>
+  <p id="sel-res"></p>
+  <p>Giai đoạn kiểm định từ 01/07 đến 29/12/2026 đã được phân tích trước đây. Mỗi lần học lại đầu tháng chỉ dùng nhãn đã công bố. Khi hiệu chỉnh và chọn cách giao dịch, loại thêm 7 ngày gần nhất. Khoảng 95% lấy mẫu lại 3.000 lần theo khối 10 ngày gốc.</p>
+ </details>
+ <details><summary>Tỷ lệ chờ và cách tính phí</summary>
+  <p>Quy tắc cố định được chọn trước tháng 7. Bản thăm dò mỗi tháng xét tối đa 180 ngày gần nhất đã có kết quả, chọn riêng từng vai trò và mức phí. Mỗi lô có thể chờ 0%, 25%, 50% hoặc 75%, phần còn lại chốt ngay. Hệ thống giảm điểm khi lỗ hoặc khi kết quả thiếu ổn định.</p>
+  <p>Khi chờ bán, lấy giá đích trừ giá gốc. Chờ mua thì tính ngược lại. Trừ phí theo số ngày rồi nhân tỷ lệ chờ. Lấy bình quân mọi lô, kể cả lô chốt ngay. Không gối thời gian trong cùng địa bàn và kỳ. Chưa tính chi phí khác và điều khoản hợp đồng. Đây là mô phỏng, chưa áp dụng vào tư vấn.</p>
+ </details>
 </section>
 <section id="tin-hieu" aria-labelledby="focus-title" hidden>
  <div class="head">
@@ -1109,7 +1178,7 @@ const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, t
 const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
 let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,0), data, timer;
 const VIEWS=['forecast','hybrid','business','sequence','accuracy','london','trade','guide'];
-const reviewHashes=['#doi-chieu','#cuon-chieu','#tin-hieu'];
+const reviewHashes=['#doi-chieu','#cuon-chieu','#tin-hieu','#dung-chieu'];
 let view=location.hash==='#london'?'london':reviewHashes.includes(location.hash)?'accuracy':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
 const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
 const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
@@ -1179,6 +1248,7 @@ $('review-weeks').onclick=e=>{
  if(innerWidth<=900)$('doi-chieu').scrollIntoView?.({behavior:'instant'});
 };
 function showReview(name,area,query){
+ showSelective();
  showFocus();
  showRolling(name);
  const h=+$('review-h').value,all=dailyPairs(area,h,reviewState.byPrice);
@@ -1326,6 +1396,45 @@ function drawReview(rows){
  plot.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;inspect(point(e),false);shareReview()}};
  plot.onpointercancel=()=>{if(drag)inspect(drag.start,false);drag=null};
 }
+function showSelective(){
+ const s=data.selective?.[crop],coffee=crop==='coffee';
+ $('dung-chieu').hidden=$('to-selective').hidden=!s;
+ if(!s)return;
+ const a=s.old,b=s.adaptive,fixed=s.new;
+ const rate=x=>dec(100*x,2)+'%', pp=x=>sign(x)+dec(100*x,2);
+ txt('sel-title',coffee?'Robusta · khi xác suất sát nhau':'Hồ tiêu · chiều giá sau 1 ngày');
+ txt('sel-scope','Thăm dò hồi cứu · 01/07 – 29/12/2026 · Đắk Lắk, Đắk Nông và Gia Lai');
+ $('sel-crop').value=crop;
+ $('sel-crop').onchange=()=>{
+  $($('sel-crop').value).click();
+  $('dung-chieu').scrollIntoView?.({behavior:'instant'});
+ };
+ txt('sel-prev',rate(a[0]/s.moves));txt('sel-hit',rate(b[0]/s.moves));
+ txt('sel-count','Đúng '+b[0]+'/'+s.moves+' lần giá đổi, trước đó đúng '+a[0]+' lần. '+(coffee?'Chỉ xét dự báo T+1 đến T+7 có hai xác suất gốc cao nhất cách nhau dưới 5 điểm phần trăm.':'Không tính '+(s.pairs-s.moves)+' lần đứng giá trong hai tỷ lệ trên.'));
+ const items=[b[3],b[2]-b[3],b[1]-b[2]];
+ Array.from($('sel-bar').children).forEach((el,i)=>{el.style.width=(b[1]?items[i]/b[1]*100:0)+'%'});
+ html('sel-labels',items.map((x,i)=>'<span>'+x+' '+['đúng chiều','ngược chiều','đứng giá'][i]+'</span>').join(''));
+ txt('sel-coverage',b[1]?'Nêu hướng '+b[1]+'/'+s.pairs+' lần. Tính cả lúc giá đứng, đúng '+b[3]+'/'+b[1]+' ('+rate(b[3]/b[1])+'). '+(s.pairs-b[1])+' lần còn lại chưa đủ tín hiệu.':'Chưa đủ tin cậy để nêu hướng.');
+ txt('sel-quality','Độ lệch hiệu chỉnh tăng từ '+dec(100*a[5],2)+' lên '+dec(100*b[5],2)+' điểm phần trăm. Chưa dùng để tư vấn.');
+ txt('sel-locked','Bản chọn trước khi kiểm định chỉ đúng '+fixed[0]+'/'+s.moves+' lần giá đổi ('+rate(fixed[0]/s.moves)+'). Sau khi xem kết quả, thử thêm cách cập nhật hằng tháng. Cần kiểm tra bằng dự báo mới.');
+ txt('sel-ci','Trên '+s.days+' ngày gốc, khoảng 95% cho thay đổi tỷ lệ đúng chiều của bản cập nhật tháng so với thử nghiệm trước là '+pp(s.interval[0])+' đến '+pp(s.interval[1])+' điểm phần trăm. Đây là thống kê thăm dò.');
+ txt('sel-res','Brier của thử nghiệm trước là '+dec(a[4],4)+', của bản chọn trước là '+dec(fixed[4],4)+' và của bản cập nhật hằng tháng là '+dec(b[4],4)+'.');
+ const [sent,done,moved,first,hit,calls,yes,flat]=s.live;
+ txt('sel-live',sent?'Đã lưu '+sent+' dự báo, đối chiếu '+done+' cặp. '+(moved?'Trong '+moved+' lần đổi giá, bản mới đúng '+hit+' lần, bản trước đúng '+first+' lần. ':'')+(calls?'Đúng '+yes+'/'+calls+' lần nêu hướng, gồm '+flat+' lần giá đứng trong số đã nêu.':''):'Đang chờ bản tin mới đủ điều kiện. Chỉ chấm dự báo phát hành lần đầu khi có giá đúng ngày đích.');
+ function showCosts(){
+  const i=$('sel-role').selectedIndex,j=$('sel-fee').selectedIndex;
+  const d=s.costs[i][j],cost=(coffee?[600,850,1050]:[1200,600,950])[i]*[.5,1,1.5][j];
+  const amount=x=>sign(x)+dec(x,2);
+  txt('sel-cost',s.lots+' lô · phí '+money(cost)+' đ/kg mỗi 7 ngày, tính theo số ngày chờ.');
+  for(const [key,value] of [['wait',d[2]],['base',d[3]],['frozen',d[5]],['month',d[11]]]){
+   const el=$('sel-'+key);el.textContent=amount(value);el.className=value>0?'gain':value<0?'loss':'';
+  }
+  txt('sel-lots',d[9]?'Bản cập nhật tháng chờ một phần ở '+d[9]+'/'+s.lots+' lô, có lợi ở '+d[10]+' lô. Tỷ lệ chờ trung bình trên mọi lô là '+rate(d[8])+'.':'Bản cập nhật tháng chọn chốt ngay tất cả '+s.lots+' lô ở mức phí này.');
+  txt('sel-diff','Khoảng 95% cho chênh lệch so với thử nghiệm trước từ '+amount(d[12])+' đến '+amount(d[13])+' đ/kg.');
+ }
+ $('sel-role').onchange=$('sel-fee').onchange=showCosts;
+ showCosts();
+}
 function showFocusNote(area,stale){
  const s=data.focus?.[crop], coffee=crop==='coffee';
  $('focus-note').hidden=!s;
@@ -1356,7 +1465,7 @@ function showFocusNote(area,stale){
   else message+=Math.max(up,1-up)<.6?'Có khả năng đổi giá, chưa rõ chiều.':'Nếu giá đổi, thử nghiệm nghiêng về '+(up>.5?'tăng':'giảm')+'. Chỉ dùng để đối chiếu.';
  }
  txt('focus-signal',message);
- $('focus-more').href='?'+new URLSearchParams({crop,area:index,day:h,view:'accuracy'})+'#tin-hieu';
+ $('focus-more').href='?'+new URLSearchParams({crop,area:index,day:h,view:'accuracy'})+(data.selective?'#dung-chieu':'#tin-hieu');
 }
 function showFocus(){
  const study=data.focus, s=study?.[crop];
