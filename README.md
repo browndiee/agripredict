@@ -2,6 +2,8 @@
 
 [Giá và xu hướng 7 ngày](https://browndiee.github.io/agripredict/) · [So sánh các mô hình](https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=1&view=forecast#point-study) · [Lịch sử dự báo](https://browndiee.github.io/agripredict/?crop=coffee&area=0#receipts) · [Blind test V4](https://browndiee.github.io/agripredict/?crop=coffee&area=0&day=7&view=accuracy&study=blind#kiem-tra-huong)
 
+Giá đầu trang khớp đường dự báo trực tiếp trên biểu đồ. Có thể bật chế độ kịch bản riêng. Mở **Giá thu mua & cung cầu** để đối chiếu giờ đọc, nguồn giá, xuất khẩu và kiểm định cho từng địa bàn có dữ liệu. Xác suất đổi giá, chiều khi giá đổi và biên độ nếu đổi là ba ước tính thử nghiệm. Kết quả hồi cứu chưa chứng minh nguồn mới làm giảm sai số giá.
+
 Chọn Robusta hoặc hồ tiêu, địa bàn và ngày đích để xem dự báo. Giá gốc và ngày công bố nằm ngay trên trang. Chạm vào hình 3D để dừng hoặc xoay tiếp. Giá theo hướng của Robusta là trung vị lịch sử nếu đi theo chiều đã chọn. Phần trăm chênh giá khác xác suất đúng.
 
 Dòng dự báo trực tiếp dùng cách chọn riêng cho từng mặt hàng và kỳ từ 1 đến 7 ngày. Hệ thống so sánh 9 cách dự báo mỗi tháng, chỉ chấm những báo giá đã có trước tháng dự báo. Dòng tô màu trong bảng so sánh ghi kết quả chọn qua từng tháng và số lần dự báo đúng khi giá thực sự thay đổi.
