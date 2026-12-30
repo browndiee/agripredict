@@ -500,6 +500,39 @@ body.sequence-active #outlook{display:none}
  .fx-on #review-weeks em{transform-origin:left;animation:fill-bar .7s ease-out}
  @keyframes reveal-lines{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
+#to-walk{display:inline-block;font-weight:650;padding:6px 0 14px;color:var(--green);text-underline-offset:4px}
+#cuon-chieu{scroll-margin-top:16px}
+#cuon-chieu .head{align-items:center}
+.walk-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:stretch;margin-top:14px}
+.walk-scores,.walk-notes{min-width:0}
+.walk-scores{background:var(--deep);color:#fff;padding:23px;border-radius:19px;font-variant-numeric:tabular-nums}
+.walk-scores p{color:#d7e6df;font-size:.88rem;line-height:1.55;margin:8px 0 16px}
+.walk-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;line-height:1.4}
+.walk-caption b{font-size:1.08rem;color:#fff}
+#walk-delta{background:var(--lime);color:var(--deep);font-size:.84rem;padding:5px 10px;border-radius:12px}
+#walk-delta.loss{background:#ffd5b6}
+.walk-track{height:10px;border-radius:8px;background:#ffffff24;overflow:hidden;margin:8px 0 20px}
+.walk-track i{height:100%;border-radius:inherit;background:#94c8cb;display:block}
+#walk-trial{background:var(--lime)}
+@media(prefers-reduced-motion:no-preference){.walk-track i{transition:width .45s ease}}
+.walk-stat{border-top:1px solid #ffffff36;padding:10px 0;font-size:.9rem}
+.walk-stat b{font-size:.94rem}
+#walk-interval{margin-bottom:0}
+#cuon-chieu .walk-notes h3{font-size:1.08rem;margin:2px 0 6px}
+.walk-notes p,.walk-forward p,#cuon-chieu details p{margin:5px 0 12px;line-height:1.56}
+#cuon-chieu #walk-status{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.walk-forward{background:var(--wash);border-radius:14px;margin:16px 0 12px;padding:15px 18px}
+.walk-forward p{margin-bottom:0}
+#cuon-chieu summary{padding:10px 0;color:var(--green);font-weight:650;cursor:pointer}
+@media(max-width:820px){
+ .walk-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .walk-scores{padding:17px}
+ #walk-h{width:100%;min-height:44px}
+ #cuon-chieu .head{flex-direction:column;align-items:stretch;gap:9px}
+ .walk-stat{font-size:.85rem}
+ .walk-caption b{font-size:1rem}
+ .walk-stat b{font-size:.89rem}
+}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -865,6 +898,7 @@ body.sequence-active #outlook{display:none}
    <option value="7">Trước 7 ngày · T+7</option>
   </select>
  </div>
+ <a id="to-walk" href="#cuon-chieu" hidden>Vì sao đúng 40% ở Đắk Lắk ngày 22–29/12/2026? Xem kiểm định 6 tháng ↓</a>
  <p id="review-empty" class="tile" hidden></p>
  <div id="review-content" hidden>
   <div class="review-layout">
@@ -899,6 +933,51 @@ body.sequence-active #outlook{display:none}
   <p class="fine">Chênh lệch = thực tế trừ dự báo. Cột cam phía trên vạch ngang cho biết giá thực tế cao hơn dự báo, cột tím phía dưới cho biết giá thấp hơn. Sai số % lấy độ lệch tuyệt đối chia cho giá thực tế. Lệch TB là trung bình độ lệch tuyệt đối, tính bằng đ/kg.</p>
   <p class="fine">Mỗi ngày chỉ tính một lần. Mặc định dùng kỳ ngắn nhất đã lưu trước ngày đích. Tuần tính từ thứ Hai đến Chủ nhật. Hướng thực tế so với giá gốc của bản dự báo. Ngày không chấm được hướng vẫn tính sai số giá. Khoảng trống trên biểu đồ là ngày chưa có cặp giá đối chiếu.</p>
  </div>
+</section>
+<section id="cuon-chieu" aria-labelledby="walk-title" hidden>
+ <div class="head">
+  <div><h2 id="walk-title">Kiểm định cuốn chiếu</h2><p class="sub" id="walk-range"></p></div>
+  <select id="walk-h" aria-label="Kỳ dự báo khi kiểm định">
+   <option value="0">Tất cả kỳ · T+1 đến T+7</option>
+   <option value="1">Trước 1 ngày · T+1</option>
+   <option value="2">Trước 2 ngày · T+2</option>
+   <option value="3">Trước 3 ngày · T+3</option>
+   <option value="4">Trước 4 ngày · T+4</option>
+   <option value="5">Trước 5 ngày · T+5</option>
+   <option value="6">Trước 6 ngày · T+6</option>
+   <option value="7">Trước 7 ngày · T+7</option>
+  </select>
+ </div>
+ <div class="walk-grid">
+  <div class="walk-scores" aria-live="polite">
+   <div class="walk-caption"><b>Đúng xu hướng</b><strong id="walk-delta"></strong></div>
+   <p id="walk-count"></p>
+   <div class="walk-caption"><span>Mô hình gốc</span><b id="walk-old"></b></div>
+   <div class="walk-track"><i id="walk-base"></i></div>
+   <div class="walk-caption"><span id="walk-method"></span><b id="walk-new"></b></div>
+   <div class="walk-track"><i id="walk-trial"></i></div>
+   <div class="walk-caption walk-stat"><span>Đúng chiều khi giá đổi</span><b id="walk-move"></b></div>
+   <div class="walk-caption walk-stat"><span>Brier · thấp hơn tốt hơn</span><b id="walk-brier"></b></div>
+   <p id="walk-interval"></p>
+  </div>
+  <div class="walk-notes">
+   <h3>Vì sao đúng 2 trong 5 lần?</h3>
+   <p class="fine">Đắk Lắk · 22–29/12/2026 · kỳ ngắn nhất đã lưu</p>
+   <p id="walk-why"></p>
+   <p class="fine">Chấm theo xác suất cao nhất trong ba hướng. Một lần đúng thêm hoặc bớt làm tỷ lệ thay đổi 20 điểm phần trăm.</p>
+   <p id="walk-diagnostic"></p>
+   <h3 id="walk-status">Giữ mô hình gốc</h3>
+   <p id="walk-choice"></p>
+  </div>
+ </div>
+ <div class="walk-forward"><b>Theo dõi dự báo mới · tất cả kỳ</b><p id="walk-live"></p></div>
+ <details>
+  <summary>Dữ liệu bổ sung và cách tránh dùng trước kết quả</summary>
+  <p id="walk-source"></p>
+  <p>Đầu mỗi đợt dự báo tháng, mô hình chỉ học những kết quả đã công bố trước mốc huấn luyện. Tín hiệu đầu vào phải có vào ngày dự báo. Chỉ chấm khi có giá đúng ngày đích. Mỗi ngày gốc có trọng số bằng nhau sau khi gộp các địa bàn và kỳ có giá.</p>
+  <p>Đúng xu hướng xét tăng, đứng hoặc giảm so với giá gốc. Chỉ số đúng chiều chỉ so xác suất tăng và giảm khi giá thực sự thay đổi, hòa tính nửa điểm. Brier là tổng bình phương sai số của ba xác suất. Các cặp số đọc từ mô hình gốc sang thử nghiệm.</p>
+  <p>Khoảng 95% ước tính bằng 3.000 lần lấy mẫu lại theo khối 10 ngày gốc liên tiếp. Muốn xem xét thay mô hình cần ít nhất 90 ngày gốc, cả hai mức cải thiện về tỷ lệ đúng và Brier có cận dưới dương, và tỷ lệ đúng chiều không giảm. Cần xác nhận thêm bằng dự báo phát hành mới.</p>
+ </details>
 </section>
 <section id="accuracy" hidden><div class="head"><div><h2>Độ chính xác so với thị trường</h2><p class="sub" id="ac-sub"></p></div><select id="ac-mode" aria-label="Cách đo"><option value="2">Lệch không quá 2%</option><option value="3">Lệch không quá 3%</option></select></div><div class="ac-grid" id="ac-tiles"></div>
 <div class="legend"><span><i class="bar"></i>Dự báo của trang</span><span><i class="bar base"></i>Giữ nguyên giá</span><span><i class="target"></i>Mốc 80%</span></div><div id="ac-plot"></div>
@@ -945,7 +1024,8 @@ const $=s=>document.getElementById(s), html=(id,value)=>$(id).innerHTML=value, t
 const params=new URLSearchParams(location.search), int=(k,max,d)=>/^\d+$/.test(params.get(k))&&+params.get(k)<=max?+params.get(k):d;
 let crop=params.get('crop')==='pepper'?'pepper':'coffee', index=int('area',4,0), n=int('day',7,0), data, timer;
 const VIEWS=['forecast','hybrid','business','sequence','accuracy','london','trade','guide'];
-let view=location.hash==='#london'?'london':location.hash==='#doi-chieu'?'accuracy':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
+const reviewHashes=['#doi-chieu','#cuon-chieu'];
+let view=location.hash==='#london'?'london':reviewHashes.includes(location.hash)?'accuracy':VIEWS.includes(params.get('view'))?params.get('view'):'forecast';
 const money=x=>x==null?'—':Math.round(x).toLocaleString('vi-VN'), dec=(x,d=1)=>x.toFixed(d).replace('.',','), pct=x=>x==null?'—':dec(100*x)+'%', short=d=>d.slice(8)+'/'+d.slice(5,7), full=d=>short(d)+'/'+d.slice(0,4);
 const sign=x=>x>0?'+':'', delta=x=>'<span class="'+(x>0?'g':x<0?'r':'')+'">'+sign(x)+money(x)+'</span>';
 const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>', note=s=>'<div class="tip">'+s+'</div>';
@@ -1014,6 +1094,7 @@ $('review-weeks').onclick=e=>{
  if(innerWidth<=900)$('doi-chieu').scrollIntoView?.({behavior:'instant'});
 };
 function showReview(name,area,query){
+ showRolling(name);
  const h=+$('review-h').value,all=dailyPairs(area,h,reviewState.byPrice);
  $('by-price').setAttribute('aria-pressed',reviewState.byPrice);
  $('by-prob').setAttribute('aria-pressed',!reviewState.byPrice);
@@ -1158,6 +1239,41 @@ function drawReview(rows){
  plot.onpointermove=e=>{if(drag?.id===e.pointerId)inspect(point(e),false)};
  plot.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;inspect(point(e),false);shareReview()}};
  plot.onpointercancel=()=>{if(drag)inspect(drag.start,false);drag=null};
+}
+function showRolling(name){
+ const study=data.rolling, s=study?.[crop];
+ $('cuon-chieu').hidden=$('to-walk').hidden=!s;
+ if(!s)return;
+ const isCoffee=crop==='coffee', h=+$('walk-h').value;
+ const [days,pairs,base,trial,oldMove,newMove,oldBrier,newBrier]=s.rows[h];
+ const rate=x=>dec(x*100,2)+'%', pp=x=>sign(x)+dec(x*100,2);
+ txt('walk-range',name+' · '+full(study.start)+' – '+full(study.end)+' · Đắk Lắk, Đắk Nông và Gia Lai');
+ txt('walk-count',money(days)+' ngày gốc · '+money(pairs)+' cặp dự báo và giá thực tế');
+ txt('walk-delta',pp(trial-base)+' điểm %');
+ $('walk-delta').classList.toggle('loss',trial<base);
+ txt('walk-method',isCoffee?'Thử kết hợp ExtraTrees':'Thử bổ sung lịch sử');
+ txt('walk-old',rate(base));txt('walk-new',rate(trial));
+ $('walk-base').style.width=base*100+'%';$('walk-trial').style.width=trial*100+'%';
+ txt('walk-move',rate(oldMove)+' → '+rate(newMove));
+ txt('walk-brier',dec(oldBrier,4)+' → '+dec(newBrier,4));
+ txt('walk-interval',h?'Kết quả riêng kỳ T+'+h+'. Tiêu chí thay mô hình xét trên tất cả kỳ.':
+  'Khoảng 95% cho chênh lệch tỷ lệ đúng từ '+pp(s.hitCI[0])+' đến '+pp(s.hitCI[1])+' điểm phần trăm.'+
+  (s.hitCI[0]<=0&&s.hitCI[1]>=0?' Vẫn có khả năng không cải thiện.':''));
+ txt('walk-why',isCoffee?
+  'Robusta đúng 40%. Cả 5 lần, hai hướng có xác suất cao nhất cách nhau dưới 5 điểm phần trăm. Giá tăng ngày 25 và 28/12 khi dự báo giảm, rồi giảm ngày 29/12 khi dự báo tăng.':
+  'Hồ tiêu đúng 40%. Mô hình chọn đứng giá cả 5 lần. Giá thực tế chỉ đứng ngày 24 và 25/12, còn ngày 23, 28 và 29/12 đều tăng.');
+ const [close,weakHits,clearHits,flat,actualFlat]=s.diagnostic;
+ txt('walk-diagnostic',isCoffee?
+  'Trong 6 tháng, mô hình gốc đúng '+rate(weakHits/close)+' ở '+money(close)+' cặp có chênh lệch dưới 5 điểm phần trăm, so với '+rate(clearHits/(s.rows[0][1]-close))+' ở các cặp còn lại.':
+  'Trong 6 tháng, mô hình gốc chọn đứng giá '+money(flat)+'/'+money(s.rows[1][1])+' lần ở kỳ T+1. Giá chỉ đứng '+money(actualFlat)+' lần. Đây là điểm yếu khi cần nhận ra ngày đổi giá.');
+ txt('walk-choice',isCoffee?
+  'Thử nghiệm trộn đều xác suất gốc và ExtraTrees. Khi giữ nguyên lịch sử cũ, cách trộn này đạt '+rate(s.auxHit)+' trên tất cả kỳ. Dữ liệu bổ sung chưa cho thấy lợi ích ổn định.':
+  'Hiệu chỉnh xác suất đứng giá chỉ đạt '+rate(s.auxHit)+' trên tất cả kỳ. Sau khi xem kết quả, nhóm thử riêng việc bổ sung lịch sử. Cần kiểm tra phương án này trên dữ liệu mới.');
+ txt('walk-source','Bổ sung '+s.added+' giá tại ba địa bàn, gồm '+s.new+' giá mới từ bản tin VietnamBiz tháng 9–10/2023 và '+(s.added-s.new)+' giá đã khôi phục. Ưu tiên giá gốc khi trùng ngày. Chỉ bổ sung lịch sử cho mô hình liên vùng đạt '+rate(s.historyHit)+' trên tất cả kỳ.');
+ const [sent,done,oldHits,newHits]=s.live;
+ txt('walk-live',!sent?'Đang chờ đợt phát hành mới. Dự báo thử nghiệm được lưu riêng và chưa dùng để tư vấn.':
+  money(sent)+' dự báo đã lưu. '+(done?'Có '+money(done)+' cặp đã đối chiếu. Mô hình gốc đúng '+rate(oldHits/done)+', thử nghiệm đúng '+rate(newHits/done)+'. Mỗi cặp tính một lần.':'Chưa có giá đúng ngày đích để chấm.'));
+ $('walk-h').onchange=()=>showRolling(name);
 }
 function showChecks(name,area){
  const local=area.base!=null, every=area.checks||[], all=data[crop].areas.flatMap(a=>a.checks||[]), kinds=[...new Set(every.map(v=>v[1]))].sort();
@@ -2740,8 +2856,8 @@ function render(){
  const fusionAnchor=view==='hybrid'&&location.hash==='#tu-chon'&&!$('tu-chon').hidden;
  const chartAnchor=view==='forecast'&&location.hash==='#bieu-do';
  $('to-chart').hidden=false;
- const reviewAnchor=view==='accuracy'&&location.hash==='#doi-chieu';
- history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':chartAnchor?'#bieu-do':reviewAnchor?'#doi-chieu':''));
+ const reviewAnchor=view==='accuracy'&&reviewHashes.includes(location.hash);
+ history.replaceState(null,'','?'+q+(crop==='coffee'&&view==='london'?'#london':motionAnchor?'#hai-huong':testAnchor?'#kiem-dinh':fusionAnchor?'#tu-chon':chartAnchor?'#bieu-do':reviewAnchor?location.hash:''));
  if(refitAnchor)refitLink();
  updateArt();
 }
@@ -2787,9 +2903,9 @@ async function start(){
  if(openTests&&view==='hybrid'&&!$('kiem-dinh').hidden)$('kiem-dinh').scrollIntoView?.();
  if(openFusion&&view==='hybrid'&&!$('tu-chon').hidden)$('tu-chon').scrollIntoView?.();
  if(view==='forecast'&&location.hash==='#bieu-do')$('bieu-do').scrollIntoView?.({behavior:'instant'});
- if(view==='accuracy'&&location.hash==='#doi-chieu'){
+ if(view==='accuracy'&&reviewHashes.includes(location.hash)){
   $('views').scrollLeft=$('t-accuracy').offsetLeft-$('views').clientWidth/2+$('t-accuracy').offsetWidth/2;
-  $('doi-chieu').scrollIntoView?.({behavior:'instant'});
+  $(location.hash.slice(1)).scrollIntoView?.({behavior:'instant'});
  }
  }catch(e){for(const k of ['app','controls','figures'])$(k).hidden=true;txt('lead','');html('byline','Chưa tải được dữ liệu. <button id="retry">Thử lại</button>');$('retry').onclick=start;console.error(e)}
 }
