@@ -1057,6 +1057,14 @@ body.binary #primary-odds .branch-label .branch-prob{border:0;background:none;bo
 .branch-val small{color:#dfefeb;font-size:.91rem;letter-spacing:0;font-weight:500}
 .branch-change{font-size:.93rem;color:var(--hue);font-weight:550;white-space:nowrap}
 body.binary #quick-days{max-width:none}
+body.binary #quick-days button small{font-size:clamp(.65rem,3.05vw,.94rem);line-height:1.25;letter-spacing:-.025em;white-space:nowrap;font-weight:700;margin-top:3px}
+body.binary #quick-days button{min-width:0}
+body.binary #quick-days [aria-pressed=true] small{color:#0a362d}
+#scenario-direction{font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+@media(max-width:490px){
+ body.binary #quick-days button small{letter-spacing:-.04em}
+ body.binary #quick-days button{padding:6px 0}
+}
 body.binary #odds-confidence{font-size:.88rem}
 body.binary #byline{margin:0}
 @media(max-width:800px){
@@ -1128,7 +1136,6 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
 #duo #path{height:300px;overflow:visible;font-variant-numeric:tabular-nums}
 #path .pick{cursor:pointer;pointer-events:all}
 #days-duo{margin-top:15px}
-#days-duo strong i{font-style:normal}
 #days-duo strong{font-variant-numeric:tabular-nums;font-weight:650;color:var(--hue,currentColor)}
 #days-duo button[aria-pressed=true] strong{color:#fff}
 #days-duo button[aria-pressed=false]:hover{border-color:#328266;background:#f3f8f5}
@@ -1148,8 +1155,7 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
 }
 @media(max-width:510px){
  #days-duo strong{display:block;font-size:clamp(.66rem,2.9vw,.84rem);white-space:pre-line}
- #days-duo strong:is(.neg,.pos){display:grid;gap:0;justify-items:center;line-height:1.35;margin-top:3px;font-size:clamp(.68rem,3.13vw,.9rem)}
- #days-duo strong i{font-style:normal;font-weight:700;font-size:1.15em}
+ #days-duo strong:is(.neg,.pos){line-height:1.35;margin-top:3px;font-size:clamp(.65rem,3.05vw,.9rem);letter-spacing:-.04em;white-space:nowrap}
  #days-duo button{padding:6px 0}
  #days-duo small{font-size:clamp(.65rem,3vw,.78rem)}
  #chart-key div{font-size:clamp(.72rem,3.3vw,.85rem);padding:9px 7px}
@@ -1224,7 +1230,7 @@ const params=new URL(location.href).searchParams, view='forecast';
 let crop=params.get('crop')==='pepper'?'pepper':'coffee',index=Math.max(0,Math.min(4,parseInt(params.get('area'))||0)),n=Math.max(1,Math.min(7,parseInt(params.get('day'))||7)),data;
 const models={extra:'Extra Trees',logit:'Hồi quy logistic',rf:'Rừng ngẫu nhiên',xgb:'XGBoost',lgb:'LightGBM',gru:'GRU',lstm:'LSTM',pair:'Chính + dự phòng',prior:'Tần suất lịch sử'};
 const roles=['Nông hộ','Đại lý','Nhà xuất khẩu'],names=['Đắk Lắk','Đắk Nông','Gia Lai','Lâm Đồng','Kon Tum'];
-const current=()=>data[crop].areas[index<3?index:0],symbol=v=>v>0?'↗':v<0?'↘':'→';
+const current=()=>data[crop].areas[index<3?index:0];
 function grid(head,rows,sel=-1){
  return '<table><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(i===sel?'chosen':'')+'">'+row.map(k=>'<td>'+k+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
@@ -1515,6 +1521,10 @@ function lean(s){
  return {up:dec(up/10)+'%',down:dec(down/10)+'%',side,
          label:side>0?'Nghiêng tăng':side<0?'Nghiêng giảm':'Chưa rõ chiều'};
 }
+// A signed price change from the same origin on every tab, not the odds of that branch.
+function scenarioChange(base,s){
+ return lean(s).side && s.price!=null ? delta(base,s.price) : '—';
+}
 function forkCard(a,s,badge){
  const t=lean(s),tone=t.side>0?'gain':t.side<0?'loss':'even';
  const cell=(rise,price,p)=>{
@@ -1525,8 +1535,8 @@ function forkCard(a,s,badge){
     '<div class="branch-label"><strong>'+(rise?'↗ Tăng':'↘ Giảm')+'</strong><span class="branch-prob">'+p+'</span></div>'+
     '<div class="branch-val">'+val+'</div><div class="branch-change">'+change+'</div></article>';
  };
- html('primary-odds','<header class="leaning '+tone+'"><strong id="scenario-direction">'+t.label+'</strong>'+
-  '<small>nếu giá đổi</small><small id="scenario-signal">'+badge+'</small></header>'+
+ html('primary-odds','<header class="leaning '+tone+'"><strong id="scenario-direction">'+scenarioChange(a.base,s)+'</strong>'+
+  '<small>'+(t.side?'so với giá gốc':'Chưa rõ chiều')+'</small><small id="scenario-signal">'+badge+'</small></header>'+
   cell(true,s.high,t.up)+cell(false,s.low,t.down));
 }
 function present(a,f,ref){
@@ -1556,8 +1566,8 @@ function present(a,f,ref){
  ['p-rise','p-even','p-fall'].forEach((id,i)=>{txt(id,dec(units[i]/10)+'%');$(id+'-bar').style.width=units[i]/10+'%'});
  const active=document.activeElement?.closest('#quick-days button');
  html('quick-days',a.days.map((day,i)=>{
-  const z=lean(series[i]),step=z.side;
-  return '<button type="button" data-day="'+(i+1)+'" aria-pressed="'+(i+1===n)+'" aria-label="T+'+(i+1)+' · '+full(day.date)+' · '+z.label+' nếu giá đổi">'+short(day.date)+'<small aria-hidden="true" class="'+(step>0?'k-rise':step<0?'k-fall':'')+'">'+(step?symbol(step):'–')+'</small></button>';
+  const step=lean(series[i]).side,change=scenarioChange(a.base,series[i]);
+  return '<button type="button" data-day="'+(i+1)+'" aria-pressed="'+(i+1===n)+'" aria-label="T+'+(i+1)+' · '+full(day.date)+' · '+(step?change+' so với giá gốc, kịch bản ưu tiên':'Chưa rõ chiều')+'">'+short(day.date)+'<small aria-hidden="true" class="'+(step>0?'k-rise':step<0?'k-fall':'')+'">'+change+'</small></button>';
  }).join(''));
  if(active)$('quick-days').children[n-1].focus({preventScroll:true});
  $('copy-odds').hidden=true;
@@ -1671,11 +1681,11 @@ function renderChart(a){
  $('chart-key').hidden=!both;
  html('days-duo',a.days.map((d,i)=>{
    const t=lean(series[i]),tone=t.side>0?'pos':t.side<0?'neg':'';
-   const label=both?symbol(t.side)+' '+(t.side>0?t.up:t.down):money(d.price);
-   return '<button type="button" data-day="'+(i+1)+'" aria-pressed="'+(n===i+1)+'" aria-label="'+full(d.date)+' · '+(both?t.label+' nếu giá đổi · ':'')+label+'"><small>'+short(d.date)+'</small><strong class="'+(both?tone:'')+'">'+(both?'<i>'+symbol(t.side)+'</i> '+(t.side>0?t.up:t.down):label)+'</strong></button>';
+   const label=both?scenarioChange(a.base,series[i]):money(d.price);
+   return '<button type="button" data-day="'+(i+1)+'" aria-pressed="'+(n===i+1)+'" aria-label="'+full(d.date)+' · '+(both?(t.side?label+' so với giá gốc, kịch bản ưu tiên':'Chưa rõ chiều'):label+' đ/kg')+'"><small>'+short(d.date)+'</small><strong class="'+(both?tone:'')+'">'+label+'</strong></button>';
  }).join(''));
  if(activeDay)$('days-duo').children[n-1].focus({preventScroll:true});
- txt('plot-read',both?'Nét liền là giá thực tế. Từ giá gốc '+amount(a.base)+', hai nét đứt thể hiện kịch bản tăng và giảm. Nét đậm hơn là chiều mô hình nghiêng về nếu giá đổi. Mỗi ngày so với cùng giá gốc.':
+ txt('plot-read',both?'Nét liền là giá thực tế. Từ giá gốc '+amount(a.base)+', hai nét đứt thể hiện kịch bản tăng và giảm. Nét đậm hơn là chiều mô hình nghiêng về nếu giá đổi. Phần trăm dưới mỗi ngày là mức thay đổi của nhánh ưu tiên so với giá gốc.':
   (!complete?'Chưa đủ mẫu để vẽ cả hai kịch bản. ':'')+'Nét liền là giá thực tế. Nét đứt là dự báo trực tiếp dùng để tính tư vấn và đối chiếu sau này.');
 }
 function sourceLink(url,label){
