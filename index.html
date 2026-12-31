@@ -1162,7 +1162,27 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
 }
 #duo .duo-chart{padding:28px 0}
 #duo #plot-note{margin-top:4px;font-size:.96rem}
-#chart-key{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0 12px;font-variant-numeric:tabular-nums}
+#plot-legend{display:flex;gap:9px;align-items:stretch;margin:16px 0 12px;font-variant-numeric:tabular-nums}
+#actual-nav{display:flex;align-items:center;justify-content:space-between;color:#245953;background:#eff6f4;border:1px solid #bfd6d0;border-radius:11px}
+#actual-nav button{display:grid;place-items:center;border:0;background:none;padding:0;min-width:38px;min-height:42px}
+#actual-nav button:disabled{opacity:.32;cursor:default}
+#actual-nav button:enabled:hover{background:#d9ebe5}
+#actual-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#actual-readout{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.93rem;font-weight:600;white-space:nowrap}
+#actual-value{font-size:1rem;color:var(--deep);padding-left:10px;border-left:1px solid #b8d2cb;line-height:1.2}
+#chart-key{display:flex;gap:9px;align-items:center}
+#path .actual-hit{cursor:crosshair;pointer-events:all}
+#path .actual-label{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#path .actual-cursor{pointer-events:none}
+@media(max-width:1020px){
+ #plot-legend{flex-direction:column;margin:12px 0 10px}
+ #chart-key div{flex:1;justify-content:center}
+}
+@media(max-width:380px){
+ #actual-nav button{min-width:35px}
+ #actual-readout{gap:6px;font-size:.8rem}
+ #actual-value{padding-left:6px;font-size:.88rem}
+}
 #duo .pos{--hue:#007456;--pale:#eaf7f1;--lineColor:#9cd7c3}
 #duo .neg{--hue:#af4029;--pale:#fff1eb;--lineColor:#f1b49e}
 #chart-key div{display:flex;align-items:center;gap:10px;border-radius:11px;border:1px solid #dee7e1;padding:10px 14px;font-size:.93rem;color:var(--hue)}
@@ -1184,7 +1204,7 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
  #duo #plot-note{margin:12px 0;text-wrap:balance;font-size:.89rem}
  #duo #path{height:260px}
  #path text{font-size:10.5px}
- #chart-key{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+ #chart-key{display:grid;grid-template-columns:1fr 1fr;gap:7px}
  #chart-key div{display:grid;grid-template-columns:1fr auto;gap:2px 4px;align-items:baseline;padding:9px 10px;font-size:.84rem}
  #chart-key strong{border:0;padding:0;grid-column:1/-1;grid-row:2;font-size:1rem}
  #chart-key small{font-size:.73rem}
@@ -1219,7 +1239,16 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
 </details>
 <div id="bieu-do" class="duo-chart"><div id="chart-head"><h2 id="plot-title">Diễn biến giá &amp; dự báo 7 ngày</h2>
 <div id="curve-mode" role="group" aria-label="Chọn đường giá"><button type="button" data-curve="scenario">Hai kịch bản</button><button type="button" data-curve="direct">Dự báo trực tiếp</button></div></div>
-<p id="plot-note" class="small"></p><div id="chart-key" aria-live="polite"></div><svg id="path" role="img" aria-label="Giá đã công bố và dự báo theo ngày"></svg>
+<p id="plot-note" class="small"></p>
+<div id="plot-legend">
+ <div id="actual-nav" role="group" aria-label="Giá thực tế theo phiên">
+  <button id="actual-prev" type="button" aria-label="Giá thực tế phiên trước"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg></button>
+  <span id="actual-readout" aria-live="polite" aria-atomic="true"><span>Thực tế <time id="actual-date"></time></span> <strong id="actual-value"></strong></span>
+  <button id="actual-next" type="button" aria-label="Giá thực tế phiên sau"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
+ </div>
+ <div id="chart-key" aria-live="polite"></div>
+</div>
+<svg id="path" role="img" aria-label="Giá đã công bố và dự báo theo ngày"></svg>
 <div id="days-duo" role="group" aria-label="Chọn điểm dự báo"></div>
 <p class="small" id="plot-read"></p></div>
 <details id="mo-hinh-chieu"><summary><span>Kiểm định mô hình<small id="score-note"></small></span></summary>
@@ -1657,23 +1686,24 @@ function renderChart(a){
  const branchNote=both?'Tăng '+fav.up+' · '+amount(chosen.high)+'   /   Giảm '+fav.down+' · '+amount(chosen.low):'';
  const activeDay=document.activeElement?.closest('#days-duo button');
  const name=both?'Hai kịch bản nếu giá đổi':'Dự báo trực tiếp';
- txt('plot-note',a.name+' · T+'+n+' · '+full(day.date)+' · '+(both?fav.label.toLowerCase()+' nếu giá đổi':amount(day.price)+' ('+delta(a.base,day.price)+')'));
+ txt('plot-note',(index>=3?names[index]+' (tham chiếu '+a.name+')':a.name)+' · T+'+n+' · '+full(day.date)+' · '+(both?fav.label.toLowerCase()+' nếu giá đổi':amount(day.price)+' ('+delta(a.base,day.price)+')'));
  const positive='#007954',negative='#bf472e',neutral='#546b78',ink='#245953';
  const branch=(dir,attr,hue)=>({dir,hue,main:!both||fav.side===dir,prices:[a.base,...series.map((s,i)=>both?s[attr]:a.days[i].price)]});
  const lines=both?[branch(1,'high',positive),branch(-1,'low',negative)]:
   [branch(0,'',day.price===a.base?neutral:day.price>a.base?positive:negative)];
  const prices=past.map(r=>r[1]),all=prices.concat(...lines.map(l=>l.prices));
  const min=Math.min(...all),max=Math.max(...all),range=Math.max(100,max-min);
- const right=w-(mobile?12:24),start=mobile?10:22,split=w*(mobile?.365:.43);
+ const right=w-(mobile?12:24),start=mobile?10:30,split=w*(mobile?.365:.43);
  const top=mobile?54:56,bottom=h-55;
- const px=i=>start+(split-start)*i/Math.max(k,1),x=i=>split+(right-split)*i/7;
+ const px=i=>k?start+(split-start)*i/k:split,x=i=>split+(right-split)*i/7;
  const y=v=>Math.abs(max-min)<1?(top+bottom)/2:top+(max-v)/range*(bottom-top);
  const points=(values,fx)=>values.map((v,i)=>(i?'L':'M')+fx(i)+' '+y(v)).join(' ');
  const line=(x1,y1,x2,y2,c,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
  const text=(x,y,s,a='middle',c='#63796e',weight=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:'+c+';font-weight:'+weight+'">'+s+'</text>';
  const dot=(x,y,c,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>';
+ const tagWidth=label=>(mobile?12:16)+label.length*(mobile?6.2:7.2);
  const tag=(left,cy,val,hue,filled)=>{
-  const label=money(val),width=(mobile?12:16)+label.length*(mobile?6.2:7.2),cx=Math.max(width/2+1,Math.min(w-width/2-1,left));
+  const label=money(val),width=tagWidth(label),cx=Math.max(width/2+1,Math.min(w-width/2-1,left));
   return '<rect x="'+(cx-width/2)+'" y="'+(cy-11)+'" width="'+width+'" height="22" rx="6" fill="'+(filled?hue:'white')+'" stroke="'+hue+'" stroke-opacity=".38"/>'+text(cx,cy+4,label,'middle',filled?'white':hue,700);
  };
  let s='<defs><linearGradient id="past-tone" x2="0" y2="1"><stop stop-color="#286c60" stop-opacity=".115"/><stop offset="1" stop-color="#286c60" stop-opacity=".005"/></linearGradient>'+
@@ -1699,15 +1729,46 @@ function renderChart(a){
  }
  s+='</g>';
  s+=dot(split,y(a.base),ink,5.5);
- const baseLeft=split-(mobile?35:44);
- s+=tag(baseLeft,y(a.base)+(prices[k-1]>a.base?19:-19),a.base,ink,false);
  for(const l of lines){
   const v=l.prices[n],cx=Math.max(split+(mobile?32:43),x(n));
   const nearTop=Math.min(...l.prices.slice(Math.max(0,n-1),n+2).map(y));
   const nearBottom=Math.max(...l.prices.slice(Math.max(0,n-1),n+2).map(y));
   s+=tag(cx,(l.dir>0||(!l.dir&&v>=a.base))?nearTop-19:nearBottom+19,v,l.hue,l.main);
  }
- s+=text(start,h-6,short(past[0][0]),'start')+text(split,h-6,short(data.origin),'middle',ink,650)+text(right,h-6,short(a.days[6].date),'end');
+ // The observed series contains published sessions only, including the base.
+ const spacing=(split-start)/Math.max(k,1),showAll=spacing>=56;
+ const chartPoints=prices.map((v,i)=>[px(i),y(v)]);
+ // Leave room for steep segments on small screens and for the fork at the base.
+ function labelPosition(i){
+  const half=tagWidth(money(prices[i]))/2;
+  const tx=showAll?px(i):Math.max(half+1,Math.min(px(i),split-half-4));
+  const left=tx-half-3,right=tx+half+3;
+  const heights=[y(prices[i])];
+  function segment([ax,ay],[bx,by]){
+   if(bx<left||ax>right)return;
+   const at=z=>ay+(by-ay)*(z-ax)/(bx-ax);
+   heights.push(at(Math.max(ax,left)),at(Math.min(bx,right)));
+  }
+  for(let j=1;j<=k;j++)segment(chartPoints[j-1],chartPoints[j]);
+  if(right>split)for(const l of lines)segment(chartPoints[k],[x(1),y(l.prices[1])]);
+  const above=Math.min(...heights)-19,below=Math.max(...heights)+19;
+  return [tx,y(prices[i])-above<=below-y(prices[i])?above:below];
+ }
+ const labels=prices.map((_,i)=>labelPosition(i));
+ if(showAll){
+  for(const [i,[date,v]] of past.entries()){
+   s+='<g class="actual-label">'+text(px(i),labels[i][1]+4,money(v),'middle',ink,600)+'</g>';
+   s+=text(px(i),h-6,short(date),'middle',i===k?ink:'#63796e',i===k?700:500);
+  }
+ }else{
+  s+=text(split,h-6,short(data.origin),'middle',ink,650);
+ }
+ s+=text(right,h-6,short(a.days[6].date),'end');
+ s+='<g class="actual-cursor"></g>';
+ for(let i=0;i<=k;i++){
+  const left=i?px(i)-spacing/2:0,end=i===k?split+Math.min(12,(right-split)/14):px(i)+spacing/2;
+  s+='<rect class="actual-hit" data-actual="'+i+'" x="'+left+'" y="22" width="'+(end-left)+'" height="'+(h-22)+'" fill="transparent"/>';
+ }
  for(let i=1;i<=7;i++){
   const left=x(i)-.5*(right-split)/7;
   s+='<rect class="pick" data-day="'+i+'" x="'+left+'" y="22" width="'+(i===7?w-left:(right-split)/7)+'" height="'+(h-47)+'" fill="transparent"><title>'+full(a.days[i-1].date)+' · '+(both?'↗ '+money(series[i-1].high)+' / ↘ '+money(series[i-1].low):amount(a.days[i-1].price))+'</title></rect>';
@@ -1716,6 +1777,44 @@ function renderChart(a){
  svg.classList.toggle('replay',svg.dataset.chart!==key);
  svg.dataset.chart=key;
  html('path',s);
+ // Hover previews a session. Taps and the navigation buttons keep it selected.
+ const prev=$('actual-prev'),next=$('actual-next'),cursor=svg.querySelector('.actual-cursor');
+ const historyKey=crop+'-'+index;
+ if(svg.dataset.history!==historyKey){
+  svg.dataset.history=historyKey;
+  delete svg.dataset.session;
+ }
+ const saved=past.findIndex(([date])=>date===svg.dataset.session);
+ let pinned=saved<0?k:saved,visible=-1;
+ function showSession(i){
+  if(i===visible)return;
+  visible=i;
+  const [date,v]=past[i],cx=px(i),cy=y(v);
+  $('actual-date').dateTime=date;
+  $('actual-date').title=full(date);
+  txt('actual-date',short(date));
+  txt('actual-value',amount(v));
+  prev.disabled=i===0;next.disabled=i===k;
+  const [tx,ty]=labels[i];
+  const mobileDate=showAll||!k?'':i===k?text(start,h-6,short(past[0][0]),'start'):
+   text(Math.min(split-40,Math.max(22,cx)),h-6,short(date),'middle',ink,700);
+  cursor.innerHTML=(i===k?'':line(cx,cy,cx,h-28,'#98bdb4','3 4'))+
+   '<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="'+ink+'" opacity=".14"/>'+
+   (Math.abs(ty-cy)>29?line(cx,cy,tx,ty,ink,'2 3'):'')+
+   dot(cx,cy,ink,5.5)+tag(tx,ty,v,ink,true)+mobileDate;
+ }
+ function selectSession(i){
+  pinned=i;svg.dataset.session=past[i][0];showSession(i);
+ }
+ for(const hit of svg.querySelectorAll('.actual-hit')){
+  const i=Number(hit.dataset.actual);
+  hit.onpointerenter=e=>{if(e.pointerType==='mouse')showSession(i)};
+  hit.onpointerleave=e=>{if(!e.relatedTarget?.classList?.contains('actual-hit'))showSession(pinned)};
+  hit.onclick=()=>selectSession(i);
+ }
+ prev.onclick=()=>selectSession(Math.max(0,visible-1));
+ next.onclick=()=>selectSession(Math.min(k,visible+1));
+ showSession(pinned);
  svg.setAttribute('aria-label',name+' · '+$('plot-note').textContent+(both?' · '+branchNote:''));
  html('chart-key',both?lines.map(l=>{
   const p=l.dir>0?fav.up:fav.down;
@@ -1725,8 +1824,9 @@ function renderChart(a){
  html('days-duo',a.days.map((day,i)=>both?dayButton(day,i,series[i]):
    '<button type="button" data-day="'+(i+1)+'" aria-pressed="'+(n===i+1)+'" aria-label="'+full(day.date)+' · '+amount(day.price)+'"><small>'+short(day.date)+'</small><strong>'+money(day.price)+'</strong></button>').join(''));
  if(activeDay)$('days-duo').children[n-1].focus({preventScroll:true});
- txt('plot-read',both?'Nét liền là giá thực tế. Từ giá gốc '+amount(a.base)+', hai nét đứt thể hiện kịch bản tăng và giảm. Nét đậm hơn là chiều mô hình nghiêng về nếu giá đổi. Mỗi ngày có hai xác suất nếu giá đổi. Dòng trên là tăng, dòng dưới là giảm. Bên cao hơn được tô nổi bật.':
-  (!complete?'Chưa đủ mẫu để vẽ cả hai kịch bản. ':'')+'Nét liền là giá thực tế. Nét đứt là dự báo trực tiếp dùng để tính tư vấn và đối chiếu sau này.');
+ txt('plot-read','Chạm vào nét liền hoặc dùng nút ‹ › để xem giá thực tế từng phiên. '+(both?
+  'Hai nét đứt là kịch bản tăng và giảm so với giá gốc '+amount(a.base)+'. Nét đậm hơn chỉ chiều có xác suất cao hơn nếu giá đổi. Dòng trên là tăng, dòng dưới là giảm.':
+  (!complete?'Chưa đủ mẫu để vẽ cả hai kịch bản. ':'')+'Nét đứt là dự báo trực tiếp dùng để tính tư vấn và đối chiếu sau này.'));
 }
 function sourceLink(url,label){
  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';return a.outerHTML;
