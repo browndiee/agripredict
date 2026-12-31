@@ -1133,6 +1133,54 @@ body.binary #disclose{padding-inline:7px}
 #curve-mode button{font-size:.86rem;min-height:36px;padding:6px 14px;border:none;font-weight:600;background:transparent;color:var(--deep)}
 #curve-mode button[aria-pressed=true]{color:white;background:#115641}
 #curve-mode button:disabled{opacity:.5;cursor:default}
+#so-sanh{scroll-margin-top:10px}
+#duo #so-sanh>summary{padding:19px 0 13px}
+#duo .pair-board{padding:22px 24px;margin:8px 0 18px;background:#f5f8f6;border:1px solid #dce7df;border-radius:16px;font-variant-numeric:tabular-nums}
+.pair-board header,.pair-focus,.pair-line,.pair-modes,.pair-chips{display:flex;align-items:center}
+.pair-board header,.pair-focus,.pair-line{justify-content:space-between;gap:12px}
+.pair-board header{flex-wrap:wrap}
+#duo .pair-board h3{margin:0;font-size:1.19rem;letter-spacing:-.02em}
+#duo .pair-board p{max-width:none;margin:0}
+.pair-modes{gap:3px;background:#e3ede7;border-radius:11px;padding:4px}
+.pair-modes button,.pair-chips button{min-height:36px;font-size:.86rem;white-space:nowrap;color:var(--deep);border:0;background:transparent;border-radius:8px;padding:7px 13px}
+.pair-modes button[aria-pressed=true],.pair-chips button[aria-pressed=true]{color:#fff;background:#105844}
+.pair-chips{gap:6px;margin:18px 0}
+.pair-chips button{background:#fff;border:1px solid var(--line);min-width:57px}
+.pair-chips button:hover,.pair-modes button:hover{box-shadow:inset 0 0 0 1px #2d725f}
+.pair-focus{align-items:stretch;margin-bottom:14px}
+.pair-focus article{flex:1;min-width:0;background:#fff;border:1px solid #dce7df;border-radius:12px;padding:16px 18px}
+.pair-focus article:last-child{background:#e9f6ee;border-color:#badccb}
+.pair-focus b{display:block;font-size:.95rem;font-weight:600}
+.pair-focus strong{display:block;color:var(--deep);font-size:2rem;letter-spacing:-.035em;line-height:1.3}
+.pair-focus small{color:#48635b;font-size:.85rem}
+.pair-track{position:relative;height:7px;border-radius:9px;background:#e0e9e4;margin:12px 0 8px}
+.pair-track i{display:block;height:100%;border-radius:9px;background:#6c8982}
+.pair-track:after{content:"";position:absolute;left:50%;height:13px;top:-3px;width:1px;background:#28483d}
+.pair-focus article:last-child .pair-track{background:#cde6d9}
+.pair-focus article:last-child i{background:#057750}
+#duo #pair-result{font-weight:650;color:#154f42}
+#duo #pair-note,#duo #pair-foot{font-size:.86rem;color:#486158;line-height:1.54}
+#duo #pair-foot{margin-top:14px}
+#duo #pair-more{border:0;padding:0}
+#duo #pair-more>summary{padding:14px 0 0;font-size:.91rem}
+#duo #pair-table :is(th,td){padding:8px 10px;font-size:.89rem;border-color:#d6e4dc}
+#duo #pair-table th{background:#e8f0ea}
+#duo #pair-table td:not(:first-child){white-space:nowrap}
+#duo #pair-table td:last-child{font-weight:650}
+#duo #pair-empty{border-radius:12px;padding:18px;background:white;margin-bottom:12px;border:1px solid var(--line)}
+#duo #pair-empty strong{display:block;font-size:1.15rem;margin-bottom:4px}
+@media(max-width:700px){
+ #duo .pair-board{padding:14px 12px}
+ #duo .pair-board h3{font-size:1.06rem}
+ .pair-modes{width:100%}.pair-modes button{flex:1;font-size:.81rem;padding-inline:5px}
+ .pair-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}
+ .pair-chips button{padding-inline:0;min-width:0;font-size:.8rem}
+ .pair-focus{gap:7px}.pair-focus article{padding:12px 9px}
+ .pair-focus strong{font-size:1.65rem}.pair-focus b{font-size:.82rem}.pair-focus small{font-size:.75rem}
+ #duo #pair-table :is(td,th){font-size:.8rem;padding:7px 3px}
+ #duo #pair-result{font-size:.94rem}
+ .duo-bar{gap:0;justify-content:space-between;font-size:clamp(.71rem,3.1vw,.86rem)}
+}
 #scenario-review{padding:12px 15px;border-left:3px solid #8aa99b;background:#f5f8f5;color:#405d52;font-size:.91rem}
 #scenario-review b{color:var(--deep)}
 body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
@@ -1221,7 +1269,7 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
 </style>
 <div id="duo-failure" role="alert" hidden></div>
 <div id="app" hidden>
-<div class="duo-border"><nav class="wrap duo-bar"><a href="#tu-van">Tư vấn</a><a href="#bieu-do">Đường giá</a><a href="#mo-hinh-chieu">Kiểm định</a><a href="#theo-doi">Thực tế</a></nav></div>
+<div class="duo-border"><nav class="wrap duo-bar"><a href="#tu-van">Tư vấn</a><a href="#bieu-do">Đường giá</a><a href="#so-sanh">So sánh</a><a href="#mo-hinh-chieu">Kiểm định</a><a href="#theo-doi">Thực tế</a></nav></div>
 <main id="duo" class="wrap">
 <div id="tu-van" class="duo-call">
  <div aria-live="polite"><span class="duo-source" id="role-title"></span><strong id="duo-action"></strong>
@@ -1251,6 +1299,28 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
 <svg id="path" role="img" aria-label="Giá đã công bố và dự báo theo ngày"></svg>
 <div id="days-duo" role="group" aria-label="Chọn điểm dự báo"></div>
 <p class="small" id="plot-read"></p></div>
+<details id="so-sanh">
+<summary><span>So sánh mô hình cũ và mới<small id="pair-summary"></small></span></summary>
+<div class="pair-board">
+ <header><div><h3 id="pair-title"></h3><p class="small" id="pair-scope"></p></div>
+  <div class="pair-modes" id="pair-modes" role="group" aria-label="Chọn tập kiểm định">
+   <button type="button" data-scope="review" aria-pressed="true">Hồi cứu 2026</button>
+   <button type="button" data-scope="live" aria-pressed="false">Đã phát hành</button>
+  </div>
+ </header>
+ <div id="pair-chips" class="pair-chips" role="group" aria-label="Kỳ hạn so sánh"></div>
+ <div aria-live="polite" aria-atomic="true">
+  <div class="pair-focus" id="pair-focus"></div>
+  <div id="pair-empty" hidden></div>
+  <p id="pair-result"></p><p id="pair-note"></p>
+ </div>
+ <details id="pair-more"><summary>Thiên lệch và sai số xác suất</summary>
+  <div id="pair-table"></div>
+  <p class="small">Độ lệch là tỷ lệ dự báo tăng trừ tỷ lệ tăng thực tế, tính bằng điểm phần trăm. Càng gần 0 càng cân bằng. Brier càng thấp càng tốt. Luôn chia đều 50/50 cho kết quả 0,250.</p>
+ </details>
+ <p id="pair-foot"></p>
+</div>
+</details>
 <details id="mo-hinh-chieu"><summary><span>Kiểm định mô hình<small id="score-note"></small></span></summary>
 <div id="scenario-review"></div><div id="duo-method"></div>
 <h3>Kết quả theo kỳ đang xem</h3><div id="metrics" class="duo-metrics"></div>
@@ -1948,20 +2018,66 @@ function proof(a,f,r){
  txt('audit-note',a.name+' · T+'+n+' · '+actual.length+'/'+f.records.length+' lần đã có giá'+(actual.length?' · Sai số '+money(mae)+' đ/kg':''));
  html('audit-grid',f.records.length?grid(['Ngày đích','Dự báo','Thực tế','Sai số'],f.records.slice().reverse().map(t=>[full(t[1]),money(t[3]),t[4]===null?'—':money(t[4]),t[4]===null?'—':sign(t[3]-t[4])])):'Chưa có lần phát hành đúng ngày.');
 }
+let compareLive=false,compareH=0;
+function compareModels(){
+ const board=data.compare,study=board[crop],overall=study.points[0];
+ const title=crop==='coffee'?'Robusta':'Hồ tiêu';
+ const subset=compareLive?board.real[crop]:study.points,r=subset[compareH];
+ const rate=(o,t)=>pct(o.hits/t.moving);
+ const signed=(v,k=1)=>(v>0?'+':'')+dec(v,k);
+ const hit=v=>v==null?'—':pct(v);
+ txt('pair-summary',title+' · Hồi cứu · '+rate(overall.old,overall)+' → '+rate(overall.new,overall));
+ txt('pair-title',title+' · '+(compareH?'T+'+compareH:'Tất cả kỳ hạn'));
+ txt('pair-scope','Đắk Lắk, Đắk Nông và Gia Lai');
+ for(const b of $('pair-modes').children)b.setAttribute('aria-pressed',String((b.dataset.scope==='live')===compareLive));
+ if(!$('pair-chips').children.length)html('pair-chips',subset.map((_,i)=>'<button type="button" data-period="'+i+'">'+(i?'T+'+i:'Tất cả')+'</button>').join(''));
+ for(const b of $('pair-chips').children)b.setAttribute('aria-pressed',String(+b.dataset.period===compareH));
+ const waiting=compareLive?'Đã đối chiếu '+money(r.n)+'/'+money(r.issued)+' dự báo. '+
+  (r.late?money(r.late)+' dự báo đến hạn còn thiếu giá. ':''):'';
+ const change=crop==='pepper'?'Bản mới xét chênh lệch giữa các tỉnh, biến động gần nhất và giá thu mua đến 12 giờ nếu có.':'Bản mới giảm thiên lệch dựa trên tối đa 84 phiên trước.';
+ txt('pair-foot',change+' Bản mới đang thử nghiệm. Giá và tư vấn trên trang vẫn theo bản hiện hành.');
+ $('pair-focus').hidden=$('pair-more').hidden=!r.moving;
+ $('pair-empty').hidden=!!r.moving;
+ if(!r.moving){
+  html('pair-empty','<strong>'+(r.n?'Chưa có phiên đổi giá':r.issued?'Chờ giá thực tế':'Chưa có dự báo đối chiếu')+'</strong>'+waiting);
+  txt('pair-result','Chưa đủ dữ liệu để tính tỷ lệ đúng chiều.');
+  txt('pair-note','Chỉ chấm các dự báo đã ghi trước khi có giá đúng ngày đích. Phiên đứng giá được đếm riêng.');
+  html('pair-focus','');html('pair-table','');return;
+ }
+ const box=(p,name)=>'<article><b>'+name+'</b><strong aria-label="Đúng chiều '+rate(p,r)+'">'+rate(p,r)+'</strong><div class="pair-track" aria-hidden="true"><i style="width:'+100*p.hits/r.moving+'%"></i></div><small>Đúng '+money(p.hits)+'/'+money(r.moving)+'</small></article>';
+ html('pair-focus',box(r.old,'Cũ · Đang dùng')+box(r.new,'Mới · Thử nghiệm'));
+ const deltaHits=r.new.hits-r.old.hits;
+ const diff=deltaHits===0?'Hai bản đúng bằng nhau.':'Bản mới đúng '+(deltaHits>0?'thêm ':'ít hơn ')+money(Math.abs(deltaHits))+' lần ('+signed(deltaHits*100/r.moving,2)+' điểm phần trăm).';
+ const biasText=p=>signed((p.predicted_count-r.up)*100/r.moving);
+ txt('pair-result',diff+(crop==='coffee'?' Độ lệch dự báo tăng '+biasText(r.old)+' → '+biasText(r.new)+' điểm phần trăm.':''));
+ const ci=study.ci,range=study.delta;
+ const detail=compareLive?'Chỉ tính dự báo đã lưu trước ngày đích.':compareH?'Kết quả hồi cứu theo từng kỳ hạn có thể dao động.':
+  'Khoảng ước lượng 95% của bản mới từ '+pct(ci[0])+' đến '+pct(ci[1])+'. '+
+  (ci[0]<=.5&&ci[1]>=.5?'Chưa đủ bằng chứng vượt 50% ổn định. ':range[0]<=0&&range[1]>=0?'Chưa đủ bằng chứng cho thấy hai bản khác nhau rõ rệt. ':'');
+ txt('pair-note',waiting+detail+' Vạch giữa là 50%. Khi tính tỷ lệ đúng chiều, loại '+money(r.n-r.moving)+' trường hợp đứng giá.'+
+   (compareLive?'':' Kiểm định cuốn chiếu từ '+full(board.start)+' đến '+full(board.through)+'.'));
+ const row=(name,fmt)=>[name,fmt(r.old),fmt(r.new)];
+ html('pair-table',grid(['Chỉ số','Cũ','Mới'],[
+   row('Nhận ra phiên tăng',p=>hit(p.up_recall)),row('Nhận ra phiên giảm',p=>hit(p.down_recall)),
+   row('Dự báo tăng',p=>pct(p.predicted_count/r.moving)),
+   row('Thực tế tăng',()=>pct(r.up/r.moving)),row('Độ lệch (điểm %)',biasText),
+   row('Brier hai chiều',p=>dec(p.brier,3))
+ ]));
+}
 function render(){
  const a=current(),f=a.days[n-1],r=data[crop].tests[n-1],ref=index>=3;
  document.body.dataset.crop=crop;
  for(const k of ['coffee','pepper'])$(k).setAttribute('aria-pressed',String(k===crop));
  $('area').selectedIndex=index;
  present(a,f,ref);
- decision(a,f,r);markets();proof(a,f,r);renderChart(a);updateArt();
+ decision(a,f,r);markets();proof(a,f,r);compareModels();renderChart(a);updateArt();
  const url=new URL(location.href);for(const [key,value] of Object.entries({crop,day:n,area:index,view}))url.searchParams.set(key,value);
  history.replaceState(null,'',url);
 }
 function showHash(){
  const key=location.hash.slice(1);
  if(key==='pep-error'&&!$('pep-error').hidden){$('mo-hinh-chieu').open=true;$('pep-error').open=true;$('pep-error').scrollIntoView({block:'start'});return}
- const target=$(['mo-hinh-chieu','pulse-info','theo-doi','bieu-do','tu-van'].includes(key)?key:'');
+ const target=$(['so-sanh','mo-hinh-chieu','pulse-info','theo-doi','bieu-do','tu-van'].includes(key)?key:'');
  if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'})}
 }
 function start(d){
@@ -1980,6 +2096,8 @@ function start(d){
  $('disclose').setAttribute('aria-controls','pulse');
  $('disclose').onclick=()=>{$('pulse').hidden=!$('pulse').hidden;$('disclose').setAttribute('aria-expanded',String(!$('pulse').hidden))};
  $('send-odds').onclick=sendForecast;
+ $('pair-modes').onclick=e=>{const b=e.target.closest('button[data-scope]');if(b){compareLive=b.dataset.scope==='live';compareModels()}};
+ $('pair-chips').onclick=e=>{const b=e.target.closest('button[data-period]');if(b){compareH=Number(b.dataset.period);compareModels()}};
  $('curve-mode').onclick=e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   curve=b.dataset.curve;renderChart(current());
