@@ -963,6 +963,15 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
 .weighted .mix span::before{content:'';display:inline-block;width:9px;height:9px;background:var(--tone);margin-right:6px;border-radius:50%}
 .weighted .slices{display:flex;gap:2px;height:8px;border-radius:5px;overflow:hidden;margin:13px 0}
 .weighted .slices i{background:var(--tone)}
+#duo #pep-error[hidden]{display:none}
+#duo #pep-error{padding:14px clamp(10px,2vw,18px);border:1px solid #e0eae1;scroll-margin-top:12px}
+#duo #pep-error summary{padding:0;font-size:1rem;color:#164938}
+#duo #pep-error .small{font-size:.8rem;line-height:1.55}
+#duo #pep-now{padding:10px 12px;border-left:3px solid #398369;margin-bottom:0;background:#fff;border-radius:0 8px 8px 0}
+#duo #pep-error table{width:100%;min-width:0}
+#duo #pep-error :is(td,th){padding:8px 5px;white-space:normal;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){#pep-error[open] .slices{transform-origin:left;animation:pepReveal 1.4s ease-out both}}
+@keyframes pepReveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #duo #weighted-breakdown{border:0;padding:0}
 #duo #weighted-breakdown summary{padding:7px 0 0;font-size:.9rem;font-weight:600;color:var(--green)}
 #duo .weighted p{font-size:.89rem}
@@ -1060,6 +1069,14 @@ body.compact-price #disclose{display:inline-flex}
 <div id="duo-method"></div>
 <h3>Kết quả theo kỳ đang xem</h3><div id="metrics" class="duo-metrics"></div>
 <p id="duo-hits"></p><p class="small" id="score-detail"></p>
+<details id="pep-error" class="weighted" hidden>
+ <summary><span><span id="pep-title"></span><small id="pep-kicker"></small></span></summary>
+ <div id="pep-bar" class="slices" aria-hidden="true"></div><div id="pep-key" class="mix"></div>
+ <p id="pep-explain"></p>
+ <div id="pep-table"></div>
+ <p class="small" id="pep-method"></p><p class="small" id="pep-cost"></p>
+ <p id="pep-verdict"></p><p id="pep-now"></p>
+</details>
 <h3>Mô phỏng sau phí</h3><div id="duo-pay"></div><p class="small" id="duo-risk"></p>
 <div id="weighted-review" class="weighted">
  <h3>Đổi trọng số có tốt hơn?</h3>
@@ -1414,6 +1431,33 @@ function markets(){
   (crop==='coffee'?'<p>Robusta London · Phiên '+full(data.london.session)+' · USD/tấn</p>'+grid(['Hợp đồng','Giá'],data.london.quotes.map(([month,p])=>[month,money(p)])):'')+
   '<p class="small">Dữ liệu trên để đối chiếu. Mô hình theo ngày dùng các giá và tín hiệu đã công bố tại ngày gốc.</p>');
 }
+function pepperProof(f,r,role,fee){
+ const panel=$('pep-error'),item=data.pepperStudy?.[n-1];
+ panel.hidden=crop!=='pepper'||index>=3||!item;
+ if(panel.hidden)return;
+ const a=item.current,b=item.trial,count=r.changed;
+ txt('pep-title','Hồ tiêu T+'+n+' · Bỏ sót hay đoán ngược?');
+ txt('pep-kicker',count+' lần đổi giá trong '+r.n+' cặp ngày và địa bàn');
+ const entries=[['Đúng chiều',a.correct,'#087459'],['Bỏ sót',a.missed,'#c08320'],['Ngược chiều',a.opposite,'#b84d38']];
+ html('pep-bar',entries.map(([,k,c])=>k?'<i style="flex:'+k+';--tone:'+c+'"></i>':'').join(''));
+ html('pep-key',entries.map(([name,k,c])=>'<span style="--tone:'+c+'">'+name+' <b>'+k+'</b></span>').join(''));
+ txt('pep-explain','Hồi cứu 2026 trên '+a.dates+' ngày tại ba địa bàn. Xét cả ba trạng thái, mô hình bỏ sót '+a.missed+' lần vì ưu tiên “đứng giá”. Khi giá đứng yên, mô hình báo biến động '+a.alarms+'/'+a.flat+' lần.');
+ const move=f.p[0]+f.p[2];
+ txt('pep-now','Dự báo đang xem có xác suất đổi giá '+pct(move)+'. '+(move>0?'Nếu giá đổi, xác suất tăng là '+pct(f.p[0]/move)+' và giảm là '+pct(f.p[2]/move)+'. ':'')+'Đây là ước tính của mô hình.');
+ const [delayed,net]=item.fees[role][fee],active=r.trade.roles[role][fee];
+ const lift=val=>val>0?'+'+dec(val):dec(val);
+ html('pep-table',grid(['T+'+n,'Đang dùng','Thử nghiệm'],[
+  ['Chỉ xét ↑ ↓',a.conditional+'/'+count,b.conditional+'/'+count],
+  ['Tín hiệu đúng',a.calls?a.callHits+'/'+a.calls:'—',b.calls?b.callHits+'/'+b.calls:'—'],
+  ['Sai số đ/kg',money(a.mae),money(b.mae)],
+  ['Giữ giá gốc',a.holds+'/'+r.n,b.holds+'/'+r.n],
+  ['Lô hoãn',active[1]+'/'+r.trade.n,delayed+'/'+r.trade.n],
+  ['Sau phí đ/kg',lift(active[2]),lift(net)]
+ ]));
+ txt('pep-method','Nếu chỉ so tăng với giảm, bản đang dùng đúng '+a.conditional+' lần, gồm '+a.correct+' lần trên thanh màu và '+(a.conditional-a.correct)+' lần nghiêng đúng chiều nhưng ưu tiên đứng giá. Tín hiệu đúng tính trên các lần đạt ngưỡng nêu chiều, kể cả khi giá thực tế đứng yên.');
+ txt('pep-cost',roles[role]+' · Phí '+active[0]+' đ/kg. Chênh lệch mô phỏng so với giao dịch ngay, bình quân trên mọi lô có giá đích. Chưa đủ bằng chứng để đổi khuyến nghị.');
+ txt('pep-verdict','Thử nghiệm tách khả năng đổi giá và chiều biến động. Chênh lệch tỷ lệ đúng chiều so với bản đang dùng có khoảng tin cậy 95% từ '+lift(item.ci[0])+' đến '+lift(item.ci[1])+' điểm phần trăm. Kết quả chưa ổn định qua hai năm chọn mô hình.');
+}
 function decision(a,f,r){
  const role=$('role').selectedIndex,fee=$('fees').selectedIndex,buy=role!==0,action=buy?'mua':'bán',kt=+ $('weight').value;
  const [cost,delayed,net,low,high,approved]=r.trade.roles[role][fee],diff=f.price-a.base;
@@ -1446,6 +1490,7 @@ function decision(a,f,r){
  txt('duo-action',no?'Chờ xác nhận':wait?'Cân nhắc hoãn '+action:'Ưu tiên '+action+' theo giá hiện tại');
  txt('action-reason',no||('Theo giá dự báo, hoãn '+action+' đến '+short(f.date)+' có chênh lệch '+sign(advantage)+' đ/kg sau phí so với giao dịch ngay.'));
  txt('break-even','Phí chờ '+money(cost)+' đ/kg. Để hoãn '+action+' có lợi, giá đích cần '+(buy?'thấp hơn ':'cao hơn ')+money(offer+(buy?-cost:cost))+' đ/kg.'+(kt>=1&&kt<=1e7?' Tổng phí dự tính '+money(cost*kt)+' đ.':' Nhập từ 1 đến 10 triệu kg.'));
+ pepperProof(f,r,role,fee);
  html('duo-pay',grid(['Vai trò','Lô hoãn','đ/kg','Khoảng 95%'],r.trade.roles.map((rates,i)=>{
    const [cost,num,gain,lo,hi]=rates[fee];return [roles[i],num+'/'+r.trade.n,dec(gain),dec(lo)+' đến '+dec(hi)];
  }),role));
@@ -1515,6 +1560,7 @@ function render(){
 }
 function showHash(){
  const key=location.hash.slice(1);
+ if(key==='pep-error'&&!$('pep-error').hidden){$('mo-hinh-chieu').open=true;$('pep-error').open=true;$('pep-error').scrollIntoView({block:'start'});return}
  const target=$(['mo-hinh-chieu','pulse-info','theo-doi','bieu-do','tu-van'].includes(key)?key:'');
  if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'})}
 }
