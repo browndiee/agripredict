@@ -829,7 +829,7 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
 #pulse .chance-shell dl div:last-child{padding-right:0}
 #pulse .chance-shell dd{font-size:1.36rem}
 .p-bottom{border-top:1px solid #ffffff24;padding-top:10px;color:#d4e6dd;font-size:.85rem;display:flex;flex-wrap:wrap;gap:5px 9px;justify-content:space-between}
-#p-filter{color:var(--lime);font-weight:590}
+#p-filter{color:var(--lime);font-weight:590;text-underline-offset:3px}
 #pulse-info .p-prior summary,#pulse-info .cal-details summary{font-size:.91rem;font-weight:650;color:var(--green);padding:6px 0}
 #pulse-info .p-prior{margin:0 0 10px;padding:0;border:0}
 #pulse-info .cal-details{border:0;border-top:1px solid var(--line);margin:10px 0 0;padding:8px 0 0;border-radius:0}
@@ -848,6 +848,48 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
  #p-compare th,#p-compare td{font-size:.78rem;padding:8px 4px;white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){.chance-rail i{transition:none}}
+
+#mo-hinh-chieu{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0;scroll-margin-top:60px;background:none}
+#mo-hinh-chieu summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:17px 0;color:var(--ink);font-size:1rem}
+#mo-hinh-chieu summary span{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+#mo-hinh-chieu summary::after{content:'+';font-size:1.4rem;color:var(--green);font-weight:400}
+#mo-hinh-chieu[open]>summary::after,#lg-detail[open]>summary::after{content:'−'}
+#lg-summary{font-weight:470;color:var(--soft);font-size:.875rem}
+.lg-body{padding:0 0 21px}
+#lg-picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:570px;margin:3px 0 12px}
+#lg-picks button{color:var(--green);background:transparent;min-height:40px;padding:5px 0;font-size:.89rem;line-height:1.2}
+#lg-picks button[aria-pressed=true]{color:white;background:var(--deep);border-color:var(--deep)}
+.lg-panel{border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px 24px}
+.lg-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#lg-type{color:var(--soft);font-size:.87rem}
+#lg-name{font-size:1.4rem;letter-spacing:-.03em;margin:.14em 0}
+#lg-state{padding:5px 11px;border-radius:8px;font-size:.84rem;background:#f3eee3;color:#724e19}
+#lg-state.ready{background:#dff5e8;color:#106041}
+.lg-panel p{margin:9px 0;max-width:90ch}
+#lg-coverage{font-size:.93rem;color:var(--soft);margin:5px 0 15px}
+.lg-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}
+.lg-pair{padding-block:5px;display:grid;gap:9px}
+.lg-pair div{display:flex;align-items:baseline;gap:10px;justify-content:space-between;font-size:.92rem}
+.lg-pair strong{font-variant-numeric:tabular-nums}
+.lg-pair i{display:block;height:7px;background:#e9efeb;border-radius:5px;overflow:hidden}
+.lg-pair i span{display:block;height:100%;background:#94a7ae;border-radius:5px}
+.lg-pair:last-child i span{background:var(--green)}
+.lg-aside{padding:12px 17px;border-left:3px solid #8bc990;background:#f2f8f4;margin-top:17px;border-radius:0 10px 10px 0;font-size:.935rem}
+.lg-aside h4,.lg-aside p{margin:3px 0 5px}
+#lg-detail{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0}
+#lg-detail summary{font-size:.92rem;color:var(--green)}
+#lg-grid{max-width:680px}
+#lg-grid th,#lg-grid td{padding:7px 10px}
+#lg-live{font-size:.925rem;font-weight:550;color:var(--green);margin-bottom:0}
+@media(max-width:690px){
+ #mo-hinh-chieu summary{font-size:.95rem;padding:12px 0}
+ #mo-hinh-chieu summary span{gap:3px}
+ .lg-panel{padding:16px 13px}.lg-bars{grid-template-columns:1fr;gap:8px}
+ #lg-picks{gap:4px}#lg-picks button{font-size:.8rem}
+ #lg-state{padding:4px 7px}#lg-coverage,#lg-live,.lg-aside,.lg-pair div{font-size:.86rem}
+ #lg-name{font-size:1.24rem}.lg-aside{padding:10px 11px}
+ #lg-grid th,#lg-grid td{padding:7px 4px;font-size:.78rem;white-space:normal}
+}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -869,7 +911,7 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
  <div class="chance-shell">
   <div class="chance-rail" aria-hidden="true"><i id="p-rise-bar"></i><i id="p-even-bar"></i><i id="p-fall-bar"></i></div>
   <dl><div><dt>Tăng</dt><dd id="p-rise"></dd></div><div><dt>Đứng giá</dt><dd id="p-even"></dd></div><div><dt>Giảm</dt><dd id="p-fall"></dd></div></dl>
-  <div class="p-bottom"><span id="p-filter"></span><span>Biên độ nếu đổi · <b id="p-size"></b></span></div>
+  <div class="p-bottom"><a id="p-filter" href="#mo-hinh-chieu"></a><span>Biên độ nếu đổi · <b id="p-size"></b></span></div>
  </div>
 </div>
 <div id="odds-panel" hidden>
@@ -905,6 +947,23 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
    <div id="p-compare"></div><p id="p-evidence"></p><p class="fine" id="p-rules"></p>
    <h3>Theo dõi trên dữ liệu mới</h3><p id="p-live" class="fine"></p>
   </details><p class="fine" id="p-audit"></p></div>
+</details>
+<details id="mo-hinh-chieu" hidden>
+ <summary><span><b>Chọn mô hình dự báo chiều</b><small id="lg-summary"></small></span></summary>
+ <div class="lg-body">
+  <div id="lg-picks" role="group" aria-label="Kỳ kiểm định"></div>
+  <div class="lg-panel">
+   <div class="lg-head"><div><span id="lg-type"></span><h3 id="lg-name"></h3></div><b id="lg-state"></b></div>
+   <p id="lg-coverage"></p>
+   <div class="lg-bars" id="lg-bars"></div>
+   <p id="lg-reason" class="fine"></p>
+   <div class="lg-aside"><h4>Vì sao mô hình cũ đoán sai trong năm 2026?</h4><p id="lg-cause"></p><p id="lg-matched"></p></div>
+   <details id="lg-detail"><summary>So sánh 6 phương án &amp; cách kiểm định</summary>
+    <div id="lg-grid"></div><p id="lg-method" class="fine"></p><p id="lg-gap" class="fine"></p>
+   </details>
+   <p id="lg-live"></p>
+  </div>
+ </div>
 </details>
 <details id="alt-week" hidden><summary>Kịch bản tăng giảm của 7 ngày</summary>
 <section id="huong" hidden aria-labelledby="bi-heading">
@@ -3604,7 +3663,51 @@ $('read-pulse').onclick=e=>{
  $('pulse-info').scrollIntoView({block:'start'});
  $('pulse-info').querySelector('summary').focus({preventScroll:true});
 };
+const leagueNames=['Logistic ban đầu','Một tín hiệu','Logistic cân bằng','Extra Trees','XGBoost','Tổ hợp 4 mô hình'];
+$('p-filter').onclick=e=>{
+ e.preventDefault();if(view!=='forecast')openView('forecast');
+ const box=$('mo-hinh-chieu');box.open=true;box.scrollIntoView({block:'start'});box.querySelector('summary').focus({preventScroll:true});
+};
+$('lg-picks').onclick=e=>{
+ const button=e.target.closest('button[data-lg]');if(!button)return;
+ n=+button.dataset.lg;render();$('lg-picks').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
+function leagueUI(a,stale){
+ const row=data.league[crop][n-1],current=row.areas[index];
+ const box=$('mo-hinh-chieu');box.hidden=!current;
+ if(!current)return;
+ const [call,logged,settled,moving,signals,hits]=current;
+ const name=leagueNames[row.winner], coffee=crop==='coffee';
+ const total=x=>x[0]+x[1], rate=x=>pct(total(x)/row.n);
+ txt('lg-summary','T+'+n+' · '+name+' · '+(row.ok?'Theo dõi dự báo mới':'Đang kiểm chứng'));
+ html('lg-picks',data.league[crop].map((v,i)=>'<button type="button" aria-pressed="'+(n===i+1)+'" data-lg="'+(i+1)+'">T+'+(i+1)+'</button>').join(''));
+ txt('lg-type',(coffee?'Robusta':'Hồ tiêu')+' · T+'+n+' · Ba địa bàn');
+ txt('lg-name',name);
+ txt('lg-state',row.ok?'Đạt tiêu chí thử nghiệm':row.stable?'Chưa qua kiểm tra 2026':'Chưa ổn định qua hai năm');
+ $('lg-state').classList.toggle('ready',row.ok);
+ txt('lg-coverage','Hồi cứu 2026 · '+row.n+' cặp giá thực sự thay đổi trên '+row.days+' ngày gốc. Tính chung Đắk Lắk, Đắk Nông và Gia Lai.');
+ const column=(title,v)=>'<div class="lg-pair"><div><span>'+title+'</span><strong>'+total(v)+'/'+row.n+' · '+rate(v)+'</strong></div>'+
+  '<i aria-hidden="true"><span style="width:'+100*total(v)/row.n+'%"></span></i></div>';
+ html('lg-bars',column('Mô hình gốc',row.raw)+column('Mô hình đã chọn',row.trial));
+ const [up,down,brier]=row.trial, [low,high]=row.paired;
+ txt('lg-reason','Nhận đúng '+up+'/'+row.rises+' lần tăng và '+down+'/'+(row.n-row.rises)+' lần giảm. '+
+    (!row.stable?'Chưa đạt đồng thời tiêu chí cân bằng và sai số xác suất trong cả 2024 và 2025.':
+     !row.ok?'Kết quả chưa đủ ổn định để phát tín hiệu mới.':
+     low<=0?'Chưa thể kết luận mô hình tốt hơn mô hình gốc.':'Kết quả khả quan trong giai đoạn hồi cứu, cần kiểm chứng trên giá mới.'));
+ txt('lg-cause',coffee?'Trong 1.281 trường hợp có tín hiệu và giá đổi, 99 lần có xác suất tăng ban đầu từ 50% đến dưới 55% bị đổi sang giảm. Hiệu chỉnh sửa đúng 47 lần nhưng mất 52 lần đúng. Riêng T+6 mất 22, sửa 13.':
+  'Bộ lọc cũ chỉ phát tín hiệu ở 111/1.800 trường hợp giá đổi, đúng 51 lần (45,9%). T+1 đúng 22/40. Ở T+3, xác suất tăng sau hiệu chỉnh cao nhất chỉ 54%, dưới ngưỡng 55%. Cả 71 tín hiệu đều báo giảm, dù 42 lần giá tăng.');
+ const [same,old,trial]=row.subset;
+ txt('lg-matched',same?'Riêng T+'+n+', trên cùng '+same+' trường hợp bộ lọc cũ phát tín hiệu, sau hiệu chỉnh đúng '+old+' lần, mô hình mới đúng '+trial+' lần.':'Ở T+'+n+' bộ lọc cũ không phát tín hiệu khi giá thay đổi, nên chỉ so sánh trên toàn bộ cặp thay đổi.');
+ html('lg-grid',table(['Mô hình','2024','2025'],row.scores.map(([first,last],i)=>[(i===row.winner?'✓ ':'')+leagueNames[i],pct(first),pct(last)])));
+ txt('lg-method','Bảng dùng trung bình tỷ lệ nhận đúng từng chiều, mỗi ngày gốc có tổng trọng số bằng nhau. Tổ hợp lấy trung bình bốn mô hình từ Một tín hiệu đến XGBoost. Dùng kết quả năm 2024 và 2025 để chọn theo độ chính xác, cân bằng hai chiều và điểm Brier, ưu tiên năm yếu hơn. Mỗi tháng chỉ học các kết quả đã công bố trước đầu tháng.');
+ const points=x=>(x>0?'+':'')+dec(x*100);
+ txt('lg-gap','Kiểm tra đến 30/12/2026. Điểm Brier của mô hình đã chọn là '+dec(brier,4)+' so với '+dec(row.raw[2],4)+' ban đầu, càng thấp càng tốt. Khoảng 95% của chênh lệch độ chính xác theo ngày so với mô hình gốc từ '+points(low)+' đến '+points(high)+' điểm phần trăm, lấy mẫu lại theo khối 14 ngày quan sát.');
+ const status=!row.ok?'Chưa đủ tin cậy':stale?'Chờ giá gốc mới':call===null?'Chờ dự báo mới':call===0?'Chưa rõ chiều':call===1?'Nghiêng tăng nếu giá đổi':'Nghiêng giảm nếu giá đổi';
+ txt('lg-live',a.name+' · '+status+'. '+(logged?'Đã chấm '+settled+'/'+logged+' dự báo ghi đúng ngày, có '+moving+' lần đổi giá. '+(signals?'Đúng '+hits+'/'+signals+' lần có tín hiệu và giá đổi.':'Chưa có tín hiệu đủ điều kiện chấm.'):'Sổ mới chưa có dự báo đúng ngày để chấm.')+' Mô hình chiều được theo dõi riêng với giá và xác suất đầu trang.');
+ txt('p-filter',status);
+}
 function pulseUI(a,f,stale){
+ leagueUI(a,stale);
  const src=data.pulse?.[crop], row=src?.rows[n-1], sample=row?.areas[index];
  const direct=data.auto?.[crop]?.[n-1]?.areas?.[index]?.price;
  const local=!!(sample&&direct&&a.base);
@@ -3626,13 +3729,13 @@ function pulseUI(a,f,stale){
  $('forecast-step').dataset.sign=Math.sign(diff);
  txt('estimate-ref','Giá gốc '+money(a.base)+' đ/kg ngày '+short(data.origin)+
     (stale&&today()===data.origin?' · Dữ liệu chưa mới':'')+(call*diff<0?' · Hai mô hình trái chiều':diff===0?' · Chưa rõ xu hướng':''));
- const [prob,signal,rises,raw,cal,issued,correct,live,same]=sample.check;
+ const [prob,,rises,raw,cal,issued,correct,live,same]=sample.check;
  const distribution=oddsOf([sample.change*prob,1-sample.change,sample.change*(1-prob)]);
  ['p-rise','p-even','p-fall'].forEach((id,i)=>{
   txt(id,pct(distribution[i]));
   $(id+'-bar').style.width=(distribution[i]*100)+'%';
  });
- txt('p-filter',stale?'Chờ giá gốc mới':signal>0?'Nghiêng tăng nếu đổi giá':signal<0?'Nghiêng giảm nếu đổi giá':'Chưa rõ chiều');
+
  txt('p-size',money(sample.size)+' đ/kg');
  const quotes=src.quotes[index], recent=quotes.at(-1), date=src.dates[index];
  const latest=[...new Map(quotes.map(r=>[r[2],r])).values()];
@@ -3914,7 +4017,7 @@ function render(){
  const motionAnchor=view==='hybrid'&&location.hash==='#hai-huong'&&!$('hai-huong').hidden;
  const testAnchor=view==='hybrid'&&location.hash==='#kiem-dinh'&&!$('kiem-dinh').hidden;
  const fusionAnchor=view==='hybrid'&&location.hash==='#tu-chon'&&!$('tu-chon').hidden;
- const chartAnchor=view==='forecast'&&(['#bieu-do','#receipts','#point-study'].includes(location.hash)||(binaryRows(index)&&location.hash==='#huong'));
+ const chartAnchor=view==='forecast'&&(['#bieu-do','#receipts','#point-study','#mo-hinh-chieu'].includes(location.hash)||(binaryRows(index)&&location.hash==='#huong'));
  $('to-chart').hidden=false;
  if(view==='accuracy'&&params.get('study')==='blind')q.set('study','blind');
  const reviewAnchor=view==='accuracy'&&reviewHashes.includes(location.hash);
@@ -3963,6 +4066,7 @@ async function start(){
  if(openMotion&&view==='hybrid'&&!$('hai-huong').hidden)$('hai-huong').scrollIntoView?.();
  if(openTests&&view==='hybrid'&&!$('kiem-dinh').hidden)$('kiem-dinh').scrollIntoView?.();
  if(openFusion&&view==='hybrid'&&!$('tu-chon').hidden)$('tu-chon').scrollIntoView?.();
+ if(view==='forecast'&&location.hash==='#mo-hinh-chieu'&&!$('mo-hinh-chieu').hidden){$('mo-hinh-chieu').open=true;$('mo-hinh-chieu').scrollIntoView?.({behavior:'instant'})}
  if(view==='forecast'&&location.hash==='#point-study'&&!$('point-study').hidden){$('point-study').open=true;$('point-study').scrollIntoView?.({behavior:'instant'})}
  if(view==='forecast'&&location.hash==='#receipts')$('receipts').scrollIntoView?.({behavior:'instant'});
  if(view==='forecast'&&location.hash==='#huong'&&binaryRows(index))$('huong').scrollIntoView?.({behavior:'instant'});

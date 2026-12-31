@@ -14,4 +14,6 @@ Bảng mở rộng dưới biểu đồ cho biết sai số và số lần nhậ
 
 Các tỷ lệ thử nghiệm tăng, đứng giá và giảm cộng lại bằng 100%. Xác suất tăng bằng xác suất đổi giá nhân với xác suất tăng khi đã đổi. Mở **Cách tính → So sánh trước và sau hiệu chỉnh** để xem tỷ lệ phát tín hiệu, số lần đúng trên cùng mẫu và sổ theo dõi từ ngày triển khai. Bảng thu mua có thời điểm riêng và có thể mới hơn ngày dự báo.
 
+[Chọn mô hình dự báo chiều](https://browndiee.github.io/agripredict/?crop=pepper&area=0&day=5&view=forecast#mo-hinh-chieu) so sánh 6 phương án cho từng mặt hàng và từng kỳ. Các điểm công bố ở đây là kết quả chạy lại trên giá đã biết, gộp ba địa bàn. Tín hiệu trên phiên mới được ghi riêng. Các kỳ chưa đạt điều kiện không phát tín hiệu từ bộ chọn mới.
+
 Số liệu phục vụ nghiên cứu, không bảo đảm dự báo đúng hoặc giao dịch có lãi. Bản tin email giữ nội dung giá đã công bố.
