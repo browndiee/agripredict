@@ -1056,17 +1056,53 @@ body.binary #primary-odds .branch-label .branch-prob{border:0;background:none;bo
 .branch-val{color:white;font-size:clamp(1.65rem,3vw,2.22rem);letter-spacing:-.035em;line-height:1.3;font-weight:750;white-space:nowrap;margin:2px 0}
 .branch-val small{color:#dfefeb;font-size:.91rem;letter-spacing:0;font-weight:500}
 .branch-change{font-size:.93rem;color:var(--hue);font-weight:550;white-space:nowrap}
-body.binary #quick-days{max-width:none}
-body.binary #quick-days button small{font-size:clamp(.65rem,3.05vw,.94rem);line-height:1.25;letter-spacing:-.025em;white-space:nowrap;font-weight:700;margin-top:3px}
-body.binary #quick-days button{min-width:0}
-body.binary #quick-days [aria-pressed=true] small{color:#0a362d}
-#scenario-direction{font-variant-numeric:tabular-nums;letter-spacing:-.015em}
-@media(max-width:490px){
- body.binary #quick-days button small{letter-spacing:-.04em}
- body.binary #quick-days button{padding:6px 0}
+body.binary #quick-days{max-width:none;margin:0}
+.prob-key{display:flex;align-items:center;gap:12px;line-height:1.3;color:#d3e6de;font-size:.85rem;margin:5px 0 0}
+.prob-key span:first-child{margin-right:auto}
+.prob-key .key-up,.prob-key .key-down{display:inline-flex;align-items:center;gap:5px;color:#eff9f3;font-weight:600}
+.prob-key :is(.key-up,.key-down)::before{content:"";width:8px;height:8px;border-radius:50%;background:#77edba}
+.prob-key .key-down::before{background:#ffaf94}
+#quick-days button.day-pair,#days-duo button.day-pair{
+ display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;
+ padding:5px 3px 4px;line-height:1.25;font-variant-numeric:tabular-nums;
+ container-type:inline-size;container-name:day;white-space:nowrap
 }
-body.binary #odds-confidence{font-size:.88rem}
-body.binary #byline{margin:0}
+.day-date{display:block;text-align:center;font-weight:650;font-size:.86rem;padding:2px 0 3px}
+.day-chance{display:flex;justify-content:center;align-items:baseline;gap:4px;
+ padding:4px 0;border-radius:6px;font-size:.87rem;letter-spacing:-.015em;font-weight:500}
+.day-label{font-size:.78rem}
+.day-number{font-style:normal}
+.day-chance.up{color:#a0e5c8}
+.day-chance.down{color:#ffc5b3}
+.day-chance.higher{font-weight:800}
+#quick-days button.day-pair[aria-pressed=true],body.binary #quick-days button.day-pair[aria-pressed=true]:hover{
+ background:#103e34;color:var(--lime);border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)
+}
+#quick-days button.day-pair[aria-pressed=true] .day-date{font-weight:800}
+#days-duo .day-pair[aria-pressed=false] .up{color:#18684f}
+#days-duo .day-pair[aria-pressed=false] .down{color:#96422d}
+#quick-days .day-chance.up.higher,#days-duo .day-chance.up.higher{background:#8af1c4;color:#073e2a}
+#quick-days .day-chance.down.higher,#days-duo .day-chance.down.higher{background:#ffb79f;color:#592215}
+#days-duo .day-pair[aria-pressed=false] .up.higher{color:#065941;background:#c4f4dd}
+#days-duo .day-pair[aria-pressed=false] .down.higher{color:#92341b;background:#ffdbcd}
+@container day (min-width:83px){
+ .day-chance{padding-inline:5px;justify-content:space-between}
+}
+@container day (max-width:82.99px){
+ .day-label{display:none}
+ .day-chance,.day-date{font-size:clamp(.64rem,28cqi,.9rem)}
+ .day-chance{letter-spacing:-.028em}
+}
+@media(max-width:520px){
+ #quick-days button.day-pair,#days-duo button.day-pair{padding-inline:1px;gap:2px}
+ .prob-key{font-size:.76rem;gap:9px}
+ .day-chance{border-radius:4px}
+}
+@media(max-width:355px){
+ .prob-key{font-size:.69rem;gap:6px}
+ #quick-days button.day-pair,#days-duo button.day-pair{padding-inline:0}
+}
+#scenario-direction{font-variant-numeric:tabular-nums;letter-spacing:-.015em}
 @media(max-width:800px){
  body.binary #outlook #primary-odds{gap:8px}
  body.binary #outlook #odds-panel{margin:0}
@@ -1155,7 +1191,6 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
 }
 @media(max-width:510px){
  #days-duo strong{display:block;font-size:clamp(.66rem,2.9vw,.84rem);white-space:pre-line}
- #days-duo strong:is(.neg,.pos){line-height:1.35;margin-top:3px;font-size:clamp(.65rem,3.05vw,.9rem);letter-spacing:-.04em;white-space:nowrap}
  #days-duo button{padding:6px 0}
  #days-duo small{font-size:clamp(.65rem,3vw,.78rem)}
  #chart-key div{font-size:clamp(.72rem,3.3vw,.85rem);padding:9px 7px}
@@ -1521,7 +1556,18 @@ function lean(s){
  return {up:dec(up/10)+'%',down:dec(down/10)+'%',side,
          label:side>0?'Nghiêng tăng':side<0?'Nghiêng giảm':'Chưa rõ chiều'};
 }
-// A signed price change from the same origin on every tab, not the odds of that branch.
+// Both rows use the same rounded conditional probabilities as the two price cards.
+function dayButton(day,i,s){
+ const {up,down}=lean(s),leader=Math.sign(Math.round(s.rise*1000)-500);
+ const row=(side,name,value)=>'<span aria-hidden="true" class="day-chance '+(side>0?'up':'down')+
+  (leader===side?' higher':'')+'"><span class="day-label">'+name+'</span><span class="day-number">'+value+'</span></span>';
+ const label='T+'+(i+1)+' · '+full(day.date)+' · Nếu giá đổi, tăng '+up+', giảm '+down+
+  (leader===0?' · Hai chiều bằng nhau':leader>0?' · Tăng cao hơn':' · Giảm cao hơn');
+ return '<button class="day-pair" type="button" data-day="'+(i+1)+'" aria-pressed="'+(i+1===n)+
+  '" aria-label="'+label+'" title="'+label+'"><span class="day-date">'+short(day.date)+'</span>'+
+  row(1,'Tăng',up)+row(-1,'Giảm',down)+'</button>';
+}
+// The selected scenario's price change remains separate from its probability.
 function scenarioChange(base,s){
  return lean(s).side && s.price!=null ? delta(base,s.price) : '—';
 }
@@ -1565,10 +1611,7 @@ function present(a,f,ref){
  txt('p-size',money(f.size)+' đ/kg');
  ['p-rise','p-even','p-fall'].forEach((id,i)=>{txt(id,dec(units[i]/10)+'%');$(id+'-bar').style.width=units[i]/10+'%'});
  const active=document.activeElement?.closest('#quick-days button');
- html('quick-days',a.days.map((day,i)=>{
-  const step=lean(series[i]).side,change=scenarioChange(a.base,series[i]);
-  return '<button type="button" data-day="'+(i+1)+'" aria-pressed="'+(i+1===n)+'" aria-label="T+'+(i+1)+' · '+full(day.date)+' · '+(step?change+' so với giá gốc, kịch bản ưu tiên':'Chưa rõ chiều')+'">'+short(day.date)+'<small aria-hidden="true" class="'+(step>0?'k-rise':step<0?'k-fall':'')+'">'+change+'</small></button>';
- }).join(''));
+ html('quick-days',a.days.map((day,i)=>dayButton(day,i,series[i])).join(''));
  if(active)$('quick-days').children[n-1].focus({preventScroll:true});
  $('copy-odds').hidden=true;
  txt('send-odds','Chia sẻ dự báo');
@@ -1679,13 +1722,10 @@ function renderChart(a){
   return '<div class="'+(l.dir>0?'pos':'neg')+(l.main?' favored':'')+'"><b>'+(l.dir>0?'↗ Tăng':'↘ Giảm')+' '+p+'</b><strong>'+amount(l.prices[n])+'</strong><small>'+delta(a.base,l.prices[n])+'</small></div>';
  }).join(''):'');
  $('chart-key').hidden=!both;
- html('days-duo',a.days.map((d,i)=>{
-   const t=lean(series[i]),tone=t.side>0?'pos':t.side<0?'neg':'';
-   const label=both?scenarioChange(a.base,series[i]):money(d.price);
-   return '<button type="button" data-day="'+(i+1)+'" aria-pressed="'+(n===i+1)+'" aria-label="'+full(d.date)+' · '+(both?(t.side?label+' so với giá gốc, kịch bản ưu tiên':'Chưa rõ chiều'):label+' đ/kg')+'"><small>'+short(d.date)+'</small><strong class="'+(both?tone:'')+'">'+label+'</strong></button>';
- }).join(''));
+ html('days-duo',a.days.map((day,i)=>both?dayButton(day,i,series[i]):
+   '<button type="button" data-day="'+(i+1)+'" aria-pressed="'+(n===i+1)+'" aria-label="'+full(day.date)+' · '+amount(day.price)+'"><small>'+short(day.date)+'</small><strong>'+money(day.price)+'</strong></button>').join(''));
  if(activeDay)$('days-duo').children[n-1].focus({preventScroll:true});
- txt('plot-read',both?'Nét liền là giá thực tế. Từ giá gốc '+amount(a.base)+', hai nét đứt thể hiện kịch bản tăng và giảm. Nét đậm hơn là chiều mô hình nghiêng về nếu giá đổi. Phần trăm dưới mỗi ngày là mức thay đổi của nhánh ưu tiên so với giá gốc.':
+ txt('plot-read',both?'Nét liền là giá thực tế. Từ giá gốc '+amount(a.base)+', hai nét đứt thể hiện kịch bản tăng và giảm. Nét đậm hơn là chiều mô hình nghiêng về nếu giá đổi. Mỗi ngày có hai xác suất nếu giá đổi. Dòng trên là tăng, dòng dưới là giảm. Bên cao hơn được tô nổi bật.':
   (!complete?'Chưa đủ mẫu để vẽ cả hai kịch bản. ':'')+'Nét liền là giá thực tế. Nét đứt là dự báo trực tiếp dùng để tính tư vấn và đối chiếu sau này.');
 }
 function sourceLink(url,label){
@@ -1831,6 +1871,7 @@ function start(d){
  $('area').replaceChildren(...names.map((name,i)=>new Option(name+(i>=3?' · tham chiếu':''),i)));
  // Reuse the original price card and artwork, keeping probabilities one click away.
  $('estimate').remove();
+ $('quick-days').insertAdjacentHTML('beforebegin','<div class="prob-key"><span>Xác suất nếu giá đổi</span><span class="key-up">Tăng</span><span class="key-down">Giảm</span></div>');
  html('old-price','Dự báo trực tiếp · <span class="quote"><strong id="forecast-num"></strong> đ/kg <span id="direct-change"></span></span><span class="divider"> · </span><span id="duo-live"></span>');
  for(const id of ['controls','app','quick-days','odds-panel','old-price','to-chart','disclose'])$(id).hidden=false;
  const links=$('to-chart').parentElement;
