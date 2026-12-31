@@ -786,7 +786,7 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
 .pulse-body{padding:16px 0 24px}
 .pulse-body a{color:var(--green);font-weight:600}
 .p-row{display:flex;gap:8px;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
-.p-row b{text-align:right}
+.p-row b{text-align:right;white-space:nowrap}
 #p-method{padding:22px;border:1px solid var(--line);background:#fff;margin-bottom:24px;border-radius:14px}
 #p-report{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:.95rem}
 #p-report p{margin:8px 0 6px}
@@ -816,6 +816,38 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
 #chart-choice input{accent-color:var(--green);width:18px;height:18px}
 #outlook-date time::before{content:' · '}
 @media(max-width:760px){#outlook-date time{display:block}#outlook-date time::before{content:''}}
+
+.chance-shell{background:#ffffff09;border:1px solid #b3edd038;border-radius:13px;margin-top:4px;padding:16px 18px 12px}
+.chance-rail{display:flex;gap:2px;height:5px;border-radius:8px;overflow:hidden}
+.chance-rail i{border-radius:3px;transition:width .48s ease}
+#p-rise-bar,#pulse dl dt::before{background:#77edba}
+#p-even-bar,#pulse dl div:nth-child(2) dt::before{background:#c0d7e5}
+#p-fall-bar,#pulse dl div:last-child dt::before{background:#ffab94}
+#pulse dl dt::before{content:'';display:inline-block;width:7px;height:7px;margin:0 6px 1px 0;border-radius:50%}
+#pulse .chance-shell dl{background:none;border:none;padding:9px 0;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 2px}
+#pulse .chance-shell dl div:first-child{padding-left:0}
+#pulse .chance-shell dl div:last-child{padding-right:0}
+#pulse .chance-shell dd{font-size:1.36rem}
+.p-bottom{border-top:1px solid #ffffff24;padding-top:10px;color:#d4e6dd;font-size:.85rem;display:flex;flex-wrap:wrap;gap:5px 9px;justify-content:space-between}
+#p-filter{color:var(--lime);font-weight:590}
+#pulse-info .p-prior summary,#pulse-info .cal-details summary{font-size:.91rem;font-weight:650;color:var(--green);padding:6px 0}
+#pulse-info .p-prior{margin:0 0 10px;padding:0;border:0}
+#pulse-info .cal-details{border:0;border-top:1px solid var(--line);margin:10px 0 0;padding:8px 0 0;border-radius:0}
+#pulse-info .cal-details p{max-width:none;margin:8px 0}
+#p-compare{max-width:690px}
+@media(max-width:420px){.p-row b{font-size:.91rem}.p-row small{line-height:1.55}.p-row{gap:5px}}
+#p-compare th,#p-compare td{font-size:.88rem;padding:9px 8px}
+#p-live{color:var(--green)}
+#p-audit{border:0;padding-top:3px}
+@media(max-width:600px){
+ .chance-shell{padding:12px 10px 9px}
+ #pulse .chance-shell dl{padding:6px 0;margin-bottom:4px}
+ #pulse .chance-shell dd{font-size:1.09rem}
+ #pulse .chance-shell dt{font-size:.76rem}
+ .p-bottom{font-size:.745rem;padding-top:7px}
+ #p-compare th,#p-compare td{font-size:.78rem;padding:8px 4px;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.chance-rail i{transition:none}}
 </style></head><body>
 <div class="top"><svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#13463b" d="M0 92Q150 30 330 74T640 58T930 40T1200 70V150H0"/><path fill="#185244" d="M0 122Q220 70 430 108T800 88T1200 104V150H0"/><path fill="#1f6150" d="M0 142Q260 112 520 134T980 118T1200 132V150H0"/></svg>
 <div class="wrap">
@@ -833,8 +865,12 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
 </div>
 <div id="quick-days" role="group" aria-label="Chọn ngày dự báo" hidden></div>
 <div id="pulse" hidden>
- <div class="pulse-caption">Phân tích thử nghiệm <a href="#pulse-info" id="read-pulse">Cách tính <span aria-hidden="true">↘</span></a></div>
- <dl><div><dt>Xác suất đổi giá</dt><dd id="p-change"></dd></div><div><dt id="p-sign">Nếu đổi giá</dt><dd id="p-up"></dd></div><div><dt>Biên độ điển hình</dt><dd id="p-size"></dd></div></dl>
+ <div class="pulse-caption">Xác suất thử nghiệm <a href="#pulse-info" id="read-pulse">Cách tính <span aria-hidden="true">↘</span></a></div>
+ <div class="chance-shell">
+  <div class="chance-rail" aria-hidden="true"><i id="p-rise-bar"></i><i id="p-even-bar"></i><i id="p-fall-bar"></i></div>
+  <dl><div><dt>Tăng</dt><dd id="p-rise"></dd></div><div><dt>Đứng giá</dt><dd id="p-even"></dd></div><div><dt>Giảm</dt><dd id="p-fall"></dd></div></dl>
+  <div class="p-bottom"><span id="p-filter"></span><span>Biên độ nếu đổi · <b id="p-size"></b></span></div>
+ </div>
 </div>
 <div id="odds-panel" hidden>
  <div id="primary-odds" aria-live="polite"></div>
@@ -861,10 +897,14 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
 <details id="pulse-info" hidden>
  <summary><span><b>Giá thu mua &amp; cung cầu</b><small id="spot-ref"></small></span></summary>
  <div class="pulse-body">
-  <div><h3 id="spot-title"></h3><div id="spot-list"></div><p class="fine">Giờ Việt Nam. Giá tham khảo có thể khác giá gốc của Sở. Mỗi dòng ghi lần đọc gần nhất của một nguồn, không xác nhận giao dịch thực tế.</p></div>
+  <div><h3 id="spot-title"></h3><div id="spot-list"></div><p id="spot-flag" class="fine"></p><p class="fine">Giờ Việt Nam. Giá tham khảo từ các bảng công khai, có thể khác giá giao dịch thực tế.</p></div>
   <div><h3>Xuất khẩu Việt Nam</h3><div id="p-trade"></div><p class="fine" id="balance"></p></div>
  </div>
- <div id="p-method"><h3 id="p-heading"></h3><div id="p-report"></div><p class="fine" id="p-audit"></p></div>
+ <div id="p-method"><h3 id="p-heading"></h3><div id="p-report"></div>
+  <details class="cal-details"><summary>So sánh trước và sau hiệu chỉnh</summary>
+   <div id="p-compare"></div><p id="p-evidence"></p><p class="fine" id="p-rules"></p>
+   <h3>Theo dõi trên dữ liệu mới</h3><p id="p-live" class="fine"></p>
+  </details><p class="fine" id="p-audit"></p></div>
 </details>
 <details id="alt-week" hidden><summary>Kịch bản tăng giảm của 7 ngày</summary>
 <section id="huong" hidden aria-labelledby="bi-heading">
@@ -3585,20 +3625,46 @@ function pulseUI(a,f,stale){
  txt('forecast-step',(diff>0?'↗ ':diff<0?'↘ ':'')+pricePct(a.base,direct));
  $('forecast-step').dataset.sign=Math.sign(diff);
  txt('estimate-ref','Giá gốc '+money(a.base)+' đ/kg ngày '+short(data.origin)+
-    (stale?' · Dữ liệu chưa mới':'')+(call*diff<0?' · Hai mô hình trái chiều':diff===0?' · Chưa rõ xu hướng':''));
- txt('p-change',pct(sample.change));
- const up=sample.up>=.5;
- txt('p-sign',(up?'Tăng':'Giảm')+' nếu đổi giá');
- txt('p-up',pct(up?sample.up:1-sample.up));
+    (stale&&today()===data.origin?' · Dữ liệu chưa mới':'')+(call*diff<0?' · Hai mô hình trái chiều':diff===0?' · Chưa rõ xu hướng':''));
+ const [prob,signal,rises,raw,cal,issued,correct,live,same]=sample.check;
+ const distribution=oddsOf([sample.change*prob,1-sample.change,sample.change*(1-prob)]);
+ ['p-rise','p-even','p-fall'].forEach((id,i)=>{
+  txt(id,pct(distribution[i]));
+  $(id+'-bar').style.width=(distribution[i]*100)+'%';
+ });
+ txt('p-filter',stale?'Chờ giá gốc mới':signal>0?'Nghiêng tăng nếu đổi giá':signal<0?'Nghiêng giảm nếu đổi giá':'Chưa rõ chiều');
  txt('p-size',money(sample.size)+' đ/kg');
- const quotes=src.quotes[index], recent=quotes.at(-1);
+ const quotes=src.quotes[index], recent=quotes.at(-1), date=src.dates[index];
  const latest=[...new Map(quotes.map(r=>[r[2],r])).values()];
- const readings=key=>quotes.filter(r=>r[2]===key).map(r=>r[1]+' · '+money(r[0])+' đ/kg');
- txt('spot-ref',recent?a.name+' · '+money(recent[0])+' đ/kg · đọc '+recent[1]+' ngày '+short(data.origin):'Chưa có giá thu mua ngày '+short(data.origin));
- txt('spot-title',a.name+' · '+full(data.origin));
+ const levels=latest.map(r=>r[0]), lo=Math.min(...levels),hi=Math.max(...levels);
+ const quoteText=recent?money(lo)+(lo!==hi?' – '+money(hi):'')+' đ/kg':'Chưa có giá';
+ txt('spot-ref',a.name+' · '+quoteText+(recent?' · '+recent[1]+' ngày '+short(date):''));
+ txt('spot-title',a.name+(date?' · '+full(date):''));
  const link=(url,label)=>'<a href="'+encodeURI(url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
- html('spot-list',latest.map(([price,time,source,url,pub])=>'<div class="p-row"><span>'+link((source==='board'?'https://giacaphe.com/':'https://congthuong.vn/')+url,source==='board'?'Y5Cafe':'Báo Công Thương')+
-   '<small>'+(pub?'Đăng '+pub+' · ':'')+'Đọc '+time+'</small>'+(readings(source).length>1?'<small>'+readings(source).slice(0,-1).join('<br>')+'</small>':'')+'</span><b>'+money(price)+' đ/kg</b></div>').join('')||'Chưa ghi nhận giá đúng địa bàn và ngày.');
+ const providers={board:['https://giacaphe.com/','Y5Cafe'],bulletin:['https://congthuong.vn/','Báo Công Thương'],
+   ndv:['https://nongdanviet.vn/','Nông Dân Việt'],ns247:['https://www.gianongsan247.com/','Giá Nông Sản 247']};
+ html('spot-list',latest.map(([price,time,source,url,pub,check])=>{
+  const [host,label]=providers[source];
+  const history=quotes.filter(r=>r[2]===source).slice(0,-1);
+  const mark=pub?(source==='bulletin'?'Đăng ':check!==pub.slice(11)||!pub.startsWith(date)?'Giá đổi lần cuối ':'Cập nhật ')+pub.slice(11)+' ngày '+short(pub.slice(0,10))+'<br>':'';
+  return '<div class="p-row"><span>'+link(host+url,label)+'<small>'+mark+(check?'Đối chiếu '+check+' · ':'')+'Đọc '+time+'</small></span><b>'+money(price)+' đ/kg</b></div>'+
+   (history.length?'<details class="p-prior"><summary>'+history.length+' lần đọc trước</summary>'+history.map(r=>'<small>'+r[1]+' · '+money(r[0])+' đ/kg</small>').join('')+'</details>':'');
+ }).join('')||'Chưa ghi nhận giá đúng địa bàn và ngày.');
+ txt('spot-flag',!date?'':(lo!==hi?'Các nguồn lệch '+money(hi-lo)+' đ/kg. ':'')+
+    (date>data.origin?'Bảng giá mới hơn ngày gốc dự báo '+short(data.origin)+'. Giá mới chưa được dùng để tính lại dự báo.':'Giá tham khảo có thể khác giá gốc do Sở công bố.'));
+ const moving=sample.moving;
+ const checked=live[1]?'Đã có giá thực tế cho '+live[1]+'/'+live[0]+' dự báo, trong đó '+live[2]+' lần giá đổi. '+
+    (live[3]?'Đúng chiều '+live[4]+'/'+live[3]+' lần có tín hiệu và giá đổi.':'Chưa có tín hiệu đủ điều kiện chấm chiều.'):
+    live[0]?'Đã ghi '+live[0]+' dự báo, đang chờ giá thực tế.':'Chưa có dự báo mới ghi đúng ngày để chấm.';
+ txt('p-live',checked);
+ txt('p-evidence',issued?'Sau khi lọc, đúng '+correct+'/'+issued+' lần ('+pct(correct/issued)+'). Trên cùng mẫu, mô hình ban đầu đúng '+same+'/'+issued+' lần. Có tín hiệu ở '+pct(issued/moving)+' số lần giá thực sự đổi.':'Bộ lọc chưa đưa ra hướng ở lần đổi giá nào trong '+moving+' lần.');
+ html('p-compare',table(['Chiều khi giá đổi','Ban đầu','Hiệu chỉnh'],[
+   ['Đúng khi tăng',raw[0]+'/'+rises,cal[0]+'/'+rises],
+   ['Đúng khi giảm',raw[1]+'/'+(moving-rises),cal[1]+'/'+(moving-rises)],
+   ['Xác suất 50/50',raw[2],cal[2]],
+   ['Điểm Brier',dec(raw[3],4),dec(cal[3],4)]
+ ]));
+ txt('p-rules','Điểm Brier càng thấp càng tốt. Mốc đoán 50/50 là 0,25. Bảng tính trên tất cả các lần đổi giá, không tính hòa là đúng. Chỉ báo chiều khi đủ 60 ngày có biến động, xác suất một phía từ 55% và điểm Brier ban đầu trên dữ liệu trước tháng dự báo dưới 0,25. Đã dùng '+row.days+' ngày có kết quả đến '+full(row.trained)+'.');
  const month=src.month.slice(5,7)+'/'+src.month.slice(0,4);
  html('p-trade','<div class="p-row"><span>'+(crop==='coffee'?'Cà phê các loại':'Hồ tiêu')+' · '+month+'<small>'+link('https://www.nso.gov.vn/'+src.url,'Cục Thống kê')+' · Có từ '+full(src.available)+'</small></span><b>'+money(src.tonnes)+' tấn<small>'+dec(src.usd/1e6,1)+' triệu USD</small></b></div>');
  html('balance',crop==='coffee'?
@@ -3608,11 +3674,11 @@ function pulseUI(a,f,stale){
  const s=sample,names=['Dữ liệu gốc','Thêm xuất khẩu','Thêm giá thu mua','Thêm cả hai nguồn'];
  const results=[
  ['Giá có thay đổi?', 'Nhận ra '+s.detected+'/'+s.moving+' lần thay đổi.'+(s.n>s.moving?' Báo nhầm '+s.false+'/'+(s.n-s.moving)+' lần đứng giá.':' Không có lần đứng giá để kiểm tra.')],
- ['Nếu thay đổi, theo chiều nào?', 'Xác suất tăng '+pct(s.up)+' · giảm '+pct(1-s.up)+'. Đúng '+s.hits+'/'+s.moving+' lần ('+pct(s.hits/s.moving)+').'],
+ ['Nếu thay đổi, theo chiều nào?', 'Sau hiệu chỉnh, tăng '+pct(prob)+' · giảm '+pct(1-prob)+'. Mô hình ban đầu đúng '+s.hits+'/'+s.moving+' lần ('+pct(s.hits/s.moving)+').'],
  ['Nếu thay đổi, bao nhiêu?', 'Sai số biên độ trung bình '+money(s.error)+' đ/kg trên '+s.moving+' lần thay đổi.']
  ];
  html('p-report',results.map(([title,note],i)=>'<div><b>'+title+'</b><small>'+names[row.pick[i]]+'</small><p>'+note+'</p></div>').join(''));
- txt('p-audit','Tính lại trên các cặp giá có từ 04/02/2026 đến '+full(data.origin)+' trên '+s.n+' cặp giá cách nhau đúng '+n+' ngày. Ngưỡng phân loại 50%. Chỉ chấm chiều và biên độ khi giá thực sự đổi. Chọn nguồn trên 2025, huấn luyện theo tháng với kết quả đã biết đến '+full(row.last)+'. Bản tin cũ dùng giờ công bố hoặc sửa bài, bản tin mới dùng giờ ghi nhận đến 16:30. Số liệu năm chỉ để tham khảo. Ba ước tính thử nghiệm được đánh giá riêng với dự báo giá trực tiếp.');
+ txt('p-audit','Tính lại trên các cặp giá có từ 04/02/2026 đến '+full(data.origin)+' trên '+s.n+' cặp giá cách nhau đúng '+n+' ngày. Xác suất tăng trên đầu trang bằng xác suất thay đổi nhân với xác suất tăng có điều kiện. Tính tương tự cho giảm. Ngưỡng phân loại ban đầu 50%. Chỉ chấm chiều và biên độ khi giá thực sự đổi. Chọn nguồn trên 2025, huấn luyện theo tháng với kết quả đã biết đến '+full(row.last)+'. Bản tin cũ dùng giờ công bố hoặc sửa bài, bản tin mới dùng giờ ghi nhận đến 16:30. Số liệu năm chỉ để tham khảo. Ba ước tính thử nghiệm được đánh giá riêng với dự báo giá trực tiếp.');
 }
 
 function pointStudy(a){
@@ -3781,8 +3847,8 @@ function render(){
  txt('verdict',s1.state==='call'?(s1.dir>0?'▲':'▼')+' Bản tin '+lowerDay(a.days[0].date)+' '+short(a.days[0].date)+' nghiêng về '+way(s1.dir)+'.':probabilityText(a,f));
  txt('lead',s1.why+(s1.state==='call'?' Đây là bản tin bắt kịp giá London, không phải đoán trước thị trường. Các ngày sau đó thì trang chưa đoán được hướng.':' Chiều giá thực tế vẫn có thể khác.'));
  txt('byline','Bản tin '+lowerDay(data.origin)+' '+full(data.origin));
- txt('stamp','Cập nhật '+data.generated.slice(11,16)+' · '+full(data.generated.slice(0,10))+' (VN)');
- html('status',(data.backup?note('Không kết nối được kho dữ liệu. Đang hiển thị bản dự phòng ngày '+full(data.origin)+'.'):old?note('Thiếu bản tin '+full(expected())+'. Giá gần nhất đang là ngày '+full(data.origin)+', không dùng để giao dịch.'):stale?note(today()===data.origin?'Giá gần nhất đã có cho hôm nay, nhưng một số nguồn bổ trợ chưa cập nhật. Chỉ dùng để tham khảo.':'Giá gần nhất lấy từ bản tin mới nhất, '+weekday(data.origin).replace('Thứ','thứ')+' '+full(data.origin)+'. Sở thường công bố giá vào chiều các ngày làm việc.').replace('class="tip"','class="tip info"'):'')+(!local?note('Thiếu báo giá tại '+region+'. Các mức dự báo được ước tính từ địa bàn khác, chưa đủ căn cứ để tư vấn mua bán.'):''));
+ txt('stamp','Tính lúc '+data.generated.slice(11,16)+' · '+full(data.generated.slice(0,10))+' (VN)');
+ html('status',(data.backup?note('Không kết nối được kho dữ liệu. Đang hiển thị bản dự phòng ngày '+full(data.origin)+'.'):old?note('Thiếu bản tin '+full(expected())+'. Giá gần nhất đang là ngày '+full(data.origin)+', không dùng để giao dịch.'):stale?note(today()===data.origin?'Giá gần nhất đã có cho hôm nay, nhưng một số nguồn bổ trợ chưa cập nhật. Chỉ dùng để tham khảo.':'Giá gốc từ Sở ngày '+full(data.origin)+'. Mở “Giá thu mua & cung cầu” để đối chiếu báo giá trong ngày.').replace('class="tip"','class="tip info"'):'')+(!local?note('Thiếu báo giá tại '+region+'. Các mức dự báo được ước tính từ địa bàn khác, chưa đủ căn cứ để tư vấn mua bán.'):''));
  html('base','<div class="label">'+(local?'Giá gần nhất · '+lowerDay(data.origin)+' '+orig:'Giá tại chỗ')+'</div><div class="value">'+(local?money(a.base)+' <small>đ/kg</small>':'Chưa có giá')+'</div>'+(local?'':'<span class="flag">Ước tính liên vùng</span>'));
  const reach=span(f), dayName=lowerDay(f.date)+' '+target;
  html('target',!local?tile('Ước tính '+dayName,f.price,'Suy ra từ địa bàn khác'):

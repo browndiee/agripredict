@@ -12,4 +12,6 @@ Bảng mở rộng dưới biểu đồ cho biết sai số và số lần nhậ
 
 Ở T+1 của hồ tiêu, mức giá nếu tăng hoặc giảm dùng trung vị thay đổi cùng chiều trong 365 ngày trước tháng dự báo. Mở bảng so sánh để đọc đánh giá riêng trên 169 lần giá thay đổi. Mức giá theo một kịch bản chưa xác nhận rằng kịch bản đó sẽ xảy ra.
 
+Các tỷ lệ thử nghiệm tăng, đứng giá và giảm cộng lại bằng 100%. Xác suất tăng bằng xác suất đổi giá nhân với xác suất tăng khi đã đổi. Mở **Cách tính → So sánh trước và sau hiệu chỉnh** để xem tỷ lệ phát tín hiệu, số lần đúng trên cùng mẫu và sổ theo dõi từ ngày triển khai. Bảng thu mua có thời điểm riêng và có thể mới hơn ngày dự báo.
+
 Số liệu phục vụ nghiên cứu, không bảo đảm dự báo đúng hoặc giao dịch có lãi. Bản tin email giữ nội dung giá đã công bố.
