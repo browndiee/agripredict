@@ -957,6 +957,17 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
 </div></div>
 
 <style>
+.weighted{padding:16px 18px;background:#f3f7f4;border-radius:14px;margin:18px 0}
+#duo .weighted h3{margin:0}
+.weighted .mix{display:flex;gap:8px 16px;flex-wrap:wrap;color:#234537;font-size:.88rem}
+.weighted .mix span::before{content:'';display:inline-block;width:9px;height:9px;background:var(--tone);margin-right:6px;border-radius:50%}
+.weighted .slices{display:flex;gap:2px;height:8px;border-radius:5px;overflow:hidden;margin:13px 0}
+.weighted .slices i{background:var(--tone)}
+#duo #weighted-breakdown{border:0;padding:0}
+#duo #weighted-breakdown summary{padding:7px 0 0;font-size:.9rem;font-weight:600;color:var(--green)}
+#duo .weighted p{font-size:.89rem}
+#duo .weighted table{background:white}
+@media(max-width:520px){.weighted{padding:14px 10px}#duo .weighted table td,#duo .weighted table th{font-size:.77rem}.weighted .mix{gap:5px 10px;font-size:.8rem}}
 body.compact-price #disclose::after{content:none}
 .duo-bar{display:flex;gap:26px;align-items:center;min-height:58px;overflow:auto;font-size:.94rem}
 .duo-bar a{white-space:nowrap;color:var(--soft);text-decoration:none;padding:16px 0;border-bottom:3px solid transparent}
@@ -1050,11 +1061,24 @@ body.compact-price #disclose{display:inline-flex}
 <h3>Kết quả theo kỳ đang xem</h3><div id="metrics" class="duo-metrics"></div>
 <p id="duo-hits"></p><p class="small" id="score-detail"></p>
 <h3>Mô phỏng sau phí</h3><div id="duo-pay"></div><p class="small" id="duo-risk"></p>
+<div id="weighted-review" class="weighted">
+ <h3>Đổi trọng số có tốt hơn?</h3>
+ <p id="weighted-result"></p>
+ <div id="weighted-table"></div>
+ <p id="weighted-risk" class="small"></p>
+ <details id="weighted-breakdown"><summary>5 tiêu chí chọn mô hình</summary>
+  <div class="slices" id="weight-strip" aria-hidden="true"></div><div id="weights" class="mix"></div>
+  <p id="weighted-summary"></p>
+  <p id="weighted-folds" class="small"></p>
+  <p class="small">Thử lần lượt 7 mô hình chính rồi 6 phương án dự phòng trên 8 quý. Chấm sau phí theo ba vai trò và ba mức phí. Chỉ dùng kết quả đã công bố trước mỗi mốc chọn. Bộ lọc giá tiêu áp dụng sau bước xếp hạng.</p>
+  <div id="weighted-fees"></div><p class="small">Chênh lệch bình quân so với giao dịch ngay, đ/kg ở mức phí chuẩn, tính trên các lô có giá đích của cả bảy kỳ. Không cộng lợi ích các kỳ. Đây là kết quả mô phỏng.</p>
+ </details>
+</div>
 <h3>So sánh trên cùng dữ liệu</h3><div id="duo-grid"></div>
-<p class="small">Điểm chọn năm 2024–2025 và Brier ba trạng thái càng thấp càng tốt. Cột cân bằng là trung bình tỷ lệ nhận đúng tăng và giảm, bỏ qua giá đứng. Brier và độ chính xác cân bằng được tính đều theo ngày gốc, mặt hàng và kỳ hạn. Chỉ hai mô hình đã khóa được dùng để dự báo.</p>
+<p class="small">Điểm chọn năm 2024–2025 càng cao càng tốt, tối đa 100. Điểm Brier 2026 đo sai số xác suất ba trạng thái, càng thấp càng tốt. Cột cân bằng là trung bình tỷ lệ nhận đúng tăng và giảm, bỏ qua giá đứng. Brier và độ chính xác cân bằng được tính đều theo ngày gốc, mặt hàng và kỳ hạn. Chỉ hai mô hình đã khóa được dùng để dự báo.</p>
 <p class="small" id="duo-period"></p></details>
 <details id="theo-doi"><summary><span>Dự báo so với giá thực tế<small id="audit-note"></small></span></summary>
-<div id="audit-grid"></div><p class="small">Ghi dự báo một lần theo giờ Việt Nam. Chỉ đối chiếu khi có giá chính thức đúng ngày đích. Dấu gạch ngang là chưa có giá để chấm. Không thay bằng giá phiên sau.</p></details>
+<div id="audit-grid"></div><p class="small">Sổ trọng số mới bắt đầu ngày 31/12/2026, tách khỏi lần phát hành trước đó trong ngày. Ghi một lần theo giờ Việt Nam. Chỉ đối chiếu khi có giá chính thức đúng ngày đích. Dấu gạch ngang là chưa có giá để chấm. Không thay bằng giá phiên sau.</p></details>
 <footer id="duo-source"></footer>
 </main></div>
 <script>
@@ -1427,17 +1451,40 @@ function decision(a,f,r){
  }),role));
  txt('duo-risk','Phí '+['50%','chuẩn','150%'][fee]+' · Chênh lệch bình quân so với giao dịch ngay trên '+r.trade.n+'/'+r.trade.planned+' lô có giá đích, kể cả lô giữ nguyên quyết định. Lô cùng địa bàn và kỳ hạn không chồng nhau, bỏ ngày đích cuối tuần. Khi thiếu tín hiệu đối chiếu, mô phỏng không hoãn giao dịch. Đây là mô phỏng, chưa tính chênh lệch giá thực khớp.');
 }
+function weightedUI(){
+ const cfg=data.selection, review=cfg.comparison[crop], old=review.old, next=review.new;
+ const name=crop==='coffee'?'Robusta':'Hồ tiêu',diff=next.hits-old.hits,mae=next.mae-old.mae;
+ const labels=['Đúng chiều','Sau phí','Sai số giá','Xác suất','Ổn định'];
+ const tones=['#165d49','#478661','#768e3e','#bf7a32','#657e9e'];
+ const w=['direction','economic','price','probability','stability'].map(k=>cfg.weights[k]);
+ html('weight-strip',w.map((v,i)=>'<i style="flex:'+v+';--tone:'+tones[i]+'"></i>').join(''));
+ html('weights',w.map((v,i)=>'<span style="--tone:'+tones[i]+'">'+labels[i]+' <b>'+v+'%</b></span>').join(''));
+ txt('weighted-result',name+' · Gộp T+1 đến T+7 và ba địa bàn. So với thứ tự cũ, '+(diff>0?'đúng thêm ':diff<0?'đúng ít hơn ':'không đổi, chênh ')+Math.abs(diff)+' lần khi giá đổi, sai số giá '+(mae<0?'giảm ':'tăng ')+dec(Math.abs(mae),2)+' đ/kg.');
+ html('weighted-table',grid(['Chỉ tiêu','Trước','Hiện tại'],[
+  ['Đúng chiều',pct(old.hits/review.moving),pct(next.hits/review.moving)],
+  ['Đúng 3 trạng thái',pct(old.class_hits/review.n),pct(next.class_hits/review.n)],
+  ['Sai số đ/kg',money(old.mae),money(next.mae)],
+  ['Brier',dec(old.brier,4),dec(next.brier,4)]
+ ]));
+ txt('weighted-risk','Có '+money(review.n)+' cặp giá, gồm '+money(review.moving)+' cặp đổi giá. Khoảng 95% cho thay đổi tỷ lệ đúng chiều từ '+dec(review.direction_ci[0])+' đến '+dec(review.direction_ci[1])+' điểm phần trăm. Chưa thể kết luận độ chính xác tăng ổn định.');
+ const candidates=data.ranks.filter(a=>!['pair','prior'].includes(a[0])).sort((a,b)=>b[1]-a[1]);
+ txt('weighted-summary',models[data.primary]+' đứng đầu với '+dec(candidates[0][1],2)+'/100 điểm. Khi xét thêm '+models[data.backup]+' lúc cần, cặp đạt '+dec(data.ranks.at(-1)[1],2)+'/100. Đây là điểm xếp hạng, không phải xác suất đúng.');
+ const count=cfg.quarters.filter(q=>q.main===data.primary&&q.backup===data.backup).length;
+ txt('weighted-folds','Chọn lại ở đầu từng quý năm 2025 cho cùng cặp '+count+'/4 lần. Khi hồi cứu 2026, điểm sau lọc của cả hai mặt hàng là '+dec(cfg.score[1],2)+' so với '+dec(cfg.score[0],2)+' trước đây. Mô hình phụ được dùng ở '+money(cfg.switched)+'/'+money(cfg.n)+' cặp đã có giá đích.');
+ html('weighted-fees',grid(['Sau phí','Trước','Hiện tại'],review.fees.map(([a,b],i)=>[roles[i],dec(a),dec(b)])));
+}
 function proof(a,f,r){
+ weightedUI();
  const diff=f.price-a.base,raw=f.raw-a.base,weak=f.checked&&f.model===data.primary;
  const why=f.model===data.backup?'Mô hình chính chưa đủ rõ. Mô hình phụ được chọn vì xác suất dẫn đầu cao hơn ít nhất 4 điểm phần trăm và đạt cả hai ngưỡng.':weak?'Đã kiểm tra mô hình phụ, mức cải thiện chưa đủ nên giữ kết quả chính để tham khảo.':'Mô hình chính đạt ngưỡng. Không gọi mô hình dự phòng cho dòng này.';
  txt('score-note',models[f.model]+' · T+'+n+' · '+r.n+' cặp có giá đích');
  html('duo-method','<span class="duo-tag">'+models[f.model]+'</span><p>'+why+'</p>'+
- '<p class="small">Extra Trees là mô hình chính. Khi xác suất cao nhất dưới 50% hoặc cách hạng hai dưới 12 điểm phần trăm, hệ thống mới xét hồi quy logistic. Mỗi dự báo chỉ dùng một bộ xác suất. Giá dự kiến bằng giá gốc cộng chênh lệch xác suất tăng và giảm nhân với biên độ điển hình, làm tròn 100 đ/kg.</p>'+
+ '<p class="small">Hồi quy logistic là mô hình chính. Khi xác suất cao nhất dưới 50% hoặc cách hạng hai dưới 12 điểm phần trăm, hệ thống mới xét Extra Trees. Mỗi dự báo chỉ dùng một bộ xác suất. Giá dự kiến bằng giá gốc cộng chênh lệch xác suất tăng và giảm nhân với biên độ điển hình, làm tròn 100 đ/kg.</p>'+
  '<p class="small">Với tiêu, giữ giá gốc nếu xác suất tăng và giảm cách nhau dưới 30 điểm phần trăm. '+(diff!==raw?'Ước tính trước khi lọc là '+money(f.raw)+' đ/kg. ':'')+'Giữ mốc tham chiếu không có nghĩa là chắc chắn đứng giá.</p>');
  html('metrics',[['Đúng 3 trạng thái',pct(r.hits/r.n)],['Đúng chiều khi giá đổi',pct(r.correct/r.changed)],['Sai số bình quân',money(r.mae)+' đ/kg']].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join(''));
  txt('duo-hits','Trong '+r.changed+' cặp đổi giá, mô hình nhận đúng '+r.upHit+'/'+r.up+' lần tăng và '+r.downHit+'/'+r.down+' lần giảm. Trong '+r.calls+' lần đủ ngưỡng nêu chiều, đúng '+r.callHits+' lần kể cả khi thực tế đứng giá.');
  txt('score-detail','Sai số khi giữ nguyên giá gốc là '+money(r.baseline)+' đ/kg. Điểm Brier '+dec(r.brier,4)+' so với '+dec(r.prior,4)+' theo tần suất lịch sử. Bảng này tính chung ba địa bàn, không phải xác suất đúng của một lần dự báo.');
- html('duo-grid',grid(['Mô hình','Điểm chọn','Brier 2026','Cân bằng'],data.ranks.map(([name,loss,brier,scaled,acc,ba])=>[models[name],dec(loss,4),dec(brier,4),pct(ba)]),data.ranks.length-1));
+ html('duo-grid',grid(['Mô hình','Điểm chọn','Brier 2026','Cân bằng'],[...data.ranks.slice(0,-2).sort((a,b)=>b[1]-a[1]),...data.ranks.slice(-2)].map(([name,loss,brier,scaled,acc,ba])=>[models[name],dec(loss,2),dec(brier,4),pct(ba)]),data.ranks.length-1));
  txt('duo-period','Kiểm định cuốn chiếu theo tháng từ '+full(data.start)+' đến '+full(data.through)+'. Chỉ học nhãn được công bố trước tháng dự báo. Năm 2026 đã được xem khi nghiên cứu, cần đối chiếu thêm trên giá mới.');
  const actual=f.records.filter(t=>t[4]!=null),mae=actual.reduce((s,t)=>s+Math.abs(t[3]-t[4]),0)/actual.length;
  txt('audit-note',a.name+' · T+'+n+' · '+actual.length+'/'+f.records.length+' lần đã có giá'+(actual.length?' · Sai số '+money(mae)+' đ/kg':''));
@@ -1473,7 +1520,7 @@ function showHash(){
 }
 function start(d){
  data=d;
- if(data.version!==2||data.primary!=='extra'||data.backup!=='logit')throw Error('Invalid serving configuration');
+ if(data.version!==3||data.selection?.version!=='weighted-v1'||data.primary!=='logit'||data.backup!=='extra')throw Error('Invalid serving configuration');
  document.body.classList.add('compact-price');
  $('area').replaceChildren(...names.map((name,i)=>new Option(name+(i>=3?' · tham chiếu':''),i)));
  const trend=document.createElement('div');trend.id='duo-live';$('estimate').after(trend);
