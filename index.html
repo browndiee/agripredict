@@ -856,6 +856,32 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
 #mo-hinh-chieu[open]>summary::after,#lg-detail[open]>summary::after{content:'−'}
 #lg-summary{font-weight:470;color:var(--soft);font-size:.875rem}
 .lg-body{padding:0 0 21px}
+.ten-study{margin:20px 0;padding:19px 0 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ten-study h4{margin:0;font-size:1.06rem;letter-spacing:-.018em}
+.ten-study .ten-title{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;justify-content:space-between}
+.ten-study .ten-title small{color:#885b1c}
+.ten-line{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.72fr) minmax(0,.72fr);align-items:center;gap:4px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:.9rem}
+.ten-line span:not(:first-child){text-align:right}
+.ten-line:first-child{color:var(--soft);padding-top:14px;font-size:.83rem}
+.ten-line strong{color:var(--green)}
+#mo-hinh-chieu #ten-cost>summary{color:var(--green);font-size:.96rem;padding:9px 0}
+#mo-hinh-chieu #ten-cost[open]>summary::after{content:'−'}
+.ten-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:6px 0 12px}
+.ten-tools label{display:flex;align-items:center;gap:10px;font-size:.87rem;font-weight:600}
+.ten-tools select{font-size:.89rem;padding:7px 38px 7px 10px;min-height:40px;max-width:100%;background-color:#fff;color:var(--ink);border:1px solid #b2c9be;border-radius:9px}
+#ten-pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ten-card{background:#f4f7f4;border:1px solid #e2ece5;border-radius:12px;display:grid;padding:14px;gap:4px;font-size:.875rem}
+.ten-card strong{font-size:1.27rem;letter-spacing:-.03em;color:var(--green)}
+.ten-card strong.loss{color:#9b492e}
+.ten-card small{font-size:.81rem;line-height:1.45;color:var(--soft)}
+@media(max-width:720px){
+ #ten-pay{grid-template-columns:1fr}
+ .ten-card{grid-template-columns:1fr auto;align-items:center;padding:10px 12px;gap:3px}
+ .ten-card small{grid-column:1/-1}.ten-card strong{font-size:1.03rem}
+ .ten-line,.ten-line:first-child{font-size:.79rem;padding-inline:0;gap:3px;grid-template-columns:1.05fr 1.08fr .8fr .8fr}
+ .ten-line strong{display:block}
+ .ten-tools{gap:7px}.ten-tools label{width:100%;justify-content:space-between}.ten-tools select{width:65%}
+}
 #lg-picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:570px;margin:3px 0 12px}
 #lg-picks button{color:var(--green);background:transparent;min-height:40px;padding:5px 0;font-size:.89rem;line-height:1.2}
 #lg-picks button[aria-pressed=true]{color:white;background:var(--deep);border-color:var(--deep)}
@@ -957,6 +983,24 @@ body.compact-price #to-chart{background:var(--lime);color:var(--deep);border-col
    <p id="lg-coverage"></p>
    <div class="lg-bars" id="lg-bars"></div>
    <p id="lg-reason" class="fine"></p>
+   <div id="ten-study" class="ten-study" hidden>
+    <div class="ten-title"><h4>Thử nghiệm cải thiện dự báo</h4><small>Chưa thay mô hình đang dùng</small></div>
+    <div id="ten-grid"></div>
+    <p id="ten-note" class="fine"></p>
+    <details id="ten-cost">
+     <summary>Hiệu quả mua bán sau phí</summary>
+     <div class="ten-tools">
+      <label>Mô hình <select id="ten-model"><option>Học chung</option><option>Kết hợp 8</option></select></label>
+      <label>Mức phí <select id="ten-fee"><option>50% mức chuẩn</option><option selected>Mức chuẩn</option><option>150% mức chuẩn</option></select></label>
+     </div>
+     <p id="ten-lots" class="fine"></p>
+     <div id="ten-pay" aria-live="polite"></div>
+     <p id="ten-risk" class="fine"></p>
+     <p class="fine">Nông hộ hoãn bán khi điểm tăng từ 55% trở lên. Đại lý và nhà xuất khẩu hoãn mua khi điểm tăng từ 45% trở xuống. Lô còn lại giao dịch ngay, chênh lệch bằng 0. Phí chờ tính theo ngày. Lịch từng địa bàn tránh lô chồng nhau và bỏ ngày đích cuối tuần.</p>
+     <p id="ten-method" class="fine"></p>
+    </details>
+    <p id="ten-tracking" class="fine"></p>
+   </div>
    <div class="lg-aside"><h4>Vì sao mô hình cũ đoán sai trong năm 2026?</h4><p id="lg-cause"></p><p id="lg-matched"></p></div>
    <details id="lg-detail"><summary>So sánh 6 phương án &amp; cách kiểm định</summary>
     <div id="lg-grid"></div><p id="lg-method" class="fine"></p><p id="lg-gap" class="fine"></p>
@@ -3672,10 +3716,42 @@ $('lg-picks').onclick=e=>{
  const button=e.target.closest('button[data-lg]');if(!button)return;
  n=+button.dataset.lg;render();$('lg-picks').querySelector('[aria-pressed=true]').focus({preventScroll:true});
 };
+function tenUI(){
+ const row=data.ten[crop][n-1], base=data.league[crop][n-1];
+ $('ten-study').hidden=!row;
+ if(!row)return;
+ const [first,other]=row.models,[up,down]=base.trial;
+ const line=(...cells)=>'<div class="ten-line">'+cells.map(x=>'<span>'+x+'</span>').join('')+'</div>';
+ const stats=(title,a,b)=>line(title,'<strong>'+pct((a+b)/base.n)+'</strong> '+(a+b)+'/'+base.n,a+'/'+base.rises,b+'/'+(base.n-base.rises));
+ html('ten-grid',line('Phương án','Đúng chiều','Đúng tăng','Đúng giảm')+stats('Đối chứng',up,down)+
+      stats('Học chung',first.up,first.down)+stats('Kết hợp 8',other.up,other.down));
+ const change=v=>{
+   const diff=v.up+v.down-up-down;
+   return diff===0?'có tổng số lần đúng bằng đối chứng':(diff>0?'đúng thêm ':'đúng ít hơn ')+Math.abs(diff)+' lần';
+ };
+ txt('ten-note','So với '+leagueNames[base.winner]+', mô hình học chung '+change(first)+', còn tổ hợp 8 mô hình '+change(other)+'. Chưa đủ bằng chứng để đổi mô hình.');
+ const [all,settled,moved,old,one,two]=row.live;
+ txt('ten-tracking','Dữ liệu hồi cứu đến 30/12/2026 đã được xem trước. '+(all?'Theo dõi mới · '+settled+'/'+all+' cặp đã có giá đích. '+(moved?'Trong '+moved+' cặp đổi giá, đối chứng đúng '+old+', học chung đúng '+one+', kết hợp 8 đúng '+two+'.':'Chưa có cặp đổi giá.'):'Đang chờ dự báo mới được ghi đúng ngày.'));
+ const i=$('ten-model').selectedIndex,j=$('ten-fee').selectedIndex+1;
+ const m=row.models[i],[count,total,flat]=row.lots;
+ const signed=x=>(x>0?'+':'')+dec(x);
+ txt('ten-lots','Chênh lệch bình quân so với giao dịch ngay (đ/kg). Có giá đích cho '+count+'/'+total+' lô, gồm '+flat+' lô đứng giá. Tính cả các lô không hoãn.');
+ html('ten-pay',m.roles.map((r,k)=>{
+   const [cost,gain,prior,lo,hi]=r[j];
+   return '<div class="ten-card"><b>'+['Nông hộ','Đại lý','Nhà xuất khẩu'][k]+'</b><strong class="'+(gain<0?'loss':'')+'">'+signed(gain)+' đ/kg</strong>'+
+     '<small>Khoảng 95% từ '+signed(lo)+' đến '+signed(hi)+'</small><small>Đối chứng '+signed(prior)+' · Hoãn '+r[0]+' lô · Phí '+money(cost)+' đ/kg</small></div>';
+ }).join(''));
+ const crosses=m.roles.filter(r=>r[j][3]<=0&&r[j][4]>=0).length;
+ txt('ten-risk','Mô phỏng theo từng vai trò, không phải lợi nhuận thực tế. '+(crosses?'Khoảng ước lượng của '+crosses+'/3 nhóm bao gồm 0, kết quả có thể đổi dấu.':'Kết quả có thể thay đổi khi thị trường hoặc chi phí thay đổi.'));
+ const label=['Logistic 4 biến','Logistic 13 biến','Cây tăng cường đối xứng','Trung bình 3 mô hình','Kết hợp 8 mô hình'][m.id];
+ txt('ten-method',label+' · Độ chính xác cân bằng '+pct(m.balanced)+' · Brier '+dec(m.brier,4)+' (càng thấp càng tốt). Khoảng 95% cho chênh lệch tỷ lệ đúng so với đối chứng từ '+signed(m.paired[0]*100)+' đến '+signed(m.paired[1]*100)+' điểm %. Mỗi ngày gốc có trọng số bằng nhau, lấy mẫu lại theo khối ngày, giữ chung ba địa bàn. Bảng phía trên đếm từng cặp giá đổi.');
+}
+$('ten-model').onchange=$('ten-fee').onchange=tenUI;
 function leagueUI(a,stale){
  const row=data.league[crop][n-1],current=row.areas[index];
  const box=$('mo-hinh-chieu');box.hidden=!current;
  if(!current)return;
+ tenUI();
  const [call,logged,settled,moving,signals,hits]=current;
  const name=leagueNames[row.winner], coffee=crop==='coffee';
  const total=x=>x[0]+x[1], rate=x=>pct(total(x)/row.n);
