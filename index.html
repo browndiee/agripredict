@@ -1208,6 +1208,38 @@ body.binary #primary-odds .stage-heading>span{font-size:.9rem;font-weight:550;co
  body.binary .stage-heading #stage-value{font-size:.88rem}
  body.binary .stage-heading #scenario-direction{font-size:.72rem}
 }
+.stage-heading #version-choice{margin-left:auto;min-height:36px;width:64px;min-width:54px;appearance:auto;color-scheme:dark;max-width:42%;font:inherit;font-size:.8rem;color:#effbe8;background:#143f39;border:1px solid #90b4a9;border-radius:16px;padding:4px 8px;cursor:pointer}
+.stage-heading #version-choice:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#duo #earlier{border:0;border-top:1px solid #c8dcd1;margin-top:17px}
+#duo #earlier>summary{padding:10px 0 0;font-size:.91rem}
+#duo #earlier[open]>summary{margin-bottom:15px}
+#duo #balance-review p{font-size:.88rem;color:#3d5d53;line-height:1.5;margin-top:7px}
+#duo #balance-review .waiting-score{padding:15px;background:#e3efe7;border-radius:12px}
+.balance-label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#164c40;font-size:1.03rem}
+.balance-label span{font-size:.84rem;color:#45665b;white-space:nowrap}
+.balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 15px}
+.balance-grid>div{border-radius:14px;padding:14px 18px;background:#fff;border:1px solid #d6e5de;color:#214e41;display:grid;gap:3px}
+.balance-grid>div+div{background:#123e36;border-color:#123e36;color:#fff}
+.balance-grid b{font-size:2rem;letter-spacing:-.04em;line-height:1.3}
+.balance-grid>div+div b{color:#d8f3a1}
+#duo .balance-grid>div+div small{color:#e7f3e8}
+.balance-grid small,.balance-grid span{font-size:.86rem}
+#duo #balance-review :is(td,th){font-size:.9rem;padding:8px 10px;white-space:normal}
+#duo #balance-review :is(td,th):not(:first-child){white-space:nowrap;text-align:right;width:23%}
+#duo #balance-review td:last-child{font-weight:650;color:#115643}
+#duo #balance-review th{background:#e5efe8}
+@media(max-width:650px){
+ #duo #balance-review :is(td,th){padding:7px 4px;font-size:.78rem}
+ .balance-grid{gap:7px}.balance-grid>div{padding:11px 9px}
+ .balance-grid b{font-size:1.65rem}
+ .balance-grid small,.balance-grid span,.balance-label span{font-size:.76rem}
+ .balance-label{font-size:.94rem}
+ .stage-heading #version-choice{padding:4px;font-size:.73rem}
+}
+@media(max-width:390px){
+ .stage-heading #version-choice{max-width:68px;font-size:.69rem}
+ .balance-grid span{font-size:.7rem}
+}
 #scenario-review{padding:12px 15px;border-left:3px solid #8aa99b;background:#f5f8f5;color:#405d52;font-size:.91rem}
 #scenario-review b{color:var(--deep)}
 body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
@@ -1340,6 +1372,8 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
   </div>
  </header>
  <div id="pair-chips" class="pair-chips" role="group" aria-label="Kỳ hạn so sánh"></div>
+ <div id="balance-review" aria-live="polite"></div>
+ <details id="earlier"><summary>Các mô hình V1 đến V3 và giá dùng cho tư vấn</summary>
  <div aria-live="polite" aria-atomic="true">
   <div class="pair-focus" id="pair-focus"></div>
   <div id="pair-empty" hidden></div>
@@ -1351,6 +1385,7 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
   <p class="small">Độ lệch là tỷ lệ dự báo tăng trừ tỷ lệ tăng thực tế, tính bằng điểm phần trăm. Càng gần 0 càng cân bằng. Brier càng thấp càng tốt. Luôn chia đều 50/50 cho kết quả 0,250.</p>
  </details>
  <p id="pair-foot"></p>
+ </details>
 </div>
 </details>
 <details id="mo-hinh-chieu"><summary><span>Kiểm định mô hình<small id="score-note"></small></span></summary>
@@ -1678,7 +1713,10 @@ try{updateArt=harvestMotion()}catch{/* Unsupported canvas. Keep the numeric fore
 // Compare only the two directions for the conditional scenario. The direct
 // forecast, records and action always come from the issued weighted model.
 const cropName=()=>crop==='coffee'?'Robusta':'hồ tiêu';
-const trial=()=>data.stages?.[crop]?.areas?.[index<3?index:0];
+let edition=params.get('variant')==='v3'?'v3':'v4';
+const newest=()=>data.balance?.[crop]?.areas?.[index<3?index:0];
+const useV4=()=>edition==='v4'&&!!newest();
+const trial=()=>useV4()?newest():data.stages?.[crop]?.areas?.[index<3?index:0];
 const outlook=()=>trial()||data.scenarios[crop].areas[index<3?index:0];
 const delta=(base,price)=>(price>base?'+':'')+dec((price-base)*100/base,2)+'%';
 let curve=['direct','stage'].includes(params.get('curve'))?params.get('curve'):'scenario',shareText='';
@@ -1717,7 +1755,9 @@ function forkCard(a,s,badge){
  const heading=s.centre==null?'<header class="leaning '+tone+'"><strong id="scenario-direction">'+scenarioChange(a.base,s)+'</strong>'+
   '<small>'+(t.side?'so với giá gốc':'Chưa rõ chiều')+'</small><small id="scenario-signal">'+badge+'</small></header>':
   '<header class="leaning stage-heading '+(s.centre===a.base?'even':tone)+'"><span>Giá 3 bước</span><strong id="stage-value">'+money(s.centre)+' đ/kg</strong>'+
-  '<small id="scenario-direction">'+delta(a.base,s.centre)+'</small><small id="scenario-signal">Thử nghiệm</small></header>';
+  '<small id="scenario-direction">'+delta(a.base,s.centre)+'</small>'+(newest()?
+   '<select id="version-choice" aria-label="Chọn phiên bản thử nghiệm" title="Chuyển giữa V3 và V4"><option value="v3">V3</option><option value="v4">V4</option></select>':
+   '<small id="scenario-signal">V3</small>')+'</header>';
  html('primary-odds',heading+
   cell(true,s.high,t.up)+cell(false,s.low,t.down));
 }
@@ -1735,6 +1775,15 @@ function present(a,f,ref){
  txt('title',title);
  html('outlook-date',heading+'<time datetime="'+f.date+'">'+full(f.date)+'</time>');
  forkCard(a,s,badge);
+ const label=useV4()?'V4':'V3';
+ if($('version-choice')){
+  $('version-choice').value=edition;
+  $('version-choice').onchange=e=>{
+   edition=e.target.value;
+   const url=new URL(location.href);url.searchParams.set('variant',edition);history.replaceState(null,'',url);
+   render();$('version-choice').focus({preventScroll:true});
+  };
+ }
  txt('odds-confidence',basis+note);
  txt('forecast-num',money(f.price));
  txt('direct-change','('+delta(a.base,f.price)+')');
@@ -1744,20 +1793,29 @@ function present(a,f,ref){
  const strongest=probs.indexOf(Math.max(...probs));
  const units=probs.map(t=>Math.round(t*1000));units[strongest]+=1000-units.reduce((s,x)=>s+x,0);
  const flat=dec(units[1]/10)+'%';
- txt('byline',staged?'Có biến động '+dec((1000-units[1])/10)+'% · Đứng giá '+flat+'. Hai nhánh chỉ xét khi giá đổi.':'Xác suất đứng giá '+flat+(strongest===1?' (cao nhất)':'')+'. Hai nhánh chỉ xét khi giá đổi.');
+ const adjustment=useV4()?(s.raw>0?'+':'')+dec(s.raw)+' đ/kg':'';
+ const detail=useV4()?(crop==='pepper'?'Trước làm tròn '+adjustment+'.':s.alert?'Vượt ngưỡng cảnh báo đứng giá '+pct(data.balance.coffee.threshold)+'.':'Chưa có cảnh báo đứng giá.'):'Hai nhánh chỉ xét khi giá đổi.';
+ txt('byline',staged?'Thử nghiệm · Có biến động '+dec((1000-units[1])/10)+'% · Đứng giá '+flat+'. '+detail:'Xác suất đứng giá '+flat+'. '+detail);
  txt('p-filter',staged?'Xem kiểm định':ref||f.missing||stale||s.weekdays<5?'Chỉ tham khảo':f.call?'Có tín hiệu chiều':'Chưa rõ chiều');
  $('p-filter').href=staged?'#so-sanh':'#mo-hinh-chieu';
  $('read-pulse').href=staged?'#ba-buoc':'#pulse-info';
  txt('p-size',money(staged?s.high-a.base:f.size)+' đ/kg');
  $('ba-buoc').hidden=!staged;
  if(staged){
-  txt('stage-caption',(crop==='pepper'?'Hồ tiêu':'Robusta')+' · T+'+n+' · '+quoteValue(s.centre)+' · Thử nghiệm');
+  txt('stage-caption',(crop==='pepper'?'Hồ tiêu':'Robusta')+' · T+'+n+' · '+quoteValue(s.centre)+' · Thử nghiệm '+label);
   const stage=(name,main,sub)=>'<div><small>'+name+'</small><strong>'+main+'</strong><span>'+sub+'</span></div>';
   html('stage-steps',stage('1 · Giá có đổi?',pct(s.changes)+' có đổi',flat+' đứng giá')+
    stage('2 · Nếu đổi giá',t.up+' tăng',t.down+' giảm')+
    stage('3 · Biên độ',money(s.high-a.base)+' đ/kg','Tính từ '+quoteValue(a.base)));
-  txt('stage-explain','Giá ước tính '+quoteValue(s.centre)+' kết hợp cả ba khả năng tăng, đứng giá và giảm theo xác suất. '+
-   (s.centre===a.base?'Hai chiều bù trừ nên làm tròn đến 100 đ/kg cho kết quả bằng giá gốc. ':'Giá được làm tròn đến 100 đ/kg. ')+
+  const band=data.balance?.coffee.bands[n-1];
+  const noteV4=!useV4()?'':crop==='pepper'?
+   'V4 xét chênh lệch giữa các tỉnh và giảm mức điều chỉnh khi xác suất hai chiều gần nhau. ':
+   'V4 cảnh báo từ mức '+pct(data.balance.coffee.threshold)+' để hạn chế bỏ sót phiên đứng giá. Nếu xác suất đứng giá dưới 50%, khả năng giá đổi vẫn cao hơn. ';
+  const relative=useV4()&&crop==='coffee'&&n>1?'Ở T+'+n+', rủi ro đứng giá '+flat+' '+(1-s.changes>=band.cut?'thuộc':'nằm ngoài')+
+   ' nhóm 10% cao nhất theo mốc năm 2025 ('+pct(band.cut)+'). Trong hồi cứu 2026, chỉ '+band.found+'/'+band.high+' trường hợp vượt mốc này thực sự đứng giá. ':'';
+  txt('stage-explain',noteV4+relative+'Giá ước tính '+quoteValue(s.centre)+' kết hợp ba khả năng theo xác suất. '+
+   (useV4()?'Mức điều chỉnh trước làm tròn là '+adjustment+'. ':'')+
+   (s.centre===a.base?'Hai chiều bù trừ nên giá sau làm tròn bằng giá gốc. ':'Giá được làm tròn đến 100 đ/kg. ')+
    'Tư vấn vẫn dùng dự báo trực tiếp '+quoteValue(f.price)+'.');
  }
  ['p-rise','p-even','p-fall'].forEach((id,i)=>{txt(id,dec(units[i]/10)+'%');$(id+'-bar').style.width=units[i]/10+'%'});
@@ -1770,7 +1828,7 @@ function present(a,f,ref){
  const probabilities=['Tăng','Đứng giá','Giảm'].map((label,i)=>label+' '+dec(units[i]/10)+'%').join(' · ');
  shareText=['AgriPredict · '+title,'T+'+n+' · '+full(f.date),basis+note,'Kịch bản nếu giá đổi · '+t.label,
    '↗ Tăng '+t.up+' · '+quote(s.high),'↘ Giảm '+t.down+' · '+quote(s.low),
-   ...(staged?['Giá 3 bước (thử nghiệm) · '+quote(s.centre)]:[]),probabilities,
+   ...(staged?['Giá 3 bước '+label+' (thử nghiệm) · '+quote(s.centre)+(useV4()?' · '+detail:'')]:[]),probabilities,
    'Dự báo trực tiếp dùng cho tư vấn · '+quote(f.price)+' · '+model,
    (staged?'Thử nghiệm':badge)+'. Kịch bản chỉ để tham khảo.'].join('\n');
  const group=data.scenarios[crop],audit=group.tests[n-1],total=group.overview;
@@ -1812,7 +1870,7 @@ function renderChart(a){
  const branchNote=both?'Tăng '+fav.up+' · '+amount(chosen.high)+'   /   Giảm '+fav.down+' · '+amount(chosen.low):'';
  const activeDay=document.activeElement?.closest('#days-duo button');
  const name=both?'Hai kịch bản nếu giá đổi':three?'Giá 3 bước':'Dự báo trực tiếp';
- txt('plot-note',(index>=3?names[index]+' (tham chiếu '+a.name+')':a.name)+' · T+'+n+' · '+full(day.date)+' · '+(three||both&&trial()?'Thử nghiệm · ':'')+(both?fav.label.toLowerCase()+' nếu giá đổi':amount(day.price)+' ('+delta(a.base,day.price)+')'));
+ txt('plot-note',(index>=3?names[index]+' (tham chiếu '+a.name+')':a.name)+' · T+'+n+' · '+full(day.date)+' · '+(three||both&&trial()?'Thử nghiệm '+(useV4()?'V4':'V3')+' · ':'')+(both?fav.label.toLowerCase()+' nếu giá đổi':amount(day.price)+' ('+delta(a.base,day.price)+')'));
  const positive='#007954',negative='#bf472e',neutral='#546b78',ink='#245953';
  const branch=(dir,attr,hue)=>({dir,hue,main:!both||fav.side===dir,prices:[a.base,...series.map((s,i)=>both?s[attr]:plotted[i].price)]});
  const lines=both?[branch(1,'high',positive),branch(-1,'low',negative)]:
@@ -1899,7 +1957,7 @@ function renderChart(a){
   const left=x(i)-.5*(right-split)/7;
   s+='<rect class="pick" data-day="'+i+'" x="'+left+'" y="22" width="'+(i===7?w-left:(right-split)/7)+'" height="'+(h-47)+'" fill="transparent"><title>'+full(a.days[i-1].date)+' · '+(both?'↗ '+money(series[i-1].high)+' / ↘ '+money(series[i-1].low):amount(plotted[i-1].price))+'</title></rect>';
  }
- const key=[crop,index,both,three].join('-');
+ const key=[crop,index,both,three,useV4()].join('-');
  svg.classList.toggle('replay',svg.dataset.chart!==key);
  svg.dataset.chart=key;
  html('path',s);
@@ -2080,7 +2138,7 @@ function stageReview(){
  const block=data.stages?.[crop];
  if(!block){html('stage-review','');return}
  const v=(compareLive?block.real:block.metrics)[compareH];
- const head='<h3>Giá 3 bước <small>Thử nghiệm</small></h3>';
+ const head='<h3>Giá 3 bước <small>V3</small></h3>';
  if(!v.n){
   html('stage-review',head+'<p>Đã lưu '+money(v.issued)+' dự báo. Chờ giá thực tế đúng ngày để chấm sai số.</p>');return;
  }
@@ -2106,6 +2164,44 @@ function stageReview(){
   '<p>“Bằng giá gốc” tính sau làm tròn, kể cả khi hai chiều bù trừ. Sai số tuyệt đối bình quân chia đều theo ngày rồi theo kỳ hạn.'+
   (compareLive?'':' Dữ liệu 2026 đã dùng trong nghiên cứu trước. Xem “Đã phát hành” để kiểm tra dự báo đã khóa.')+'</p>');
 }
+function balanceReview(title){
+ const block=data.balance?.[crop];
+ if(!block)$('earlier').open=true;
+ if(!block){html('balance-review','');return}
+ const isPepper=crop==='pepper',all=block.points[0];
+ const rows=(compareLive?block.real:block.points)[compareH],a=rows.old,b=rows.new;
+ const fraction=(k,n)=>n?pct(k/n):'—',show=x=>x==null?'—':pct(x);
+ const metric=v=>isPepper?show(v.hit):show(v.balanced_motion);
+ const label=isPepper?'Đúng chiều khi giá đổi':'Độ chính xác cân bằng';
+ txt('pair-summary',title+' · '+label+' · '+metric(all.old)+' → '+metric(all.new));
+ const head='<div class="balance-label"><strong>'+label+'</strong><span>V3 và V4</span></div>';
+ if(!b.n){
+  html('balance-review',head+'<p class="waiting-score">Đã lưu '+money(b.issued)+' cặp dự báo. Chờ giá thực tế đúng ngày để chấm điểm.</p>');
+  return;
+ }
+ const hero=(v,version)=>'<div><small>'+version+'</small><b>'+metric(v)+'</b><span>'+
+  (isPepper?money(v.hits)+'/'+money(v.moving)+' đúng chiều':money(v.found)+'/'+money(v.flat)+' lần đứng giá')+'</span></div>';
+ const compare=(name,fmt)=>[name,fmt(a),fmt(b)];
+ const common=[compare('Sai số giá (đ/kg)',v=>money(v.mae)),compare('Đúng chiều sau làm tròn',v=>fraction(v.price_hits,v.moving))];
+ const entries=isPepper?[compare('Nhận ra phiên tăng',v=>fraction(v.up_hits,v.up)),
+   compare('Nhận ra phiên giảm',v=>fraction(v.down_hits,v.moving-v.up)),...common,
+   compare('Giá trùng giá gốc',v=>fraction(v.ties,v.n))]:
+  [compare('Nhận ra đứng giá',v=>fraction(v.found,v.flat)),compare('Nhận ra biến động',v=>show(v.move_recall)),
+   compare('Cảnh báo sai / tổng',v=>money(v.false)+' / '+money(v.alerts)),compare('Đúng chung',v=>show(v.accuracy)),
+   common[0],compare('Đúng chiều khi giá đổi',v=>show(v.hit))];
+ const scope=compareLive?'Đã chấm '+money(b.n)+'/'+money(b.issued)+' cặp dự báo. ':
+   'Hồi cứu '+money(b.n)+' cặp từ '+full(data.compare.start)+' đến '+full(data.compare.through)+'. ';
+ const foot=isPepper?'Tỷ lệ đúng chiều chỉ tính khi giá thực tế đổi. Sau làm tròn, dự báo bằng giá gốc ở những phiên này được tính sai.':
+  'Độ chính xác cân bằng là trung bình tỷ lệ nhận ra phiên đứng giá và phiên có biến động. Ngưỡng cảnh báo đứng giá của V4 là '+pct(block.threshold)+'.';
+ const ci=block.interval;
+ const extra=compareLive||compareH?'':isPepper?
+  'Khoảng ước lượng 95% cho thay đổi độ chính xác là '+dec(ci.direction[0],2)+' đến '+dec(ci.direction[1],2)+' điểm phần trăm. Mức giảm sai số giá từ '+dec(ci.price[0])+' đến '+dec(ci.price[1])+' đ/kg. Chưa đủ bằng chứng để kết luận V4 tốt hơn ổn định.':
+  'V4 chỉ phát cảnh báo ở T+1. Độ chính xác cân bằng tăng, độ chính xác chung giảm. Phần lớn cảnh báo chưa đúng.';
+ html('balance-review',head+'<div class="balance-grid">'+hero(a,'V3 · Ba bước')+hero(b,'V4 · Thử nghiệm')+'</div>'+
+   grid(['Chỉ số','V3','V4'],entries)+'<p>'+scope+'Nếu giữ giá gốc, sai số là '+money(b.naive)+' đ/kg.</p>'+
+   '<p>'+foot+'</p>'+(extra?'<p>'+extra+'</p>':'')+
+   (!compareLive?'<p>Chọn trên năm 2025 và kiểm định cuốn chiếu theo tháng. Năm 2026 đã dùng cho nghiên cứu trước. Xem “Đã phát hành” để kiểm tra dự báo mới.</p>':''));
+}
 function compareModels(){
  const board=data.compare,study=board[crop],overall=study.points[0];
  const title=crop==='coffee'?'Robusta':'Hồ tiêu';
@@ -2122,8 +2218,8 @@ function compareModels(){
  const waiting=compareLive?'Đã đối chiếu '+money(r.n)+'/'+money(r.issued)+' dự báo. '+
   (r.late?money(r.late)+' dự báo đến hạn còn thiếu giá. ':''):'';
  const change=crop==='pepper'?'Bản mới xét chênh lệch giữa các tỉnh, biến động gần nhất và giá thu mua đến 12 giờ nếu có.':'Bản mới giảm thiên lệch dựa trên tối đa 84 phiên trước.';
- txt('pair-foot',change+' Giá 3 bước dùng cùng dự báo chiều với bản mới. Tư vấn chưa thay đổi.');
- stageReview();
+ txt('pair-foot',change+' V3 dùng cùng dự báo chiều với mô hình liên vùng. Tư vấn chưa thay đổi.');
+ stageReview();balanceReview(title);
  $('pair-focus').hidden=$('pair-more').hidden=!r.moving;
  $('pair-empty').hidden=!!r.moving;
  if(!r.moving){
@@ -2133,7 +2229,7 @@ function compareModels(){
   html('pair-focus','');html('pair-table','');return;
  }
  const box=(p,name)=>'<article><b>'+name+'</b><strong aria-label="Đúng chiều '+rate(p,r)+'">'+rate(p,r)+'</strong><div class="pair-track" aria-hidden="true"><i style="width:'+100*p.hits/r.moving+'%"></i></div><small>Đúng '+money(p.hits)+'/'+money(r.moving)+'</small></article>';
- html('pair-focus',box(r.old,'Cũ · Đang dùng')+box(r.new,'Mới · Thử nghiệm'));
+ html('pair-focus',box(r.old,'V1 · Tư vấn')+box(r.new,'V2 · Liên vùng'));
  const deltaHits=r.new.hits-r.old.hits;
  const diff=deltaHits===0?'Hai bản đúng bằng nhau.':'Bản mới đúng '+(deltaHits>0?'thêm ':'ít hơn ')+money(Math.abs(deltaHits))+' lần ('+signed(deltaHits*100/r.moving,2)+' điểm phần trăm).';
  const biasText=p=>signed((p.predicted_count-r.up)*100/r.moving);
