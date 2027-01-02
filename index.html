@@ -1210,11 +1210,15 @@ body.binary #primary-odds .stage-heading>span{font-size:.9rem;font-weight:550;co
 }
 .stage-heading #version-choice{margin-left:auto;min-height:36px;width:64px;min-width:54px;appearance:auto;color-scheme:dark;max-width:42%;font:inherit;font-size:.8rem;color:#effbe8;background:#143f39;border:1px solid #90b4a9;border-radius:16px;padding:4px 8px;cursor:pointer}
 .stage-heading #version-choice:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#duo #previous-review{border:0;padding:0;margin:9px 0}
+#duo #previous-review>summary{font-size:.91rem;padding:10px 0 0}
+#duo #previous-review[open]>summary{margin-bottom:14px}
+#duo #pilot-review .waiting-score{margin-top:12px;border-left:3px solid #32775d;padding:10px 12px;border-radius:3px 11px 11px 3px}
 #duo #earlier{border:0;border-top:1px solid #c8dcd1;margin-top:17px}
 #duo #earlier>summary{padding:10px 0 0;font-size:.91rem}
 #duo #earlier[open]>summary{margin-bottom:15px}
-#duo #balance-review p{font-size:.88rem;color:#3d5d53;line-height:1.5;margin-top:7px}
-#duo #balance-review .waiting-score{padding:15px;background:#e3efe7;border-radius:12px}
+#duo :is(#balance-review,#pilot-review) p{font-size:.88rem;color:#3d5d53;line-height:1.5;margin-top:7px}
+#duo :is(#balance-review,#pilot-review) .waiting-score{padding:15px;background:#e3efe7;border-radius:12px}
 .balance-label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#164c40;font-size:1.03rem}
 .balance-label span{font-size:.84rem;color:#45665b;white-space:nowrap}
 .balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 15px}
@@ -1224,12 +1228,12 @@ body.binary #primary-odds .stage-heading>span{font-size:.9rem;font-weight:550;co
 .balance-grid>div+div b{color:#d8f3a1}
 #duo .balance-grid>div+div small{color:#e7f3e8}
 .balance-grid small,.balance-grid span{font-size:.86rem}
-#duo #balance-review :is(td,th){font-size:.9rem;padding:8px 10px;white-space:normal}
-#duo #balance-review :is(td,th):not(:first-child){white-space:nowrap;text-align:right;width:23%}
-#duo #balance-review td:last-child{font-weight:650;color:#115643}
-#duo #balance-review th{background:#e5efe8}
+#duo :is(#balance-review,#pilot-review) :is(td,th){font-size:.9rem;padding:8px 10px;white-space:normal}
+#duo :is(#balance-review,#pilot-review) :is(td,th):not(:first-child){white-space:nowrap;text-align:right;width:23%}
+#duo :is(#balance-review,#pilot-review) td:last-child{font-weight:650;color:#115643}
+#duo :is(#balance-review,#pilot-review) th{background:#e5efe8}
 @media(max-width:650px){
- #duo #balance-review :is(td,th){padding:7px 4px;font-size:.78rem}
+ #duo :is(#balance-review,#pilot-review) :is(td,th){padding:7px 4px;font-size:.78rem}
  .balance-grid{gap:7px}.balance-grid>div{padding:11px 9px}
  .balance-grid b{font-size:1.65rem}
  .balance-grid small,.balance-grid span,.balance-label span{font-size:.76rem}
@@ -1372,7 +1376,10 @@ body.binary .top button:focus-visible{outline:2px solid var(--lime);outline-offs
   </div>
  </header>
  <div id="pair-chips" class="pair-chips" role="group" aria-label="Kỳ hạn so sánh"></div>
+ <div id="pilot-review" aria-live="polite"></div>
+ <details id="previous-review"><summary>So sánh V3 và V4</summary>
  <div id="balance-review" aria-live="polite"></div>
+ </details>
  <details id="earlier"><summary>Các mô hình V1 đến V3 và giá dùng cho tư vấn</summary>
  <div aria-live="polite" aria-atomic="true">
   <div class="pair-focus" id="pair-focus"></div>
@@ -1713,10 +1720,13 @@ try{updateArt=harvestMotion()}catch{/* Unsupported canvas. Keep the numeric fore
 // Compare only the two directions for the conditional scenario. The direct
 // forecast, records and action always come from the issued weighted model.
 const cropName=()=>crop==='coffee'?'Robusta':'hồ tiêu';
-let edition=params.get('variant')==='v3'?'v3':'v4';
+let edition=['v3','v4','v5'].includes(params.get('variant'))?params.get('variant'):'v4';
+const pilotSeries=()=>data.pilot?.[crop]?.areas?.[index<3?index:0];
+const useV5=()=>edition==='v5'&&!!pilotSeries();
 const newest=()=>data.balance?.[crop]?.areas?.[index<3?index:0];
-const useV4=()=>edition==='v4'&&!!newest();
-const trial=()=>useV4()?newest():data.stages?.[crop]?.areas?.[index<3?index:0];
+const useV4=()=>edition!=='v3'&&!useV5()&&!!newest();
+const selectedModel=()=>useV5()?'V5':useV4()?'V4':'V3';
+const trial=()=>useV5()?pilotSeries():useV4()?newest():data.stages?.[crop]?.areas?.[index<3?index:0];
 const outlook=()=>trial()||data.scenarios[crop].areas[index<3?index:0];
 const delta=(base,price)=>(price>base?'+':'')+dec((price-base)*100/base,2)+'%';
 let curve=['direct','stage'].includes(params.get('curve'))?params.get('curve'):'scenario',shareText='';
@@ -1756,7 +1766,7 @@ function forkCard(a,s,badge){
   '<small>'+(t.side?'so với giá gốc':'Chưa rõ chiều')+'</small><small id="scenario-signal">'+badge+'</small></header>':
   '<header class="leaning stage-heading '+(s.centre===a.base?'even':tone)+'"><span>Giá 3 bước</span><strong id="stage-value">'+money(s.centre)+' đ/kg</strong>'+
   '<small id="scenario-direction">'+delta(a.base,s.centre)+'</small>'+(newest()?
-   '<select id="version-choice" aria-label="Chọn phiên bản thử nghiệm" title="Chuyển giữa V3 và V4"><option value="v3">V3</option><option value="v4">V4</option></select>':
+   '<select id="version-choice" aria-label="Chọn phiên bản thử nghiệm" title="Chọn mô hình dự báo"><option value="v3">V3</option><option value="v4">V4</option>'+(pilotSeries()?'<option value="v5">V5</option>':'<option value="v5" disabled>V5 · Chờ dữ liệu</option>')+'</select>':
    '<small id="scenario-signal">V3</small>')+'</header>';
  html('primary-odds',heading+
   cell(true,s.high,t.up)+cell(false,s.low,t.down));
@@ -1775,9 +1785,9 @@ function present(a,f,ref){
  txt('title',title);
  html('outlook-date',heading+'<time datetime="'+f.date+'">'+full(f.date)+'</time>');
  forkCard(a,s,badge);
- const label=useV4()?'V4':'V3';
+ const label=selectedModel();
  if($('version-choice')){
-  $('version-choice').value=edition;
+  $('version-choice').value=label.toLowerCase();
   $('version-choice').onchange=e=>{
    edition=e.target.value;
    const url=new URL(location.href);url.searchParams.set('variant',edition);history.replaceState(null,'',url);
@@ -1793,8 +1803,8 @@ function present(a,f,ref){
  const strongest=probs.indexOf(Math.max(...probs));
  const units=probs.map(t=>Math.round(t*1000));units[strongest]+=1000-units.reduce((s,x)=>s+x,0);
  const flat=dec(units[1]/10)+'%';
- const adjustment=useV4()?(s.raw>0?'+':'')+dec(s.raw)+' đ/kg':'';
- const detail=useV4()?(crop==='pepper'?'Trước làm tròn '+adjustment+'.':s.alert?'Vượt ngưỡng cảnh báo đứng giá '+pct(data.balance.coffee.threshold)+'.':'Chưa có cảnh báo đứng giá.'):'Hai nhánh chỉ xét khi giá đổi.';
+ const adjustment=label!=='V3'?(s.raw>0?'+':'')+dec(s.raw)+' đ/kg':'';
+ const detail=label!=='V3'?(crop==='pepper'?'Trước làm tròn '+adjustment+'.':s.alert?'Đạt ngưỡng cảnh báo đứng giá '+pct(s.threshold??data.balance.coffee.threshold)+'.':'Chưa có cảnh báo đứng giá.'):'Hai nhánh chỉ xét khi giá đổi.';
  txt('byline',staged?'Thử nghiệm · Có biến động '+dec((1000-units[1])/10)+'% · Đứng giá '+flat+'. '+detail:'Xác suất đứng giá '+flat+'. '+detail);
  txt('p-filter',staged?'Xem kiểm định':ref||f.missing||stale||s.weekdays<5?'Chỉ tham khảo':f.call?'Có tín hiệu chiều':'Chưa rõ chiều');
  $('p-filter').href=staged?'#so-sanh':'#mo-hinh-chieu';
@@ -1808,13 +1818,16 @@ function present(a,f,ref){
    stage('2 · Nếu đổi giá',t.up+' tăng',t.down+' giảm')+
    stage('3 · Biên độ',money(s.high-a.base)+' đ/kg','Tính từ '+quoteValue(a.base)));
   const band=data.balance?.coffee.bands[n-1];
-  const noteV4=!useV4()?'':crop==='pepper'?
+  const noteV4=useV5()?(crop==='pepper'?
+   'V5 xét thêm các tỉnh lân cận khi giá tại chỗ đứng yên và thu hẹp mức điều chỉnh khi tín hiệu yếu. ':
+   'V5 dùng ngưỡng cảnh báo '+pct(s.threshold)+' riêng cho T+'+n+', tính từ 120 ngày gốc đã có giá đối chiếu. Đây là cảnh báo rủi ro, không bảo đảm giá đứng yên. '):
+   !useV4()?'':crop==='pepper'?
    'V4 xét chênh lệch giữa các tỉnh và giảm mức điều chỉnh khi xác suất hai chiều gần nhau. ':
    'V4 cảnh báo từ mức '+pct(data.balance.coffee.threshold)+' để hạn chế bỏ sót phiên đứng giá. Nếu xác suất đứng giá dưới 50%, khả năng giá đổi vẫn cao hơn. ';
   const relative=useV4()&&crop==='coffee'&&n>1?'Ở T+'+n+', rủi ro đứng giá '+flat+' '+(1-s.changes>=band.cut?'thuộc':'nằm ngoài')+
    ' nhóm 10% cao nhất theo mốc năm 2025 ('+pct(band.cut)+'). Trong hồi cứu 2026, chỉ '+band.found+'/'+band.high+' trường hợp vượt mốc này thực sự đứng giá. ':'';
   txt('stage-explain',noteV4+relative+'Giá ước tính '+quoteValue(s.centre)+' kết hợp ba khả năng theo xác suất. '+
-   (useV4()?'Mức điều chỉnh trước làm tròn là '+adjustment+'. ':'')+
+   (label!=='V3'?'Mức điều chỉnh trước làm tròn là '+adjustment+'. ':'')+
    (s.centre===a.base?'Hai chiều bù trừ nên giá sau làm tròn bằng giá gốc. ':'Giá được làm tròn đến 100 đ/kg. ')+
    'Tư vấn vẫn dùng dự báo trực tiếp '+quoteValue(f.price)+'.');
  }
@@ -1828,7 +1841,7 @@ function present(a,f,ref){
  const probabilities=['Tăng','Đứng giá','Giảm'].map((label,i)=>label+' '+dec(units[i]/10)+'%').join(' · ');
  shareText=['AgriPredict · '+title,'T+'+n+' · '+full(f.date),basis+note,'Kịch bản nếu giá đổi · '+t.label,
    '↗ Tăng '+t.up+' · '+quote(s.high),'↘ Giảm '+t.down+' · '+quote(s.low),
-   ...(staged?['Giá 3 bước '+label+' (thử nghiệm) · '+quote(s.centre)+(useV4()?' · '+detail:'')]:[]),probabilities,
+   ...(staged?['Giá 3 bước '+label+' (thử nghiệm) · '+quote(s.centre)+(label!=='V3'?' · '+detail:'')]:[]),probabilities,
    'Dự báo trực tiếp dùng cho tư vấn · '+quote(f.price)+' · '+model,
    (staged?'Thử nghiệm':badge)+'. Kịch bản chỉ để tham khảo.'].join('\n');
  const group=data.scenarios[crop],audit=group.tests[n-1],total=group.overview;
@@ -1870,7 +1883,7 @@ function renderChart(a){
  const branchNote=both?'Tăng '+fav.up+' · '+amount(chosen.high)+'   /   Giảm '+fav.down+' · '+amount(chosen.low):'';
  const activeDay=document.activeElement?.closest('#days-duo button');
  const name=both?'Hai kịch bản nếu giá đổi':three?'Giá 3 bước':'Dự báo trực tiếp';
- txt('plot-note',(index>=3?names[index]+' (tham chiếu '+a.name+')':a.name)+' · T+'+n+' · '+full(day.date)+' · '+(three||both&&trial()?'Thử nghiệm '+(useV4()?'V4':'V3')+' · ':'')+(both?fav.label.toLowerCase()+' nếu giá đổi':amount(day.price)+' ('+delta(a.base,day.price)+')'));
+ txt('plot-note',(index>=3?names[index]+' (tham chiếu '+a.name+')':a.name)+' · T+'+n+' · '+full(day.date)+' · '+(three||both&&trial()?'Thử nghiệm '+selectedModel()+' · ':'')+(both?fav.label.toLowerCase()+' nếu giá đổi':amount(day.price)+' ('+delta(a.base,day.price)+')'));
  const positive='#007954',negative='#bf472e',neutral='#546b78',ink='#245953';
  const branch=(dir,attr,hue)=>({dir,hue,main:!both||fav.side===dir,prices:[a.base,...series.map((s,i)=>both?s[attr]:plotted[i].price)]});
  const lines=both?[branch(1,'high',positive),branch(-1,'low',negative)]:
@@ -1957,7 +1970,7 @@ function renderChart(a){
   const left=x(i)-.5*(right-split)/7;
   s+='<rect class="pick" data-day="'+i+'" x="'+left+'" y="22" width="'+(i===7?w-left:(right-split)/7)+'" height="'+(h-47)+'" fill="transparent"><title>'+full(a.days[i-1].date)+' · '+(both?'↗ '+money(series[i-1].high)+' / ↘ '+money(series[i-1].low):amount(plotted[i-1].price))+'</title></rect>';
  }
- const key=[crop,index,both,three,useV4()].join('-');
+ const key=[crop,index,both,three,selectedModel()].join('-');
  svg.classList.toggle('replay',svg.dataset.chart!==key);
  svg.dataset.chart=key;
  html('path',s);
@@ -2202,6 +2215,54 @@ function balanceReview(title){
    '<p>'+foot+'</p>'+(extra?'<p>'+extra+'</p>':'')+
    (!compareLive?'<p>Chọn trên năm 2025 và kiểm định cuốn chiếu theo tháng. Năm 2026 đã dùng cho nghiên cứu trước. Xem “Đã phát hành” để kiểm tra dự báo mới.</p>':''));
 }
+function pilotReview(title){
+ const block=data.pilot?.[crop];
+ if(!block){$('previous-review').open=true;return}
+ const coffee=crop==='coffee',any=block.points[0];
+ const {old:a,new:b}=(compareLive?block.real:block.points)[compareH];
+ const ratio=(v,n)=>n?pct(v/n):'—',count=(v,n)=>money(v)+'/'+money(n);
+ const key=coffee?'Cảnh báo sai':'Nhận ra phiên tăng';
+ const value=r=>coffee?money(r.false):ratio(r.up_hits,r.up);
+ txt('pair-summary',title+' · V4 → V5 · '+key+' '+value(any.old)+' → '+value(any.new));
+ const top='<div class="balance-label"><strong>'+key+'</strong><span>V4 và V5</span></div>';
+ const pending='V5 đang chờ bảng giá mới để phát hành dự báo đầu tiên. Giá gốc gần nhất là ngày '+full(data.origin)+'.';
+ if(!b.n){
+  html('pilot-review',top+'<p class="waiting-score">'+(b.issued?'Đã lưu '+money(b.issued)+' cặp V4 và V5. Chờ giá đúng ngày đích để chấm điểm.':pending)+'</p>');
+  return;
+ }
+ const hero=(v,name)=>'<div><small>'+name+'</small><b>'+value(v)+'</b><span>'+
+  (coffee?money(v.alerts)+' cảnh báo':count(v.up_hits,v.up)+' lần tăng')+'</span></div>';
+ const row=(label,fmt)=>[label,fmt(a),fmt(b)];
+ const errors=row('Sai số giá (đ/kg)',v=>money(v.mae));
+ const rows=coffee?[
+   row('Đứng giá nhận đúng',v=>count(v.found,v.flat)),
+   row('Cảnh báo đúng',v=>ratio(v.found,v.alerts)),
+   row('Độ chính xác cân bằng',v=>v.balanced_motion==null?'—':pct(v.balanced_motion)),
+   row('Nhận ra biến động',v=>ratio(v.moving-v.false,v.moving)),errors
+ ]:[
+   row('Nhận ra phiên giảm',v=>ratio(v.down_hits,v.moving-v.up)),
+   row('Đúng chiều khi giá đổi',v=>ratio(v.hits,v.moving)),errors,
+   row('Giá trùng giá gốc',v=>ratio(v.ties,v.n)),
+   row('Đúng chiều sau làm tròn',v=>ratio(v.price_hits,v.moving))
+ ];
+ if(coffee&&!compareH){
+  rows.splice(1,0,row('Đúng đứng giá T+2–7',v=>count(v.far.found,v.far.flat)),
+    row('Cảnh báo sai T+2–7',v=>money(v.far.false)));
+ }
+ const scope=compareLive?'Đã chấm '+count(b.n,b.issued)+' cặp cùng ngày đích. ':
+  'Hồi cứu '+money(b.n)+' cặp · '+full(data.compare.start)+' – '+full(data.compare.through)+'. ';
+ const remark=coffee?'Ngưỡng cảnh báo riêng từng kỳ hạn. Độ chính xác cân bằng tính trung bình khả năng nhận ra phiên đứng giá và phiên đổi giá.':
+  'Giữ nguyên giá gốc có sai số '+money(b.naive)+' đ/kg. Dự báo đúng chiều được tính trên các mẫu có giá đổi. Sau làm tròn, giá trùng gốc ở các mẫu này bị tính sai.';
+ const ci=block.ci;
+ const caveat=compareLive||compareH?'':coffee?
+  'V5 giảm số lần báo sai nhưng bỏ sót thêm nhiều phiên đứng giá ở T+1. Từ T+2 đến T+7, chỉ '+count(b.far.found,b.far.alerts)+' cảnh báo đúng. T+6 và T+7 chưa nhận ra phiên đứng giá nào.':
+  'Khoảng ước lượng 95% cho mức giảm sai số là '+dec(ci.mae[0])+' đến '+dec(ci.mae[1])+' đ/kg. Mức tăng nhận diện phiên tăng từ '+dec(ci.up[0],2)+' đến '+dec(ci.up[1],2)+' điểm phần trăm, còn có thể bằng 0.';
+ const note=!block.real[0].new.issued?pending:!block.areas?'Chưa có V5 cùng ngày với bảng giá hiện tại.':'V5 là thử nghiệm riêng. Tư vấn giữ nguyên mô hình hiện hành.';
+ html('pilot-review',top+'<div class="balance-grid">'+hero(a,'V4 · Đối chiếu')+hero(b,'V5 · Thử nghiệm')+'</div>'+
+  grid(['Chỉ số','V4','V5'],rows)+'<p>'+scope+remark+'</p>'+(caveat?'<p>'+caveat+'</p>':'')+
+  (!compareLive?'<p>Chọn trên năm 2025, kiểm định cuốn chiếu từng tháng. Dữ liệu 2026 đã được dùng trong nghiên cứu trước.</p>':'')+
+  '<p class="waiting-score">'+note+'</p>');
+}
 function compareModels(){
  const board=data.compare,study=board[crop],overall=study.points[0];
  const title=crop==='coffee'?'Robusta':'Hồ tiêu';
@@ -2219,7 +2280,7 @@ function compareModels(){
   (r.late?money(r.late)+' dự báo đến hạn còn thiếu giá. ':''):'';
  const change=crop==='pepper'?'Bản mới xét chênh lệch giữa các tỉnh, biến động gần nhất và giá thu mua đến 12 giờ nếu có.':'Bản mới giảm thiên lệch dựa trên tối đa 84 phiên trước.';
  txt('pair-foot',change+' V3 dùng cùng dự báo chiều với mô hình liên vùng. Tư vấn chưa thay đổi.');
- stageReview();balanceReview(title);
+ stageReview();balanceReview(title);pilotReview(title);
  $('pair-focus').hidden=$('pair-more').hidden=!r.moving;
  $('pair-empty').hidden=!!r.moving;
  if(!r.moving){
